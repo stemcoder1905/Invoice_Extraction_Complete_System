@@ -168,3 +168,18 @@ def test_duplicate_filename_grouping_and_zero_leakage() -> None:
     tr_groups = {r["doc_group"] for r in tr}
     va_groups = {r["doc_group"] for r in va}
     assert tr_groups.isdisjoint(va_groups)
+
+
+def test_lightgbm_loads_with_crlf_line_endings(tmp_path: Path) -> None:
+    from src.ml.traditional import LightGBMTokenExtractor
+
+    orig_model = Path("models/lgbm_booster.txt")
+    orig_meta = Path("models/lgbm_meta.json")
+    if not orig_model.is_file() or not orig_meta.is_file():
+        pytest.skip("lgbm_booster.txt not present")
+
+    crlf_model = tmp_path / "lgbm_crlf.txt"
+    crlf_model.write_bytes(orig_model.read_bytes().replace(b"\n", b"\r\n"))
+    ext = LightGBMTokenExtractor(model_path=crlf_model, meta_path=orig_meta, require_weights=True)
+    assert ext.available is True
+    assert ext.booster.num_trees() > 0

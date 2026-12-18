@@ -31,7 +31,8 @@ def _get_splitter(model_path: Optional[str | Path] = None) -> Optional[lgb.Boost
     key = str(resolved.resolve())
     if key not in _SPLITTER_CACHE:
         try:
-            _SPLITTER_CACHE[key] = lgb.Booster(model_file=key)
+            model_text = Path(key).read_text(encoding="utf-8").replace("\r\n", "\n")
+            _SPLITTER_CACHE[key] = lgb.Booster(model_str=model_text)
         except Exception:
             return None
     return _SPLITTER_CACHE[key]

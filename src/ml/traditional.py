@@ -76,7 +76,8 @@ class LightGBMTokenExtractor:
             self.booster = None
             return
 
-        self.booster = lgb.Booster(model_file=str(model_path))
+        model_text = model_path.read_text(encoding="utf-8").replace("\r\n", "\n")
+        self.booster = lgb.Booster(model_str=model_text)
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         self.compact_to_orig = {int(k): int(v) for k, v in meta["compact_to_orig"].items()}
         self.id2label = {int(k): v for k, v in meta["id2label"].items()}

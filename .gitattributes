@@ -1,0 +1,7 @@
+# Prevent Git from converting LF->CRLF in LightGBM text models and data files
+*.txt text eol=lf
+lgbm_splitter.txt -text
+models/**/*.txt -text
+*.json text eol=lf
+*.jsonl text eol=lf
+*.py text eol=lf
