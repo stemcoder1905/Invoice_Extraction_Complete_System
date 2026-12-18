@@ -1,0 +1,189 @@
+{
+  "file_name": "INVOICE_e053af22_gray_signed.pdf",
+  "processing_time_ms": 149544.26,
+  "total_invoices_found": 5,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "0000173375",
+        "invoice_date": "Order Date:6/17/2026",
+        "invoice_value": null,
+        "currency": "USD",
+        "consignor_name": null,
+        "consignee_name": null,
+        "po_number": "0000057450",
+        "hs_code": "8534000095",
+        "container_number": null,
+        "gross_weight": 132.0,
+        "net_weight": 132.0,
+        "packages_count": null,
+        "country_of_origin": "Account",
+        "incoterms": null,
+        "line_items": []
+      }
+    },
+    {
+      "pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "0000173376",
+        "invoice_date": "Order Date:6/15/2026",
+        "invoice_value": 2293.2,
+        "currency": "USD",
+        "consignor_name": null,
+        "consignee_name": null,
+        "po_number": "0000057427",
+        "hs_code": "8534000095",
+        "container_number": null,
+        "gross_weight": 156.0,
+        "net_weight": 156.0,
+        "packages_count": null,
+        "country_of_origin": "SHIP",
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "2,293.20 U",
+            "material_no": null,
+            "description": "2,293.20 USD",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 2293.2,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "1, 626.80",
+            "material_no": null,
+            "description": "1, 626.80",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 626.8,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    },
+    {
+      "pages": [
+        6,
+        7
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "0000173380",
+        "invoice_date": "11/20/2026",
+        "invoice_value": 6181.06,
+        "currency": "USD",
+        "consignor_name": null,
+        "consignee_name": null,
+        "po_number": "4501417514",
+        "hs_code": "85340095",
+        "container_number": null,
+        "gross_weight": 1112.0,
+        "net_weight": 1112.0,
+        "packages_count": null,
+        "country_of_origin": "SHIP",
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "1 CTN 112 ",
+            "material_no": null,
+            "description": "1 CTN 112 PCS DIM.30.48 X 30.48 X 15.24 CM",
+            "quantity": 112.0,
+            "unit_price": 30.48,
+            "amount": 15.24,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    },
+    {
+      "pages": [
+        8,
+        9,
+        10
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "0000173382",
+        "invoice_date": "Order Date:7/9/2026",
+        "invoice_value": 18021.02,
+        "currency": "USD",
+        "consignor_name": null,
+        "consignee_name": null,
+        "po_number": "4501427642",
+        "hs_code": "85340095",
+        "container_number": null,
+        "gross_weight": 142.0,
+        "net_weight": 142.0,
+        "packages_count": null,
+        "country_of_origin": "SHIP",
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "1 CTN 42 P",
+            "material_no": null,
+            "description": "1 CTN 42 PCS DIM 53.34 X 30.48 X 20.32 CM",
+            "quantity": 42.0,
+            "unit_price": 30.48,
+            "amount": 20.32,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    },
+    {
+      "pages": [
+        11,
+        12,
+        13
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "0000173386",
+        "invoice_date": "Order Date:6/17/2026",
+        "invoice_value": 3106.56,
+        "currency": "USD",
+        "consignor_name": null,
+        "consignee_name": null,
+        "po_number": "0000057449",
+        "hs_code": "8534000095",
+        "container_number": null,
+        "gross_weight": 132.0,
+        "net_weight": 132.0,
+        "packages_count": null,
+        "country_of_origin": "SHIP",
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "2, 349.00",
+            "material_no": null,
+            "description": "2, 349.00",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 349.0,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

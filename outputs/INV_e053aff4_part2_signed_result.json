@@ -1,0 +1,32 @@
+{
+  "file_name": "INV_e053aff4_part2_signed.pdf",
+  "processing_time_ms": 13074.02,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "19.11.2026",
+        "invoice_value": 1281.4,
+        "currency": "USD",
+        "consignor_name": "Honeywell Measurex(lreland)Ltd",
+        "consignee_name": "Honeywell Automation India Limited",
+        "po_number": "411013PUNE-PUNE",
+        "hs_code": "8537109090",
+        "container_number": null,
+        "gross_weight": 1.99,
+        "net_weight": 1.99,
+        "packages_count": null,
+        "country_of_origin": "EA",
+        "incoterms": null,
+        "line_items": []
+      }
+    }
+  ]
+}

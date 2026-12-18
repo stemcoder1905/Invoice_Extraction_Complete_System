@@ -1,0 +1,93 @@
+{
+  "file_name": "INV 880077529448.pdf",
+  "processing_time_ms": 350.65,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "11/13/2026",
+        "invoice_value": null,
+        "currency": "EUR",
+        "consignor_name": "Philips India Limited",
+        "consignee_name": "Philips India Limited",
+        "po_number": "d19112026",
+        "hs_code": null,
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "IE",
+        "incoterms": "EXW",
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": null,
+            "description": "1 1.00 26.09 26.09 0.00 0.00 0.00 26.09",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 26.09,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "2",
+            "material_no": null,
+            "description": "2 1.00 26.36 26.36 0.00 0.00 0.00 26.36",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 26.36,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "3",
+            "material_no": null,
+            "description": "3 4598 001 97063 1.00 25.41 25.41 0.00 0.00 0.00 25.41",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 25.41,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "4",
+            "material_no": null,
+            "description": "4 1.00 25.41 25.41 0.00 0.00 0.00 25.41",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 25.41,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "1.00 Kg.",
+            "material_no": null,
+            "description": "1.00 Kg. 103.27 0.00 0.00 0.00 103.27",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 103.27,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "1.00",
+            "material_no": null,
+            "description": "1.00",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1.0,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

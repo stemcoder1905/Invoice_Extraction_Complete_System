@@ -1,0 +1,133 @@
+{
+  "file_name": "INV_f053afd4_gray_signed (2).pdf",
+  "processing_time_ms": 12568.42,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "2026-11-16",
+        "invoice_value": 1735.22,
+        "currency": "USD",
+        "consignor_name": "Honeywell Sensing and Control(China) Co.,Ltd",
+        "consignee_name": "Honeywell Automation (Il) Ltd",
+        "po_number": "4423904212",
+        "hs_code": "7907009000",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "China",
+        "incoterms": "EXW",
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": null,
+            "description": "1 Cover GL40001 4423904212 100 3.13050 China 7907009000 313.05",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 313.05,
+            "hs_code": "4423904212",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "2",
+            "material_no": null,
+            "description": "2 Cover GL40004 4423286912 100 1.50890 China 7907009000 150.89",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 150.89,
+            "hs_code": "4423286912",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "3",
+            "material_no": null,
+            "description": "3 Cover GL40004 4423904212 1,150 1.50889 China 7907009000 1,735.22",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1735.22,
+            "hs_code": "4423904212",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "Seal ring",
+            "material_no": null,
+            "description": "Seal ring GL-41007 4423811219 1,000 0.12082 China 4016931000 120.82",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 120.82,
+            "hs_code": "4423811219",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "Plunger",
+            "material_no": null,
+            "description": "Plunger 4423904298 1,250 0.16477 205.96",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 205.96,
+            "hs_code": "4423904298",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "4423904298",
+            "material_no": null,
+            "description": "4423904298 1,150 218.03",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 218.03,
+            "hs_code": "4423904298",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "7",
+            "material_no": null,
+            "description": "7 Screw GL46002 4423904298 4,000 0.01169 China 7318159090 46,76",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 46.76,
+            "hs_code": "4423904298",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "8",
+            "material_no": null,
+            "description": "8 Screw GL46003 4423286924 100 0.01070 China 7318159090 1.07",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1.07,
+            "hs_code": "4423286924",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "Screw",
+            "material_no": null,
+            "description": "Screw GL46003 4423904298 1,300 0.01074 China 7318159090 13.96",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 13.96,
+            "hs_code": "4423904298",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "10",
+            "material_no": null,
+            "description": "10 Screw GL46005 4423286924 200 0.00485 China 7318159090 0.97",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 0.97,
+            "hs_code": "4423286924",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

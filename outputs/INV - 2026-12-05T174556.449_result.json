@@ -1,0 +1,42 @@
+{
+  "file_name": "INV - 2026-12-05T174556.449.pdf",
+  "processing_time_ms": 51286.02,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "2026-11-20",
+        "invoice_value": 1691.71,
+        "currency": "USD",
+        "consignor_name": "Honeywell Sensing and Control(China) Co.,Ltd",
+        "consignee_name": "Manufacturer Honeywell Sensing and Control(China) Co.,Ltd",
+        "po_number": "4423814943",
+        "hs_code": "8538900000",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "China",
+        "incoterms": "FOB",
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": null,
+            "description": "1 Contact block GL85600 4423814943 356 4.75199 China 8538900000 1,691.71",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1691.71,
+            "hs_code": "4423814943",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

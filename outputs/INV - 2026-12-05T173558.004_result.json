@@ -1,0 +1,44 @@
+{
+  "file_name": "INV - 2026-12-05T173558.004.pdf",
+  "processing_time_ms": 747.13,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "11/20/2026",
+        "invoice_value": 38325.65,
+        "currency": "USD",
+        "consignor_name": "Honeywell International Inc",
+        "consignee_name": "Honeywell Automation India Limited",
+        "po_number": "411013 Pune-Pune",
+        "hs_code": "4423423452",
+        "container_number": null,
+        "gross_weight": 3.019,
+        "net_weight": 3.019,
+        "packages_count": null,
+        "country_of_origin": "UNITED",
+        "incoterms": "EXW",
+        "line_items": [
+          {
+            "item_no": "000010",
+            "material_no": null,
+            "description": "000010 3150 01480001 58 EA 38,325.65/1000 2,222.89",
+            "quantity": 58.0,
+            "unit_price": 38325.65,
+            "amount": 2222.89,
+            "hs_code": "01480001",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

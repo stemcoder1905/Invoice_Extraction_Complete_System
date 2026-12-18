@@ -1,0 +1,52 @@
+{
+  "file_name": "INVOICE (70).pdf",
+  "processing_time_ms": 42266.6,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "24/11/2026",
+        "invoice_value": 618.35,
+        "currency": null,
+        "consignor_name": "PHILIPS INDIA LIMITED",
+        "consignee_name": "PHILIPS INDIA LIMITED",
+        "po_number": null,
+        "hs_code": "90181900",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": 1,
+        "country_of_origin": null,
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": "100913081",
+            "description": "1 100913081 37×30×27 1.40",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1.4,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "1 PKGSTOT.",
+            "material_no": "PKGSTOT",
+            "description": "1 PKGSTOT. 0.030/1.40",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1.4,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

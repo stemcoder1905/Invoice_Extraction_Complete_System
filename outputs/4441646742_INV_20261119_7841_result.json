@@ -1,0 +1,63 @@
+{
+  "file_name": "4441646742_INV_20261119_7841.pdf",
+  "processing_time_ms": 54840.33,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "19/11/2026",
+        "invoice_value": null,
+        "currency": "USD",
+        "consignor_name": "PHILIPSINDIALIMITED Philips India Limited",
+        "consignee_name": "PHILIPSINDIALIMITED Philips India Limited",
+        "po_number": null,
+        "hs_code": "90189090",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": 1,
+        "country_of_origin": null,
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "100912429",
+            "material_no": null,
+            "description": "100912429 34x28x9 0.62",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 0.62,
+            "hs_code": "100912429",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "638.24",
+            "material_no": null,
+            "description": "638.24",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 638.24,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "19-NOV-202",
+            "material_no": null,
+            "description": "19-NOV-2026 0.62",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 0.62,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

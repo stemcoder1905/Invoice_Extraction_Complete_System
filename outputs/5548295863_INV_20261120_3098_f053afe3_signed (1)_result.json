@@ -1,0 +1,73 @@
+{
+  "file_name": "5548295863_INV_20261120_3098_f053afe3_signed (1).pdf",
+  "processing_time_ms": 44454.0,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "20/11/2026",
+        "invoice_value": 2826.8,
+        "currency": "USD",
+        "consignor_name": "PHILIPS ELECTRONICS (S) PTE LTD",
+        "consignee_name": "PHILIPSINDIA LIMITED",
+        "po_number": null,
+        "hs_code": "90181200",
+        "container_number": null,
+        "gross_weight": 6.6,
+        "net_weight": null,
+        "packages_count": 1,
+        "country_of_origin": null,
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": "100785491",
+            "description": "1 100785491 66 x 45 x 17 6.60",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 6.6,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "1 PKGS TOT",
+            "material_no": null,
+            "description": "1 PKGS TOT. (M3)/GROSS: 0.050/6.60",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 6.6,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "2,796.47",
+            "material_no": null,
+            "description": "2,796.47",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 2796.47,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "20-NOV-202",
+            "material_no": null,
+            "description": "20-NOV-2026 6.60",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 6.6,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

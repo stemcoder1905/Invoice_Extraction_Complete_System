@@ -1,0 +1,45 @@
+{
+  "file_name": "004116689312.INV.STR.HPS.CST.20261120.200645.20261120.131139.136448.PDF",
+  "processing_time_ms": 96727.46,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "13816402360",
+        "invoice_date": "20-Nov-2026",
+        "invoice_value": 1250.0,
+        "currency": "USD",
+        "consignor_name": "QualcommGlobal TradingPte.Ltd",
+        "consignee_name": "QualcommGlobal TradingPte.Ltd",
+        "po_number": "28000012781",
+        "hs_code": "0028066",
+        "container_number": null,
+        "gross_weight": 0.028066,
+        "net_weight": 0.000224528,
+        "packages_count": 1,
+        "country_of_origin": "NOCLASS",
+        "incoterms": "FCA",
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": null,
+            "description": "1 1.24 0.028066",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1.24,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

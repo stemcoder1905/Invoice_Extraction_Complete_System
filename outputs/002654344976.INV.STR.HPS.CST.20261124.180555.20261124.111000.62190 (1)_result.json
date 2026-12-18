@@ -1,0 +1,54 @@
+{
+  "file_name": "002654344976.INV.STR.HPS.CST.20261124.180555.20261124.111000.62190 (1).PDF",
+  "processing_time_ms": 62757.68,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "23-Nov-2026",
+        "invoice_value": null,
+        "currency": "USD",
+        "consignor_name": "Qualcomm Global TradingPte,Ltd",
+        "consignee_name": "Singapore 819458 Sustaln PropertlesPvt Ltd",
+        "po_number": null,
+        "hs_code": null,
+        "container_number": "RITM6636786",
+        "gross_weight": 0.000319319,
+        "net_weight": 174.46,
+        "packages_count": null,
+        "country_of_origin": "TEMDETAIL",
+        "incoterms": "FCA",
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": null,
+            "description": "1 CTN 1.16 0.000319319",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1.16,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "1.0",
+            "material_no": null,
+            "description": "1.0 RITM6636786 0.000319319 0.000319319 174.460000 174.46",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 174.46,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

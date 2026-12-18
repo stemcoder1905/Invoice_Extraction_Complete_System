@@ -1,0 +1,92 @@
+{
+  "file_name": "INV - 2026-12-05T182539.521.pdf",
+  "processing_time_ms": 21117.29,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "2026-11-19",
+        "invoice_value": 9861.14,
+        "currency": "USD",
+        "consignor_name": "Honeywell Sensing and Control(China) Co.,Ltd",
+        "consignee_name": "Honeywell Automation (l) Ltd",
+        "po_number": "4423423487",
+        "hs_code": "8542399000",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "China",
+        "incoterms": "FOB",
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": null,
+            "description": "1 Hall Die SS460P 4423756695 50,000 0.07307 China States United 8542399000 3,653.50",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 3653.5,
+            "hs_code": "4423756695",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "2",
+            "material_no": null,
+            "description": "2 Hall Dle SS460P 4423423487 50,000 0.07307 China United States 8542399000 3,653.50",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 3653.5,
+            "hs_code": "4423423487",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "3",
+            "material_no": null,
+            "description": "3 Hall Die SS461R 4423861214 6,000 0.10640 China States 8542399000 638.40",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 638.4,
+            "hs_code": "4423861214",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "4",
+            "material_no": null,
+            "description": "4 Hall Dle SS461R 4423870276 9,000 0.10643 China Unlted States 8542399000 957.87",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 957.87,
+            "hs_code": "4423870276",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "5",
+            "material_no": null,
+            "description": "5 Hall Dle SS461R 4423870277 9,000 0.10643 China United 8542399000 957.87",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 957.87,
+            "hs_code": "4423870277",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "9,861.14",
+            "material_no": null,
+            "description": "9,861.14",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 9861.14,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

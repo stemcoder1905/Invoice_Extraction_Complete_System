@@ -1,0 +1,175 @@
+{
+  "file_name": "INVOICE (93).pdf",
+  "processing_time_ms": 659.02,
+  "total_invoices_found": 7,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "0000173367",
+        "invoice_date": "11/19/2026",
+        "invoice_value": 5585.66,
+        "currency": "USD",
+        "consignor_name": null,
+        "consignee_name": null,
+        "po_number": "0000173367",
+        "hs_code": "8534000095",
+        "container_number": null,
+        "gross_weight": 1112.0,
+        "net_weight": 1112.0,
+        "packages_count": null,
+        "country_of_origin": "SHIP",
+        "incoterms": null,
+        "line_items": []
+      }
+    },
+    {
+      "pages": [
+        2
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "0000173368",
+        "invoice_date": "11/19/2026",
+        "invoice_value": 32270.38,
+        "currency": "USD",
+        "consignor_name": null,
+        "consignee_name": null,
+        "po_number": "0000173368",
+        "hs_code": "8534000095",
+        "container_number": null,
+        "gross_weight": 38.0,
+        "net_weight": 38.0,
+        "packages_count": null,
+        "country_of_origin": "SHIP",
+        "incoterms": null,
+        "line_items": []
+      }
+    },
+    {
+      "pages": [
+        3
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "0000173369",
+        "invoice_date": "11/19/2026",
+        "invoice_value": 3561.3,
+        "currency": "USD",
+        "consignor_name": null,
+        "consignee_name": null,
+        "po_number": "0000173369",
+        "hs_code": "8534000095",
+        "container_number": null,
+        "gross_weight": 145.0,
+        "net_weight": 145.0,
+        "packages_count": null,
+        "country_of_origin": "SHIP",
+        "incoterms": null,
+        "line_items": []
+      }
+    },
+    {
+      "pages": [
+        4
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "0000173370",
+        "invoice_date": "11/19/2026",
+        "invoice_value": 2751.84,
+        "currency": "USD",
+        "consignor_name": null,
+        "consignee_name": null,
+        "po_number": "0000173370",
+        "hs_code": "8534000095",
+        "container_number": null,
+        "gross_weight": 156.0,
+        "net_weight": 156.0,
+        "packages_count": null,
+        "country_of_origin": "SHIP",
+        "incoterms": null,
+        "line_items": []
+      }
+    },
+    {
+      "pages": [
+        5
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "0000173371",
+        "invoice_date": "11/19/2026",
+        "invoice_value": 13641.96,
+        "currency": "USD",
+        "consignor_name": null,
+        "consignee_name": null,
+        "po_number": "0000173371",
+        "hs_code": "8534000095",
+        "container_number": null,
+        "gross_weight": 18.0,
+        "net_weight": 18.0,
+        "packages_count": null,
+        "country_of_origin": "SHIP",
+        "incoterms": null,
+        "line_items": []
+      }
+    },
+    {
+      "pages": [
+        6
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "0000173372",
+        "invoice_date": "11/19/2026",
+        "invoice_value": 4092.91,
+        "currency": "USD",
+        "consignor_name": null,
+        "consignee_name": null,
+        "po_number": "0000173372",
+        "hs_code": "8534000095",
+        "container_number": null,
+        "gross_weight": 112.0,
+        "net_weight": 112.0,
+        "packages_count": null,
+        "country_of_origin": "SHIP",
+        "incoterms": null,
+        "line_items": []
+      }
+    },
+    {
+      "pages": [
+        7
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "0000173366",
+        "invoice_date": "11/19/2026",
+        "invoice_value": 3448.82,
+        "currency": "USD",
+        "consignor_name": null,
+        "consignee_name": null,
+        "po_number": "0000173366",
+        "hs_code": "8534000095",
+        "container_number": null,
+        "gross_weight": 164.0,
+        "net_weight": 164.0,
+        "packages_count": null,
+        "country_of_origin": "SHIP",
+        "incoterms": null,
+        "line_items": []
+      }
+    }
+  ]
+}

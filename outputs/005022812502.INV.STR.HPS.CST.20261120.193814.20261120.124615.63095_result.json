@@ -1,0 +1,43 @@
+{
+  "file_name": "005022812502.INV.STR.HPS.CST.20261120.193814.20261120.124615.63095.PDF",
+  "processing_time_ms": 54805.88,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "20-Nov-2026",
+        "invoice_value": null,
+        "currency": "USD",
+        "consignor_name": null,
+        "consignee_name": null,
+        "po_number": null,
+        "hs_code": "000033264",
+        "container_number": "RITM6629068",
+        "gross_weight": 0.00033264,
+        "net_weight": 2.772e-05,
+        "packages_count": null,
+        "country_of_origin": "QUANYITY",
+        "incoterms": "FCA",
+        "line_items": [
+          {
+            "item_no": "1.0",
+            "material_no": null,
+            "description": "1.0 RITM6629068 0.00002772 0.00033264 12 22.859000 274.31",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 274.31,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

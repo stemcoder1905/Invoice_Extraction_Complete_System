@@ -1,0 +1,32 @@
+{
+  "file_name": "13814169844_UPS SCS_6187139596_CI.pdf",
+  "processing_time_ms": 134.01,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "13814169844",
+        "invoice_date": "19-Nov-2026",
+        "invoice_value": 4857.75,
+        "currency": "USD",
+        "consignor_name": "Qualcomm Semiconductor Limited",
+        "consignee_name": "QUALCOMM India Private Limited",
+        "po_number": null,
+        "hs_code": "001893186",
+        "container_number": "RITM6624985",
+        "gross_weight": 0.02839779,
+        "net_weight": 0.000631062,
+        "packages_count": 3,
+        "country_of_origin": "TW",
+        "incoterms": "DAP",
+        "line_items": []
+      }
+    }
+  ]
+}

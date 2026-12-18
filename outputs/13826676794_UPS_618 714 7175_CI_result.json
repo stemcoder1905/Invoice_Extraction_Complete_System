@@ -1,0 +1,32 @@
+{
+  "file_name": "13826676794_UPS_618 714 7175_CI.pdf",
+  "processing_time_ms": 187.33,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "13826676794",
+        "invoice_date": "23-Nov-2026",
+        "invoice_value": 25264.54,
+        "currency": "USD",
+        "consignor_name": "Qualcomm Semiconductor Limited",
+        "consignee_name": "Qualcomm Technologies, Inc",
+        "po_number": "281000011434",
+        "hs_code": "281000011434",
+        "container_number": null,
+        "gross_weight": 13.146,
+        "net_weight": 0.626,
+        "packages_count": 42,
+        "country_of_origin": "TW",
+        "incoterms": "CIP",
+        "line_items": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "file_name": "INVOICE_f053af0a_gray_signed.pdf",
+  "processing_time_ms": 80340.98,
+  "total_invoices_found": 2,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "0000173367",
+        "invoice_date": "Order Date:6/15/2026",
+        "invoice_value": 5585.66,
+        "currency": "USD",
+        "consignor_name": null,
+        "consignee_name": null,
+        "po_number": "4501417511",
+        "hs_code": "8534000095",
+        "container_number": null,
+        "gross_weight": 1112.0,
+        "net_weight": 1112.0,
+        "packages_count": null,
+        "country_of_origin": "SHIP",
+        "incoterms": null,
+        "line_items": []
+      }
+    },
+    {
+      "pages": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "0000173369",
+        "invoice_date": "Order Date:6/5/2026",
+        "invoice_value": 3561.3,
+        "currency": "USD",
+        "consignor_name": null,
+        "consignee_name": null,
+        "po_number": "4501417697",
+        "hs_code": "8534000095",
+        "container_number": null,
+        "gross_weight": 145.0,
+        "net_weight": 145.0,
+        "packages_count": null,
+        "country_of_origin": "SHIP",
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "1 CTN 1 PC",
+            "material_no": null,
+            "description": "1 CTN 1 PC DIM 30.48 X 30.48 X 15.24 CM",
+            "quantity": 1.0,
+            "unit_price": 30.48,
+            "amount": 15.24,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "1 CTN 1 PC",
+            "material_no": null,
+            "description": "1 CTN 1 PC DIM 66.04 X 45.72 X 30.48 CM",
+            "quantity": 1.0,
+            "unit_price": 45.72,
+            "amount": 30.48,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

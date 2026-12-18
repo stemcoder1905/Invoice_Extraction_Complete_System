@@ -1,0 +1,87 @@
+{
+  "file_name": "INVOICE (95).pdf",
+  "processing_time_ms": 13581.39,
+  "total_invoices_found": 2,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "PS 148127-MTN",
+        "invoice_date": "11/17/2026",
+        "invoice_value": null,
+        "currency": null,
+        "consignor_name": "Nicolet Plastics LLC",
+        "consignee_name": "Nicolet Plastics LLC",
+        "po_number": "4501447543",
+        "hs_code": null,
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": "FOB",
+        "line_items": [
+          {
+            "item_no": "200.004535",
+            "material_no": null,
+            "description": "200.004535-302-19311 3 Bracket,PCB,Diagnostic 3.410000 EACH 682.00",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 682.0,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    },
+    {
+      "pages": [
+        2
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "PS148126-MTN",
+        "invoice_date": "11/17/2026",
+        "invoice_value": 2277.45,
+        "currency": null,
+        "consignor_name": "Nicolet Plastics LLC",
+        "consignee_name": "Nicolet Plastics LLC",
+        "po_number": "4501447547",
+        "hs_code": null,
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": "FOB",
+        "line_items": [
+          {
+            "item_no": "135.00 453",
+            "material_no": null,
+            "description": "135.00 4535-302-19291 3 Retainer,Chest PCB,Diagnosti 16.870000 EACH 2,277.45",
+            "quantity": null,
+            "unit_price": 135.0,
+            "amount": 2277.45,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "2,277.45",
+            "material_no": null,
+            "description": "2,277.45",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 2277.45,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

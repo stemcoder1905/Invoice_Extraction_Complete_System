@@ -1,0 +1,42 @@
+{
+  "file_name": "inv (93).pdf",
+  "processing_time_ms": 6143.35,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "24.11.2026",
+        "invoice_value": 11505.0,
+        "currency": "USD",
+        "consignor_name": "Honeywell Healthcare Sotutions GmbH",
+        "consignee_name": "HoneywellAutomationTndiaLimited SHIP TO Honeywell Automation (Il) Ltd",
+        "po_number": null,
+        "hs_code": "8139851464",
+        "container_number": null,
+        "gross_weight": 15.9,
+        "net_weight": null,
+        "packages_count": 500,
+        "country_of_origin": null,
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "8139851464",
+            "material_no": null,
+            "description": "8139851464/000010 E01-00-0047 500,000 EA 23,01 11.505,00",
+            "quantity": 0.0,
+            "unit_price": 23.01,
+            "amount": 11505.0,
+            "hs_code": "8139851464",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "file_name": "INV (99).pdf",
+  "processing_time_ms": 12911.93,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "19.11.2026",
+        "invoice_value": 5393.27,
+        "currency": "USD",
+        "consignor_name": "Honeywell Products & Solutions S.a",
+        "consignee_name": "HoneywellAutomationIndiaLimited Honeywell Automation (l) Ltd",
+        "po_number": null,
+        "hs_code": "85234910",
+        "container_number": null,
+        "gross_weight": 2.46,
+        "net_weight": 2.46,
+        "packages_count": null,
+        "country_of_origin": "BG",
+        "incoterms": "FCA",
+        "line_items": [
+          {
+            "item_no": "8139831604",
+            "material_no": null,
+            "description": "8139831604/000010 MS-OSLS22 2,000 EA 1.371,00 2.742,00",
+            "quantity": 0.0,
+            "unit_price": 1371.0,
+            "amount": 2742.0,
+            "hs_code": "8139831604",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "8139831604",
+            "material_no": null,
+            "description": "8139831604/000020 MS-OSLW21 8,000 EA 325,05 2.600,40",
+            "quantity": 0.0,
+            "unit_price": 325.05,
+            "amount": 2600.4,
+            "hs_code": "8139831604",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "8139831604",
+            "material_no": null,
+            "description": "8139831604/000030 CV-DME530 1,000 EA 50,87 50,87",
+            "quantity": 0.0,
+            "unit_price": 50.87,
+            "amount": 50.87,
+            "hs_code": "8139831604",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

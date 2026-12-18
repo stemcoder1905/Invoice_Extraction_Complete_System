@@ -1,0 +1,161 @@
+﻿source_pdf,page_number,original_label,normalized_label,predicted_field,extracted_value,matching_method,matching_score,review_status
+001534313174.INV.STR.HPS.CST.20261125.162939.20261125.094129.37418.PDF,1,INVOICE NO.,invoice number,invoice_number,HK-IN-20261112401-T824,exact,100.0,AUTO_ACCEPTED
+001534313174.INV.STR.HPS.CST.20261125.162939.20261125.094129.37418.PDF,1,INVOICE DATE,invoice date,invoice_date,2026/11/24,exact,100.0,AUTO_ACCEPTED
+001534313174.INV.STR.HPS.CST.20261125.162939.20261125.094129.37418.PDF,1,INCOTERMS,incoterms,incoterms,FCA,exact,100.0,AUTO_ACCEPTED
+001534313174.INV.STR.HPS.CST.20261125.162939.20261125.094129.37418.PDF,1,COUNTRY OF ORIGIN,country of origin,country_of_origin,VN,exact,100.0,AUTO_ACCEPTED
+001534313174.INV.STR.HPS.CST.20261125.162939.20261125.094129.37418.PDF,1,"$3,300.00 HS CODE","$3,300 00 hs code",hs_code,85437019,regex,95.0,AUTO_ACCEPTED
+001534313174.INV.STR.HPS.CST.20261125.162939.20261125.094129.37418.PDF,1,"$1,200.00 HS CODE","$1,200 00 hs code",hs_code,85437019,regex,95.0,AUTO_ACCEPTED
+001534313174.INV.STR.HPS.CST.20261125.162939.20261125.094129.37418.PDF,2,INVOICE NO.,invoice number,invoice_number,HK-IN-20261112401-T824,exact,100.0,AUTO_ACCEPTED
+001534313174.INV.STR.HPS.CST.20261125.162939.20261125.094129.37418.PDF,2,INVOICE DATE,invoice date,invoice_date,2026/11/24,exact,100.0,AUTO_ACCEPTED
+001534313174.INV.STR.HPS.CST.20261125.162939.20261125.094129.37418.PDF,2,ORIGIN,origin,country_of_origin,VN,exact,100.0,AUTO_ACCEPTED
+001534313174.INV.STR.HPS.CST.20261125.162939.20261125.094129.37418.PDF,2,G.W.(KG) PALLET QTY,g w kg pallet quantity,gross_weight,41.0,regex,95.0,AUTO_ACCEPTED
+007516861575_INV_STR_HPS_CST_20250519_195431_20250519_140831_81244.PDF,1,REFERENCENO.,referenceno,reference_number,7516861575,regex,95.0,AUTO_ACCEPTED
+007516861575_INV_STR_HPS_CST_20250519_195431_20250519_140831_81244.PDF,1,TOTAL NET WEIGHT(Kgs),total net weight kgs,net_weight,996.27,regex,95.0,AUTO_ACCEPTED
+007516861575_INV_STR_HPS_CST_20250519_195431_20250519_140831_81244.PDF,1,CoO,country of origin,country_of_origin,TW,exact,100.0,AUTO_ACCEPTED
+007516861575_INV_STR_HPS_CST_20250519_195431_20250519_140831_81244.PDF,1,EXPORTHS,exporths,hs_code,90308200,fuzzy,94.12,AUTO_ACCEPTED
+007516861575_INV_STR_HPS_CST_20250519_195431_20250519_140831_81244.PDF,1,FREIGHT,freight,freight_charges,4496.27,exact,100.0,AUTO_ACCEPTED
+007516861575_INV_STR_HPS_CST_20250519_195431_20250519_140831_81244.PDF,2,REFERENCENO.,referenceno,reference_number,7516861575,regex,95.0,AUTO_ACCEPTED
+1_INVOICE_for_D2611339E_e053af3f_gray_signed.pdf,1,Invoice No.,invoice number,invoice_number,D2611339E,exact,100.0,AUTO_ACCEPTED
+2060982770_INV_20261126_7715.pdf,1,Date of lssue,date of lssue,invoice_date,26/11/2026,fuzzy,92.31,AUTO_ACCEPTED
+2060982770_INV_20261126_7715.pdf,1,Document number,document number,invoice_number,9062708217,exact,100.0,AUTO_ACCEPTED
+2060982770_INV_20261126_7715.pdf,1,Package Tracking ID,package tracking id,tracking_id,2060982770,regex,95.0,AUTO_ACCEPTED
+2060982770_INV_20261126_7715.pdf,1,Gross Wght,gross wght,gross_weight,2.62,fuzzy,90.91,AUTO_ACCEPTED
+2060982770_INV_20261126_7715.pdf,1,PHS Sales Order,phs sales order,reference_number,CustPO:4523140798,regex,95.0,AUTO_ACCEPTED
+2060982770_INV_20261126_7715.pdf,1,CustPO,custpo,po_number,4523140798,regex,95.0,AUTO_ACCEPTED
+2060982770_INV_20261126_7715.pdf,1,H.S.Code,h s code,hs_code,84716090,regex,95.0,AUTO_ACCEPTED
+2060982770_INV_20261126_7715.pdf,1,ECCN,eccn,eccn,EAR99,exact,100.0,AUTO_ACCEPTED
+2060982770_INV_20261126_7715.pdf,1,Made in,made in,country_of_origin,SG,exact,100.0,AUTO_ACCEPTED
+2060983024_INV_20261126_6485.pdf,1,Dale of Issue,dale of issue,invoice_date,26/11/2026,fuzzy,92.31,AUTO_ACCEPTED
+2060983024_INV_20261126_6485.pdf,1,Document number,document number,invoice_number,9062705687,exact,100.0,AUTO_ACCEPTED
+2060983024_INV_20261126_6485.pdf,1,Package Tracking ID,package tracking id,tracking_id,2060983024:,regex,95.0,AUTO_ACCEPTED
+2060983024_INV_20261126_6485.pdf,1,Gross Wght,gross wght,gross_weight,24.5,fuzzy,90.91,AUTO_ACCEPTED
+2060983024_INV_20261126_6485.pdf,1,PHS Sales Order,phs sales order,reference_number,Cust PO:4523139924,regex,95.0,AUTO_ACCEPTED
+2060983024_INV_20261126_6485.pdf,1,Cust PO,cust purchase order,po_number,4523139924,exact,100.0,AUTO_ACCEPTED
+2060983024_INV_20261126_6485.pdf,1,H.S.Code,h s code,hs_code,90181300,regex,95.0,AUTO_ACCEPTED
+2060983024_INV_20261126_6485.pdf,1,ECCN,eccn,eccn,EAR99,exact,100.0,AUTO_ACCEPTED
+2060983024_INV_20261126_6485.pdf,1,Made in,made in,country_of_origin,US,exact,100.0,AUTO_ACCEPTED
+2060983186_INV_.pdf,1,Date of lssue,date of lssue,invoice_date,25/11/2026,fuzzy,92.31,AUTO_ACCEPTED
+2060983186_INV_.pdf,1,Document number,document number,invoice_number,9062703164,exact,100.0,AUTO_ACCEPTED
+2060983186_INV_.pdf,1,Package Tracking ID,package tracking id,tracking_id,2060983186,regex,95.0,AUTO_ACCEPTED
+2060983186_INV_.pdf,1,Gross Wght,gross wght,gross_weight,45.4,fuzzy,90.91,AUTO_ACCEPTED
+2060983186_INV_.pdf,1,PHS Sales Order,phs sales order,reference_number,CustPO:4523138335,regex,95.0,AUTO_ACCEPTED
+2060983186_INV_.pdf,1,CustPO,custpo,po_number,4523138335,regex,95.0,AUTO_ACCEPTED
+2060983186_INV_.pdf,1,H.S.Code,h s code,hs_code,90181300,regex,95.0,AUTO_ACCEPTED
+2060983186_INV_.pdf,1,·ECCN,·eccn,eccn,EAR99,regex,95.0,AUTO_ACCEPTED
+2060983186_INV_.pdf,1,Made in,made in,country_of_origin,CN,exact,100.0,AUTO_ACCEPTED
+2060983186_INV_.pdf,1,PHS Sales Order,phs sales order,reference_number,Cust PO:4523138335,regex,95.0,AUTO_ACCEPTED
+2060983186_INV_.pdf,1,Cust PO,cust purchase order,po_number,4523138335,exact,100.0,AUTO_ACCEPTED
+2060983186_INV_.pdf,1,H.S.Code,h s code,hs_code,90229090,regex,95.0,AUTO_ACCEPTED
+2060983186_INV_.pdf,1,. ECCN,eccn,eccn,EAR99,exact,100.0,AUTO_ACCEPTED
+2060983186_INV_.pdf,1,Made in,made in,country_of_origin,US,exact,100.0,AUTO_ACCEPTED
+2060983186_INV_.pdf,1,Total amount,total amount,invoice_value,2.0,exact,100.0,AUTO_ACCEPTED
+2060983186_INV__e053affb_signed.pdf,1,Date of lssue,date of lssue,invoice_date,25/11/2026,fuzzy,92.31,AUTO_ACCEPTED
+2060983186_INV__e053affb_signed.pdf,1,Document number,document number,invoice_number,9062703164,exact,100.0,AUTO_ACCEPTED
+2060983186_INV__e053affb_signed.pdf,1,Package Tracking ID,package tracking id,tracking_id,2060983186,regex,95.0,AUTO_ACCEPTED
+2060983186_INV__e053affb_signed.pdf,1,Gross Wght,gross wght,gross_weight,45.4,fuzzy,90.91,AUTO_ACCEPTED
+2060983186_INV__e053affb_signed.pdf,1,PHS Sales Order,phs sales order,reference_number,CustPO:4523138335,regex,95.0,AUTO_ACCEPTED
+2060983186_INV__e053affb_signed.pdf,1,CustPO,custpo,po_number,4523138335,regex,95.0,AUTO_ACCEPTED
+2060983186_INV__e053affb_signed.pdf,1,H.S.Code,h s code,hs_code,90181300,regex,95.0,AUTO_ACCEPTED
+2060983186_INV__e053affb_signed.pdf,1,·ECCN,·eccn,eccn,EAR99,regex,95.0,AUTO_ACCEPTED
+2060983186_INV__e053affb_signed.pdf,1,Made in,made in,country_of_origin,CN,exact,100.0,AUTO_ACCEPTED
+2060983186_INV__e053affb_signed.pdf,1,PHS Sales Order,phs sales order,reference_number,Cust PO:4523138335,regex,95.0,AUTO_ACCEPTED
+2060983186_INV__e053affb_signed.pdf,1,Cust PO,cust purchase order,po_number,4523138335,exact,100.0,AUTO_ACCEPTED
+2060983186_INV__e053affb_signed.pdf,1,H.S.Code,h s code,hs_code,90229090,regex,95.0,AUTO_ACCEPTED
+2060983186_INV__e053affb_signed.pdf,1,. ECCN,eccn,eccn,EAR99,exact,100.0,AUTO_ACCEPTED
+2060983186_INV__e053affb_signed.pdf,1,Made in,made in,country_of_origin,US,exact,100.0,AUTO_ACCEPTED
+2060983186_INV__e053affb_signed.pdf,1,Total amount,total amount,invoice_value,2.0,exact,100.0,AUTO_ACCEPTED
+2060983385_INV.pdf,1,Date of Issue,date of issue,invoice_date,25/11/2026,exact,100.0,AUTO_ACCEPTED
+2060983385_INV.pdf,1,Gross Wght,gross wght,gross_weight,6.6,fuzzy,90.91,AUTO_ACCEPTED
+2060983385_INV.pdf,1,PHS Sales Order,phs sales order,reference_number,Cust PO:4523138304,regex,95.0,AUTO_ACCEPTED
+2060983385_INV.pdf,1,Cust PO,cust purchase order,po_number,4523138304,exact,100.0,AUTO_ACCEPTED
+2060983385_INV.pdf,1,H.S.Code,h s code,hs_code,85015119,regex,95.0,AUTO_ACCEPTED
+2060983385_INV.pdf,1,ECCN,eccn,eccn,EAR99,exact,100.0,AUTO_ACCEPTED
+2060983385_INV.pdf,1,Made in,made in,country_of_origin,US,exact,100.0,AUTO_ACCEPTED
+2060983385_INV.pdf,1,PHS Sales Order,phs sales order,reference_number,CustPO:4523138304,regex,95.0,AUTO_ACCEPTED
+2060983385_INV.pdf,1,CustPO,custpo,po_number,4523138304,regex,95.0,AUTO_ACCEPTED
+2060983385_INV.pdf,1,H.S.Code,h s code,hs_code,39269099,regex,95.0,AUTO_ACCEPTED
+2060983385_INV.pdf,1,ECCN,eccn,eccn,EAR99,exact,100.0,AUTO_ACCEPTED
+2060983385_INV.pdf,1,Made in,made in,country_of_origin,US,exact,100.0,AUTO_ACCEPTED
+2060983385_INV_e053aff8_signed.pdf,1,Date of Issue,date of issue,invoice_date,25/11/2026,exact,100.0,AUTO_ACCEPTED
+2060983385_INV_e053aff8_signed.pdf,1,Gross Wght,gross wght,gross_weight,6.6,fuzzy,90.91,AUTO_ACCEPTED
+2060983385_INV_e053aff8_signed.pdf,1,PHS Sales Order,phs sales order,reference_number,Cust PO:4523138304,regex,95.0,AUTO_ACCEPTED
+2060983385_INV_e053aff8_signed.pdf,1,Cust PO,cust purchase order,po_number,4523138304,exact,100.0,AUTO_ACCEPTED
+2060983385_INV_e053aff8_signed.pdf,1,H.S.Code,h s code,hs_code,85015119,regex,95.0,AUTO_ACCEPTED
+2060983385_INV_e053aff8_signed.pdf,1,ECCN,eccn,eccn,EAR99,exact,100.0,AUTO_ACCEPTED
+2060983385_INV_e053aff8_signed.pdf,1,Made in,made in,country_of_origin,US,exact,100.0,AUTO_ACCEPTED
+2060983385_INV_e053aff8_signed.pdf,1,PHS Sales Order,phs sales order,reference_number,CustPO:4523138304,regex,95.0,AUTO_ACCEPTED
+2060983385_INV_e053aff8_signed.pdf,1,CustPO,custpo,po_number,4523138304,regex,95.0,AUTO_ACCEPTED
+2060983385_INV_e053aff8_signed.pdf,1,H.S.Code,h s code,hs_code,39269099,regex,95.0,AUTO_ACCEPTED
+2060983385_INV_e053aff8_signed.pdf,1,ECCN,eccn,eccn,EAR99,exact,100.0,AUTO_ACCEPTED
+2060983385_INV_e053aff8_signed.pdf,1,Made in,made in,country_of_origin,US,exact,100.0,AUTO_ACCEPTED
+2060983400_INV_.pdf,1,Date of lssue,date of lssue,invoice_date,25/11/2026,fuzzy,92.31,AUTO_ACCEPTED
+2060983400_INV_.pdf,1,Document number,document number,invoice_number,9062703705,exact,100.0,AUTO_ACCEPTED
+2060983400_INV_.pdf,1,Packege Tracking ID,packege tracking id,tracking_id,2060983400,regex,95.0,AUTO_ACCEPTED
+2060983400_INV_.pdf,1,Currancy,currancy,currency,USD,fuzzy,87.5,NEEDS_REVIEW
+2060983400_INV_.pdf,1,Gross Wght,gross wght,gross_weight,0.4,fuzzy,90.91,AUTO_ACCEPTED
+2060983400_INV_.pdf,1,PHS Sales Order,phs sales order,reference_number,CustPO:4523139014,regex,95.0,AUTO_ACCEPTED
+2060983400_INV_.pdf,1,CustPO,custpo,po_number,4523139014,regex,95.0,AUTO_ACCEPTED
+2060983400_INV_.pdf,1,H.S.Code,h s code,hs_code,90181900,regex,95.0,AUTO_ACCEPTED
+2060983400_INV_.pdf,1,ECCN,eccn,eccn,EAR99,exact,100.0,AUTO_ACCEPTED
+2060983400_INV_.pdf,1,Made in,made in,country_of_origin,CN,exact,100.0,AUTO_ACCEPTED
+2060983400_INV__e053afd2_signed (1).pdf,1,Date of lssue,date of lssue,invoice_date,25/11/2026,fuzzy,92.31,AUTO_ACCEPTED
+2060983400_INV__e053afd2_signed (1).pdf,1,Document number,document number,invoice_number,9062703705,exact,100.0,AUTO_ACCEPTED
+2060983400_INV__e053afd2_signed (1).pdf,1,Packege Tracking ID,packege tracking id,tracking_id,2060983400,regex,95.0,AUTO_ACCEPTED
+2060983400_INV__e053afd2_signed (1).pdf,1,Currancy,currancy,currency,USD,fuzzy,87.5,NEEDS_REVIEW
+2060983400_INV__e053afd2_signed (1).pdf,1,Gross Wght,gross wght,gross_weight,0.4,fuzzy,90.91,AUTO_ACCEPTED
+2060983400_INV__e053afd2_signed (1).pdf,1,PHS Sales Order,phs sales order,reference_number,CustPO:4523139014,regex,95.0,AUTO_ACCEPTED
+2060983400_INV__e053afd2_signed (1).pdf,1,CustPO,custpo,po_number,4523139014,regex,95.0,AUTO_ACCEPTED
+2060983400_INV__e053afd2_signed (1).pdf,1,H.S.Code,h s code,hs_code,90181900,regex,95.0,AUTO_ACCEPTED
+2060983400_INV__e053afd2_signed (1).pdf,1,ECCN,eccn,eccn,EAR99,exact,100.0,AUTO_ACCEPTED
+2060983400_INV__e053afd2_signed (1).pdf,1,Made in,made in,country_of_origin,CN,exact,100.0,AUTO_ACCEPTED
+2060983400_INV__e053afd2_signed.pdf,1,Date of lssue,date of lssue,invoice_date,25/11/2026,fuzzy,92.31,AUTO_ACCEPTED
+2060983400_INV__e053afd2_signed.pdf,1,Document number,document number,invoice_number,9062703705,exact,100.0,AUTO_ACCEPTED
+2060983400_INV__e053afd2_signed.pdf,1,Packege Tracking ID,packege tracking id,tracking_id,2060983400,regex,95.0,AUTO_ACCEPTED
+2060983400_INV__e053afd2_signed.pdf,1,Currancy,currancy,currency,USD,fuzzy,87.5,NEEDS_REVIEW
+2060983400_INV__e053afd2_signed.pdf,1,Gross Wght,gross wght,gross_weight,0.4,fuzzy,90.91,AUTO_ACCEPTED
+2060983400_INV__e053afd2_signed.pdf,1,PHS Sales Order,phs sales order,reference_number,CustPO:4523139014,regex,95.0,AUTO_ACCEPTED
+2060983400_INV__e053afd2_signed.pdf,1,CustPO,custpo,po_number,4523139014,regex,95.0,AUTO_ACCEPTED
+2060983400_INV__e053afd2_signed.pdf,1,H.S.Code,h s code,hs_code,90181900,regex,95.0,AUTO_ACCEPTED
+2060983400_INV__e053afd2_signed.pdf,1,ECCN,eccn,eccn,EAR99,exact,100.0,AUTO_ACCEPTED
+2060983400_INV__e053afd2_signed.pdf,1,Made in,made in,country_of_origin,CN,exact,100.0,AUTO_ACCEPTED
+22C0855006_4540233990_Commercial Invoice.pdf,1,Invoice No.,invoice number,invoice_number,4000533288,exact,100.0,AUTO_ACCEPTED
+22C0855006_4540233990_Commercial Invoice.pdf,1,HS-Code-No.,hs code number,hs_code,84879090,regex,95.0,AUTO_ACCEPTED
+22C0855006_4540233990_Commercial Invoice.pdf,1,Country of origin,country of origin,country_of_origin,AU,exact,100.0,AUTO_ACCEPTED
+22C0855006_4540233990_Commercial Invoice.pdf,1,HS-Code-No.,hs code number,hs_code,516918,regex,95.0,AUTO_ACCEPTED
+22C0855006_4540233990_Commercial Invoice.pdf,5,HS-Code-No.,hs code number,hs_code,70172000,regex,95.0,AUTO_ACCEPTED
+22C0855006_4540233990_Commercial Invoice.pdf,5,Country of origin,country of origin,country_of_origin,DE,exact,100.0,AUTO_ACCEPTED
+22C0855006_4540233990_Commercial Invoice.pdf,5,HS-Code-No.,hs code number,hs_code,38249996,regex,95.0,AUTO_ACCEPTED
+22C0855006_4540233990_Commercial Invoice.pdf,5,Country of origin,country of origin,country_of_origin,US,exact,100.0,AUTO_ACCEPTED
+22C0855006_4540233990_Commercial Invoice.pdf,5,HS-Code-No.,hs code number,hs_code,8000066592,regex,95.0,AUTO_ACCEPTED
+22C0855006_4540233990_Commercial Invoice.pdf,5,Country of origin,country of origin,country_of_origin,DE,exact,100.0,AUTO_ACCEPTED
+22C0855006_4540233990_Commercial Invoice.pdf,5,HS-Code-No.,hs code number,hs_code,90279000,regex,95.0,AUTO_ACCEPTED
+22C0855006_4540233990_Commercial Invoice.pdf,5,HS-Code-No.,hs code number,hs_code,70172000,regex,95.0,AUTO_ACCEPTED
+22C0855006_4540233990_Commercial Invoice.pdf,5,Country of origin,country of origin,country_of_origin,CN,exact,100.0,AUTO_ACCEPTED
+22C0855006_4540233990_Commercial Invoice.pdf,5,HS-Code-No.,hs code number,hs_code,90279000,regex,95.0,AUTO_ACCEPTED
+22C0855006_4540233990_Commercial Invoice.pdf,5,HS-Code-No.,hs code number,hs_code,90279000,regex,95.0,AUTO_ACCEPTED
+22C0855006_4540233990_Commercial Invoice.pdf,5,HS-Code-No.,hs code number,hs_code,90279000,regex,95.0,AUTO_ACCEPTED
+22C0855006_4540233990_Commercial Invoice.pdf,5,HS-Code-No.,hs code number,hs_code,90279000,regex,95.0,AUTO_ACCEPTED
+22C0855006_4540233990_Commercial Invoice.pdf,5,HS-Code-No.,hs code number,hs_code,90279000,regex,95.0,AUTO_ACCEPTED
+22C0855006_4540233990_Commercial Invoice.pdf,7,Value of goods,value of goods,subtotal,43184.43,fuzzy,88.0,NEEDS_REVIEW
+22C0855006_4540233990_Commercial Invoice.pdf,7,Freight,freight,freight_charges,43184.43,exact,100.0,AUTO_ACCEPTED
+22C0855006_4540233990_Commercial Invoice.pdf,7,Net Total,net total,subtotal,43184.43,exact,100.0,AUTO_ACCEPTED
+22C0855006_4540233990_Commercial Invoice.pdf,7,Invoice Total EUR,invoice total eur,invoice_value,43184.43,regex,95.0,AUTO_ACCEPTED
+22C0855387_4397570390_Commercial Invoice (1).pdf,1,8) NO. & date of invoice,8 number & date of invoice,invoice_date,01-Sep-26,regex,95.0,AUTO_ACCEPTED
+22C0855387_4397570390_Commercial Invoice (1).pdf,1,TOTAL AMOUNT,total amount,invoice_value,102476.81,exact,100.0,AUTO_ACCEPTED
+22C0855387_4397570390_Commercial Invoice (1).pdf,1,Countryof Origin,countryof origin,country_of_origin,CN,fuzzy,96.97,AUTO_ACCEPTED
+22C0855496_4520165727_Commercial Invoice.pdf,1,Country Of Origin,country of origin,country_of_origin,DE,exact,100.0,AUTO_ACCEPTED
+22C0855496_4520165727_Commercial Invoice.pdf,1,Commodity Code,commodity code,hs_code,90273000,exact,100.0,AUTO_ACCEPTED
+22C0855496_4520165727_Commercial Invoice.pdf,1,Country Of Origin,country of origin,country_of_origin,CN,exact,100.0,AUTO_ACCEPTED
+22C0855496_4520165727_Commercial Invoice.pdf,1,Commodity Code,commodity code,hs_code,84186900,exact,100.0,AUTO_ACCEPTED
+22C0855496_4520165727_Commercial Invoice.pdf,1,Country Of Origin,country of origin,country_of_origin,TW,exact,100.0,AUTO_ACCEPTED
+22C0855496_4520165727_Commercial Invoice.pdf,1,Commodity Code,commodity code,hs_code,85444290,exact,100.0,AUTO_ACCEPTED
+22C0855496_4520165727_Commercial Invoice.pdf,1,Country Of Origin,country of origin,country_of_origin,DE,exact,100.0,AUTO_ACCEPTED
+22C0855496_4520165727_Commercial Invoice.pdf,1,Commodity Code,commodity code,hs_code,85235190,exact,100.0,AUTO_ACCEPTED
+22C0855496_4520165727_Commercial Invoice.pdf,1,Country Of Origin,country of origin,country_of_origin,AT,exact,100.0,AUTO_ACCEPTED
+22C0855496_4520165727_Commercial Invoice.pdf,1,Commodity Code,commodity code,hs_code,85444290,exact,100.0,AUTO_ACCEPTED
+22C0855496_4520165727_Commercial Invoice.pdf,1,Country Of Origin,country of origin,country_of_origin,CZ,exact,100.0,AUTO_ACCEPTED
+22C0855496_4520165727_Commercial Invoice.pdf,1,Commodity Code,commodity code,hs_code,38229000,exact,100.0,AUTO_ACCEPTED
+22C0855496_4520165727_Commercial Invoice.pdf,2,Invoice No. Delivery,invoice number delivery,invoice_number,2 / 2,regex,95.0,AUTO_ACCEPTED
+22C0855496_4520165727_Commercial Invoice.pdf,2,Country Of Origin,country of origin,country_of_origin,US,exact,100.0,AUTO_ACCEPTED
+22C0855496_4520165727_Commercial Invoice.pdf,2,Commodity Code,commodity code,hs_code,90279000,exact,100.0,AUTO_ACCEPTED
+22C0855496_4520165727_Commercial Invoice.pdf,2,Total net value,total net value,invoice_value,55584.48,exact,100.0,AUTO_ACCEPTED

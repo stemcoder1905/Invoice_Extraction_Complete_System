@@ -1,0 +1,34 @@
+{
+  "file_name": "INVOICE (74).pdf",
+  "processing_time_ms": 659.99,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "11/20/2026",
+        "invoice_value": 5871.0,
+        "currency": "USD",
+        "consignor_name": null,
+        "consignee_name": null,
+        "po_number": "4501436227",
+        "hs_code": "90189019",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": "FCA",
+        "line_items": []
+      }
+    }
+  ]
+}

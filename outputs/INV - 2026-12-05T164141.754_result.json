@@ -1,0 +1,212 @@
+{
+  "file_name": "INV - 2026-12-05T164141.754.pdf",
+  "processing_time_ms": 125.47,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "18-Nov-26",
+        "invoice_date": "18-Nov-26",
+        "invoice_value": null,
+        "currency": "USD",
+        "consignor_name": "Eclipse Combustion Equipment (Suzhou) Co., Ltd",
+        "consignee_name": "logistics solutions Eclipse Combustion Pvt. Ltd",
+        "po_number": "4422957663",
+        "hs_code": "8504329000",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "China",
+        "incoterms": "FCA",
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": "265072720",
+            "description": "1 265072720 4422957663 ET401A 8504329000 Ignition Transformer 75 EA 11.25 843.75",
+            "quantity": 75.0,
+            "unit_price": 11.25,
+            "amount": 843.75,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "2",
+            "material_no": "265711886",
+            "description": "2 265711886 4423576363 ET401A 8504329000 Ignition Transformer 37 EA 12.20 451.40",
+            "quantity": 37.0,
+            "unit_price": 12.2,
+            "amount": 451.4,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "3",
+            "material_no": "266056702",
+            "description": "3 266056702 4423897481 200757 8414909090 Filter, Assembly, Round, 25 FAJ-M, 25,000cfh 1 EA 75.30 75.30",
+            "quantity": 1.0,
+            "unit_price": 75.3,
+            "amount": 75.3,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "4",
+            "material_no": "266083251",
+            "description": "4 266083251 4423920507 EC10025188 8416900000 Nozzle, Assembly, RMv3, 075/100, Natural Gas 1 EA 68.2 68.20",
+            "quantity": 1.0,
+            "unit_price": null,
+            "amount": 68.2,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "5",
+            "material_no": "266083251",
+            "description": "5 266083251 4423920507 EC10025188 8416900000 Nozzle, Assembly, RMv3, 075/100, Natural Gas 1 EA 68.20 68.20",
+            "quantity": 1.0,
+            "unit_price": 68.2,
+            "amount": 68.2,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "6",
+            "material_no": "266094221",
+            "description": "6 266094221 4423931647 ET401A 8504329000 Ignition Transformer 50 EA 12.20 610.00",
+            "quantity": 50.0,
+            "unit_price": 12.2,
+            "amount": 610.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "7",
+            "material_no": "266121972",
+            "description": "7 266121972 4423958621 15240 7318159090 Fastener, Screw, Tapping, Hex, Washer, 10-32 x 0.5 in., Fully 200 EA 0.90 180.00",
+            "quantity": 200.0,
+            "unit_price": 0.9,
+            "amount": 180.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "8",
+            "material_no": "266190582",
+            "description": "8 266190582 4424026660 3809-2 7325101000 Flange, AH, UV Scanner & Peepsight Mtg., 3/4-14 NPT, C.I. 2 EA 35.00 70.00",
+            "quantity": 2.0,
+            "unit_price": 35.0,
+            "amount": 70.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "9",
+            "material_no": "266190582",
+            "description": "9 266190582 4424026660 7103-1 8416900000 Cover, Rear, Size 1b, Patina Green 3 EA 24.62 73.86",
+            "quantity": 3.0,
+            "unit_price": 24.62,
+            "amount": 73.86,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "10",
+            "material_no": "266190582",
+            "description": "10 266190582 4424026660 7107-1 8416900000 Cover, Rear, Machining, Size 3b, Patina Green 3 EA 29.50 88.50",
+            "quantity": 3.0,
+            "unit_price": 29.5,
+            "amount": 88.5,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "11",
+            "material_no": "266190582",
+            "description": "11 266190582 4424026660 10019728 8511100000 Igniter, M14, Self-Grounding, 70 mm Length, Extended Ceramic 4 EA 6.49 25.96",
+            "quantity": 4.0,
+            "unit_price": 6.49,
+            "amount": 25.96,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "12",
+            "material_no": "266190582",
+            "description": "12 266190582 4424026660 3382 8416900000 Burner Body, Machined, 12 in. Straight Section, C.I., AH 1 EA 26.56 26.56",
+            "quantity": 1.0,
+            "unit_price": 26.56,
+            "amount": 26.56,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "13",
+            "material_no": "266190582",
+            "description": "13 266190582 4424026660 EC15241 7318151090 Fastener, Screw, Tapping, Hex, Washer, 10-32 x 0.375 168 EA 0.03 5.04",
+            "quantity": 168.0,
+            "unit_price": 0.03,
+            "amount": 5.04,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "14",
+            "material_no": "266190582",
+            "description": "14 266190582 4424026660 EC15241 7318151090 Fastener, Screw, Tapping, Hex, Washer, 10-32 x 0.375 in., Fully Threaded, Ste",
+            "quantity": 14.0,
+            "unit_price": 0.03,
+            "amount": 0.42,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "15",
+            "material_no": "266190582",
+            "description": "15 266190582 4424026660 101027499 8483600090 Coupling, Solid, IC20 8 EA 18.66 149.28",
+            "quantity": 8.0,
+            "unit_price": 18.66,
+            "amount": 149.28,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "16",
+            "material_no": "266190582",
+            "description": "16 266190582 4424026660 16946-5 8511100000 Igniter, 0.5 in., NPT, 19.1 mm Length 8 EA 5.63 45.04",
+            "quantity": 8.0,
+            "unit_price": 5.63,
+            "amount": 45.04,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "17",
+            "material_no": "266190582",
+            "description": "17 266190582 4424026660 EC15894 7318151090 Fastener, Screw, Tapping, Washer, Hex, M6x1, 12mm, Fully 79 EA 0.06 4.74",
+            "quantity": 79.0,
+            "unit_price": 0.06,
+            "amount": 4.74,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "18",
+            "material_no": "266155446",
+            "description": "18 266155446 4423991820 802003940 8416900000 Air inlet pipe HK 3-5R2/E 4 EA 4.40 17.60",
+            "quantity": 4.0,
+            "unit_price": 4.4,
+            "amount": 17.6,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

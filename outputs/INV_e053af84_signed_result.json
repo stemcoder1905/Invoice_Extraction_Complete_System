@@ -1,0 +1,93 @@
+{
+  "file_name": "INV_e053af84_signed.pdf",
+  "processing_time_ms": 15150.25,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "11/18/2026",
+        "invoice_value": 4632.39,
+        "currency": "USD",
+        "consignor_name": "Eclipse combustion Pvt Ltd",
+        "consignee_name": "Eclipse Combustion Private Limited",
+        "po_number": "4423450946",
+        "hs_code": "8504314035",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "LICENCE",
+        "incoterms": "FCA",
+        "line_items": [
+          {
+            "item_no": "713.70",
+            "material_no": null,
+            "description": "713.70",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 713.7,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "001",
+            "material_no": "50017460-001",
+            "description": "001 50017460-001/U 8504.31.4035 EAR99 NLR CN 30EA 23.79",
+            "quantity": 30.0,
+            "unit_price": null,
+            "amount": 23.79,
+            "hs_code": "50017460",
+            "country_of_origin": "CN"
+          },
+          {
+            "item_no": "002",
+            "material_no": "50017460-001",
+            "description": "002 50017460-001/U 8504.31.4035 EAR99 NLR CN 12EA 23.79 285.48",
+            "quantity": 12.0,
+            "unit_price": 23.79,
+            "amount": 285.48,
+            "hs_code": "50017460",
+            "country_of_origin": "CN"
+          },
+          {
+            "item_no": "003 M7284C",
+            "material_no": "M7284C1000",
+            "description": "003 M7284C1000/U 8501.10.4020 EAR99 NLR IUS 1EA 173.01 173.01",
+            "quantity": 1.0,
+            "unit_price": 173.01,
+            "amount": 173.01,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "004",
+            "material_no": "EAR99",
+            "description": "004 EAR99 NLR US 15EA 173.01",
+            "quantity": 15.0,
+            "unit_price": null,
+            "amount": 173.01,
+            "hs_code": null,
+            "country_of_origin": "US"
+          },
+          {
+            "item_no": "005",
+            "material_no": "M7284C1000",
+            "description": "005 M7284C1000/U 8501.10.4020 EAR99 NLR US 5EA 173.01 865.05",
+            "quantity": 5.0,
+            "unit_price": 173.01,
+            "amount": 865.05,
+            "hs_code": null,
+            "country_of_origin": "US"
+          }
+        ]
+      }
+    }
+  ]
+}

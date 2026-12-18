@@ -1,0 +1,62 @@
+{
+  "file_name": "INVOICE (81).pdf",
+  "processing_time_ms": 22796.06,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "11/20/2026",
+        "invoice_value": 1609.0,
+        "currency": "USD",
+        "consignor_name": "CreativeFoam Corporation",
+        "consignee_name": "Creative Foam Corporation",
+        "po_number": "4501444158",
+        "hs_code": null,
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "5",
+            "material_no": null,
+            "description": "5 Description: Long Anterior Palm Pad 50.00Ea 32.180000 1,609.00",
+            "quantity": 50.0,
+            "unit_price": null,
+            "amount": 1609.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "4501444158",
+            "material_no": null,
+            "description": "4501444158 0 1,609.00",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1609.0,
+            "hs_code": "4501444158",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "0.00 Ibs",
+            "material_no": null,
+            "description": "0.00 Ibs 9.1 KG",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

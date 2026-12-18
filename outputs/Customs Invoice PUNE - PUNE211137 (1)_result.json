@@ -1,0 +1,73 @@
+{
+  "file_name": "Customs Invoice PUNE - PUNE211137 (1).pdf",
+  "processing_time_ms": 125.23,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "PUNE211137",
+        "invoice_date": "11/2/2026",
+        "invoice_value": null,
+        "currency": "USD",
+        "consignor_name": "Philips India Ltd",
+        "consignee_name": "Philips India Ltd",
+        "po_number": null,
+        "hs_code": "9018199560",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "CN",
+        "incoterms": "CIP",
+        "line_items": [
+          {
+            "item_no": "2",
+            "material_no": "300015506491",
+            "description": "2 300015506491 Display CN 9018.19.9560 $5.63 $11.26",
+            "quantity": null,
+            "unit_price": 5.63,
+            "amount": 11.26,
+            "hs_code": null,
+            "country_of_origin": "CN"
+          },
+          {
+            "item_no": "2",
+            "material_no": "300015506551",
+            "description": "2 300015506551 Display CN 9018.19.9560 $5.63 $11.26",
+            "quantity": null,
+            "unit_price": 5.63,
+            "amount": 11.26,
+            "hs_code": null,
+            "country_of_origin": "CN"
+          },
+          {
+            "item_no": "2",
+            "material_no": "300015506841",
+            "description": "2 300015506841 Display CN 9018.19.9560 $4.85 $9.70",
+            "quantity": null,
+            "unit_price": 4.85,
+            "amount": 9.7,
+            "hs_code": null,
+            "country_of_origin": "CN"
+          },
+          {
+            "item_no": "2",
+            "material_no": "300014667501",
+            "description": "2 300014667501 Display CN 9402.90.0020 $142.59 $285.18",
+            "quantity": null,
+            "unit_price": 142.59,
+            "amount": 285.18,
+            "hs_code": null,
+            "country_of_origin": "CN"
+          }
+        ]
+      }
+    }
+  ]
+}

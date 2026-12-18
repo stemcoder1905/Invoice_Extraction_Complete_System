@@ -1,0 +1,72 @@
+{
+  "file_name": "inv - 2026-12-05T161344.039.pdf",
+  "processing_time_ms": 10520.14,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "20.11.2026",
+        "invoice_value": 6164.04,
+        "currency": "USD",
+        "consignor_name": null,
+        "consignee_name": null,
+        "po_number": "4423994951",
+        "hs_code": "8517620020",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "LICENCE",
+        "incoterms": "EXW",
+        "line_items": [
+          {
+            "item_no": "Honeywell ",
+            "material_no": null,
+            "description": "Honeywell (HPS) Houston Hubco 8461276293 20.11.2026",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 20.11,
+            "hs_code": "8461276293",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "22-2640650",
+            "material_no": null,
+            "description": "22-2640650 CN 20.11.2026",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 20.11,
+            "hs_code": null,
+            "country_of_origin": "CN"
+          },
+          {
+            "item_no": "001",
+            "material_no": "SI-920LN4",
+            "description": "001 SI-920LN4 8517.62.0020 EAR99 NLR CN 1 EA 2.054,68 2.054,68",
+            "quantity": 1.0,
+            "unit_price": 2054.68,
+            "amount": 2054.68,
+            "hs_code": null,
+            "country_of_origin": "CN"
+          },
+          {
+            "item_no": "002",
+            "material_no": "SI-920LN4",
+            "description": "002 SI-920LN4 8517.62.0020 EAR99 NLR CN 2EA 2.054,68 4.109,36",
+            "quantity": 2.0,
+            "unit_price": 2054.68,
+            "amount": 4109.36,
+            "hs_code": null,
+            "country_of_origin": "CN"
+          }
+        ]
+      }
+    }
+  ]
+}

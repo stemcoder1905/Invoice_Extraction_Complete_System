@@ -1,0 +1,31 @@
+{
+  "file_name": "2403268335_-_INVOICE_f053af64_signed.pdf",
+  "processing_time_ms": 33477.92,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "19.11.2026",
+        "invoice_value": 1587.1,
+        "currency": "USD",
+        "consignor_name": "Honeywell Measurex(lreland) Ltd",
+        "consignee_name": "Honeywell Technology Solutions Lab P Ltd",
+        "po_number": "A002427561",
+        "hs_code": null,
+        "container_number": null,
+        "gross_weight": 4.55,
+        "net_weight": 4.55,
+        "packages_count": null,
+        "country_of_origin": "China",
+        "incoterms": null,
+        "line_items": []
+      }
+    }
+  ]
+}

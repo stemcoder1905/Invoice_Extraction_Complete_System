@@ -1,0 +1,31 @@
+{
+  "file_name": "INV 385201504421.pdf",
+  "processing_time_ms": 17210.92,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "11/19/2026",
+        "invoice_value": null,
+        "currency": "USD",
+        "consignor_name": "High Voltage Electronics Corporation",
+        "consignee_name": "SuzhouIndustrialPark)Co.,Ltd",
+        "po_number": "4501449465",
+        "hs_code": null,
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "CHINA",
+        "incoterms": null,
+        "line_items": []
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "file_name": "INV 7(2).PDF",
-  "processing_time_ms": 141.54,
+  "processing_time_ms": 101.41,
   "total_invoices_found": 1,
   "invoices": [
     {
@@ -11,20 +11,42 @@
       "source": "pymupdf",
       "status": "VALID",
       "data": {
-        "invoice_number": null,
+        "invoice_number": "FV24 117985",
         "invoice_date": "18/12/2024",
-        "invoice_value": null,
+        "invoice_value": 2641.2,
         "currency": null,
-        "consignor_name": "POLG. IND. LINTZIRIN GAINA OTIS ELEVATOR COMPANY LIMITED",
+        "consignor_name": "TALLERES AGUI, S.A",
         "consignee_name": "POLG. IND. LINTZIRIN GAINA OTIS ELEVATOR COMPANY LIMITED",
         "po_number": null,
         "hs_code": null,
         "container_number": null,
-        "gross_weight": 25296.0,
-        "net_weight": 25296.0,
+        "gross_weight": 252.96,
+        "net_weight": 252.96,
         "packages_count": null,
         "country_of_origin": "Mercantil",
-        "incoterms": null
+        "incoterms": "EXW",
+        "line_items": [
+          {
+            "item_no": "1 PALLET O",
+            "material_no": "PALLET",
+            "description": "1 PALLET OF 1,80 X 0,70 X 0,80 M",
+            "quantity": null,
+            "unit_price": 0.7,
+            "amount": 0.8,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "18/03/2025",
+            "material_no": null,
+            "description": "18/03/2025 2.641,20",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 2641.2,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
       }
     }
   ]

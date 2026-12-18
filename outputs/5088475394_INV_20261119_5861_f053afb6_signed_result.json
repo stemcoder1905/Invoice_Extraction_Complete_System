@@ -1,0 +1,73 @@
+{
+  "file_name": "5088475394_INV_20261119_5861_f053afb6_signed.pdf",
+  "processing_time_ms": 17570.89,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "19/11/2026",
+        "invoice_value": 245.66,
+        "currency": null,
+        "consignor_name": "PHILIPSINDIALIMITED Philips India Limited",
+        "consignee_name": "PHILIPSINDIALIMITED Philips India Limited",
+        "po_number": "4523120051",
+        "hs_code": null,
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": 1,
+        "country_of_origin": null,
+        "incoterms": "CIP",
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": "100912585",
+            "description": "1 100912585 60x38x9 1.34",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1.34,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "1 PKGS TOT",
+            "material_no": null,
+            "description": "1 PKGS TOT. (M3)/GROSS: 0.020 / 1.34",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1.34,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "15.12",
+            "material_no": null,
+            "description": "15.12",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 15.12,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "19-NOV-202",
+            "material_no": null,
+            "description": "19-NOV-2026 1.34",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1.34,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

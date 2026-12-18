@@ -1,0 +1,45 @@
+{
+  "file_name": "INV 880123655234.pdf",
+  "processing_time_ms": 642.78,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "95965873",
+        "invoice_date": "95965873",
+        "invoice_value": null,
+        "currency": "EUR",
+        "consignor_name": "ADVANTECH EUROPE B.V",
+        "consignee_name": "ENINPH01 PHILIPS INDIA LTD",
+        "po_number": "84714100-TW",
+        "hs_code": "84714100",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "TW",
+        "incoterms": "EXW",
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": "DMS-SE24-00A5E",
+            "description": "1 DMS-SE24-00A5E 84714100-TW 1 433.15 433.15",
+            "quantity": null,
+            "unit_price": 433.15,
+            "amount": 433.15,
+            "hs_code": "84714100",
+            "country_of_origin": "TW"
+          }
+        ]
+      }
+    }
+  ]
+}

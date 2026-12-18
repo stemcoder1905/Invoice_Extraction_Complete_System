@@ -1,0 +1,65 @@
+{
+  "file_name": "inv_e053af05_signed.pdf",
+  "processing_time_ms": 103513.8,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "19.11.2026",
+        "invoice_value": 1064.07,
+        "currency": "USD",
+        "consignor_name": "Honeywell Measurex(lreland) Ltd",
+        "consignee_name": "HoneywellAutomation(l)Ltd",
+        "po_number": "411013PUNE-PUNE",
+        "hs_code": "8544200000",
+        "container_number": null,
+        "gross_weight": 128.0,
+        "net_weight": 128.0,
+        "packages_count": null,
+        "country_of_origin": "Mexico",
+        "incoterms": "EXW",
+        "line_items": [
+          {
+            "item_no": "000020",
+            "material_no": null,
+            "description": "000020 51308112-050 1 EA 1.064,07000 1.064,07 0%",
+            "quantity": 1.0,
+            "unit_price": null,
+            "amount": 1064.07,
+            "hs_code": "51308112",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "000010",
+            "material_no": null,
+            "description": "000010 51201397-915 1 EA 84,45000 84,45 0%",
+            "quantity": 1.0,
+            "unit_price": null,
+            "amount": 84.45,
+            "hs_code": "51201397",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "000010",
+            "material_no": null,
+            "description": "000010 51305896-100 1 EA 261,97000 261,97 %0",
+            "quantity": 1.0,
+            "unit_price": null,
+            "amount": 261.97,
+            "hs_code": "51305896",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "file_name": "inv_f053af09_signed (2).pdf",
+  "processing_time_ms": 5591.81,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "2026-11-21",
+        "invoice_value": 13236.82,
+        "currency": "USD",
+        "consignor_name": "Honeywell Sensing and Control(China) Co.,Ltd",
+        "consignee_name": "Manufacturer Honeywell Sensing and Control(China) Ca.,Ltd",
+        "po_number": "4422164123",
+        "hs_code": "9026209090",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "China",
+        "incoterms": "FOB",
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": null,
+            "description": "1 Pressure Sensor SSCSNBN010NDAA5 4422164123 300 4.79540 China 9026209090 1,438.62",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1438.62,
+            "hs_code": "4422164123",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "2.",
+            "material_no": null,
+            "description": "2. Pressure Sensor SSCSRRN004NDAA5 4423756750 1,000 5.89910 China 9026209090 5,899.10",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 5899.1,
+            "hs_code": "4423756750",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "3",
+            "material_no": null,
+            "description": "3 Pressure Sensor SSCSRRN004NDAA5 4423756750 1,000 5.89910 China 9026209090 5,899.10",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 5899.1,
+            "hs_code": "4423756750",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

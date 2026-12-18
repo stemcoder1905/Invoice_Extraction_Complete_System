@@ -1,0 +1,42 @@
+{
+  "file_name": "INV_385048725770_e053af0a_gray_signed.pdf",
+  "processing_time_ms": 16457.93,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "2026-10-31",
+        "invoice_value": null,
+        "currency": "USD",
+        "consignor_name": "PHILIPS INDIA LTD",
+        "consignee_name": "Philips India Limited",
+        "po_number": null,
+        "hs_code": "85444229",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "CHINA",
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "US9Y-41502",
+            "material_no": null,
+            "description": "US9Y-4150257552 300017243351 Cable Assembly 85444229 30 8.30 249.00",
+            "quantity": null,
+            "unit_price": 8.3,
+            "amount": 249.0,
+            "hs_code": "4150257552",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

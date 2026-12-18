@@ -1,0 +1,42 @@
+{
+  "file_name": "5415482903_INVOICE.pdf",
+  "processing_time_ms": 8503.14,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "5415482903",
+        "invoice_date": "2026-11-20",
+        "invoice_value": null,
+        "currency": "USD",
+        "consignor_name": "HONEYWELLTECHNOLOGYSOLUTIONSLABPVT.LTD",
+        "consignee_name": "HONEYWELLTECHNOLOGYSOLUTIONSLABPVT.LTD",
+        "po_number": null,
+        "hs_code": null,
+        "container_number": null,
+        "gross_weight": 0.0651,
+        "net_weight": 0.36,
+        "packages_count": 1,
+        "country_of_origin": null,
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "2",
+            "material_no": "92.67",
+            "description": "2 92.67 185.34USD 0.36KG",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 92.67,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

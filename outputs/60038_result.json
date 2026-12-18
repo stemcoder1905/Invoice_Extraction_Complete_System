@@ -1,36 +1,51 @@
 {
   "file_name": "60038.pdf",
+  "processing_time_ms": 192.52,
+  "total_invoices_found": 1,
   "invoices": [
     {
+      "pages": [
+        1
+      ],
+      "source": "pymupdf",
       "status": "VALID",
       "data": {
-        "file_name": "60038.pdf",
-        "page_sources": {
-          "page_1": "pymupdf"
-        },
-        "invoice_number": null,
-        "invoice_date": "27.09.2018",
-        "invoice_value": 1.0,
-        "purchase_order_number": null,
+        "invoice_number": "Invoice Date:05-04-2023",
+        "invoice_date": "05-04-2023",
+        "invoice_value": 55457.41,
         "currency": "INR",
-        "consignor_name": "#",
-        "consignor_address": null,
-        "consignee_name": null,
-        "consignee_address": null,
-        "number_of_packages": 1,
+        "consignor_name": "Phoenix Tech Zone Private Limited",
+        "consignee_name": "Phoenix Tech Zone Private Limited",
+        "po_number": null,
+        "hs_code": null,
+        "container_number": null,
         "gross_weight": 6.0,
         "net_weight": null,
-        "incoterms": "CIF",
+        "packages_count": 6,
         "country_of_origin": null,
-        "eccn": null,
-        "container_number": null,
-        "hs_code": [
-          "05042023"
-        ],
-        "cbm": null,
-        "freight_charges": null,
-        "tracking_id": null,
-        "line_items": []
+        "incoterms": "CIF",
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": null,
+            "description": "1 AS PER ANNEXURE ANNEXURE Nos 43 55,457.41",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 55457.41,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "55,457.41",
+            "material_no": null,
+            "description": "55,457.41",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 55457.41,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
       }
     }
   ]

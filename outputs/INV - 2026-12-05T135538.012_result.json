@@ -1,0 +1,52 @@
+{
+  "file_name": "INV - 2026-12-05T135538.012.pdf",
+  "processing_time_ms": 11277.42,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "11/23/2026",
+        "invoice_value": 2630.16,
+        "currency": "USD",
+        "consignor_name": "Eclipse combustion Pvt Ltd",
+        "consignee_name": "Eclipse Combustion Private Limited",
+        "po_number": "4423872979",
+        "hs_code": "8540204000",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "US",
+        "incoterms": "FCA",
+        "line_items": [
+          {
+            "item_no": "001",
+            "material_no": "C7061A1020",
+            "description": "001 C7061A1020/U 8540.20.4000 EAR99 NLR US 5EA 292.24 1,461.20",
+            "quantity": 5.0,
+            "unit_price": 292.24,
+            "amount": 1461.2,
+            "hs_code": null,
+            "country_of_origin": "US"
+          },
+          {
+            "item_no": "002",
+            "material_no": "C7061A1020",
+            "description": "002 C7061A1020/U 8540.20.4000 EAR99 NLR US 4EA 292.24 1,168.96",
+            "quantity": 4.0,
+            "unit_price": 292.24,
+            "amount": 1168.96,
+            "hs_code": null,
+            "country_of_origin": "US"
+          }
+        ]
+      }
+    }
+  ]
+}

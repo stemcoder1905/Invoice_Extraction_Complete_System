@@ -1,0 +1,62 @@
+{
+  "file_name": "INVOICE_Copy_of_invoice--E2026103104_e053afea_gray_signed.pdf",
+  "processing_time_ms": 8255.11,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "E2026103104",
+        "invoice_date": "20261031",
+        "invoice_value": null,
+        "currency": "CNY",
+        "consignor_name": "Otis Science and Technology Development(Shanghai) Co.,Ltd",
+        "consignee_name": "OTIS Elevator Company (India) Ltd",
+        "po_number": "87072101",
+        "hs_code": "87072101",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "PO",
+        "incoterms": "EXW",
+        "line_items": [
+          {
+            "item_no": "ACD5PCBA",
+            "material_no": null,
+            "description": "ACD5PCBA HAA26800BW2 2 87072101 4 541.23 1082.46",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 541.23,
+            "hs_code": "87072101",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "SPB3PCBBOA",
+            "material_no": null,
+            "description": "SPB3PCBBOARDACD5 HAA26800BY1 200 87073447 2 306.98 61396.00",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 306.98,
+            "hs_code": "87073447",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "RS14BOARD",
+            "material_no": null,
+            "description": "RS14BOARD DCA26800AL3 1000 87073447 50.37 50370.00",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 50.37,
+            "hs_code": "87073447",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

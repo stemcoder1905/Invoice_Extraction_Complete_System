@@ -1,0 +1,42 @@
+{
+  "file_name": "INVOICE (100).pdf",
+  "processing_time_ms": 162.86,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "00198471",
+        "invoice_date": "16-11-2026",
+        "invoice_value": 1445.0,
+        "currency": "EUR",
+        "consignor_name": null,
+        "consignee_name": null,
+        "po_number": "026-001",
+        "hs_code": "9404909000",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "026-001",
+            "material_no": null,
+            "description": "026-001 INSULATING FOAM (EV30 WHITE) - dim.: 600 x 300 x 5 mm / 500 € 2,89 € 1.445,00",
+            "quantity": null,
+            "unit_price": 2.89,
+            "amount": 1445.0,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

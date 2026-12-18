@@ -1,0 +1,73 @@
+{
+  "file_name": "5548292794_INV_20261120_3967.pdf",
+  "processing_time_ms": 21357.13,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "20/11/2026",
+        "invoice_value": null,
+        "currency": "USD",
+        "consignor_name": "PHILIPSINDIALIMITED Philips India Limited",
+        "consignee_name": "PHILIPSINDIALIMITED Philips India Limited",
+        "po_number": "4523122931",
+        "hs_code": "85437090",
+        "container_number": null,
+        "gross_weight": 0.3,
+        "net_weight": null,
+        "packages_count": 1,
+        "country_of_origin": null,
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": "100785559",
+            "description": "1 100785559 26×9x7 0.30",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 0.3,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "1 PKGSTOT.",
+            "material_no": "PKGSTOT",
+            "description": "1 PKGSTOT. (M3) / GROSS: 0.002/0.30",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 0.3,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "0.00",
+            "material_no": null,
+            "description": "0.00",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "20-NOV-202",
+            "material_no": null,
+            "description": "20-NOV-2026 0.30",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 0.3,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "file_name": "001019108403.INV.STR.HPS.CST.20261120.131147.20261120.132703.205890.PDF",
+  "processing_time_ms": 91823.95,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "12.11.2026",
+        "invoice_value": 7371.0,
+        "currency": "USD",
+        "consignor_name": "Properties Pvt. Ltd",
+        "consignee_name": "Properties Pvt. Ltd",
+        "po_number": "28000011118",
+        "hs_code": "82443010",
+        "container_number": null,
+        "gross_weight": 2.0,
+        "net_weight": 5669310.0,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": "FCA",
+        "line_items": [
+          {
+            "item_no": "82443010/1",
+            "material_no": null,
+            "description": "82443010/19.11.2026",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 19.11,
+            "hs_code": "82443010",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

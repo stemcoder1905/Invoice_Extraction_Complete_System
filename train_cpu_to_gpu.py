@@ -36,7 +36,7 @@ class InvoiceNERDataset(Dataset):
             tags = row["ner_tags"]
             enc = tokenizer(
                 words,
-                is_split_into_words=True,
+                boxes=boxes,
                 truncation=True,
                 max_length=max_len,
                 padding="max_length",

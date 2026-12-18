@@ -1,0 +1,43 @@
+{
+  "file_name": "INV - 2026-12-05T174413.292.pdf",
+  "processing_time_ms": 798.85,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "19.11.2026",
+        "invoice_value": 1053.66,
+        "currency": "EUR",
+        "consignor_name": "Elster-Instromet India Pvt Ltd",
+        "consignee_name": "HPSS CH A2 A3 A4, Tirupati Estatet Ltd",
+        "po_number": "266062811",
+        "hs_code": "80080034",
+        "container_number": null,
+        "gross_weight": 31.0,
+        "net_weight": 1.0,
+        "packages_count": null,
+        "country_of_origin": "Totals",
+        "incoterms": "EXW",
+        "line_items": [
+          {
+            "item_no": "000020",
+            "material_no": null,
+            "description": "000020 80080034-ELS 2 EA 526,83 1.053,66 0%",
+            "quantity": 2.0,
+            "unit_price": 526.83,
+            "amount": 1053.66,
+            "hs_code": "80080034",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

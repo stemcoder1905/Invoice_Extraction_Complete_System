@@ -1,0 +1,367 @@
+{
+  "file_name": "INVOICE (99).pdf",
+  "processing_time_ms": 1155.16,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "18-Nov-2026",
+        "invoice_value": 2732.36,
+        "currency": "EUR",
+        "consignor_name": null,
+        "consignee_name": null,
+        "po_number": null,
+        "hs_code": "85322500",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": "EXW",
+        "line_items": [
+          {
+            "item_no": "412408576",
+            "material_no": null,
+            "description": "412408576 1646,0000 pc 0,00 % 1,66 € pc 2.732,36",
+            "quantity": 0.0,
+            "unit_price": 1.66,
+            "amount": 2732.36,
+            "hs_code": "412408576",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "2.732,36",
+            "material_no": null,
+            "description": "2.732,36 0,00 0,00 0,00",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "2732,36",
+            "material_no": null,
+            "description": "2732,36 0,00 0,00 2732,36 0,00 0,00 2732,36",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "0,00",
+            "material_no": null,
+            "description": "0,00 0,00 0,00 0,00",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "412356037",
+            "material_no": null,
+            "description": "412356037 2953,0000 pc 0,00 % 0,64 € pc 1.889,92",
+            "quantity": 0.0,
+            "unit_price": 0.64,
+            "amount": 1889.92,
+            "hs_code": "412356037",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "1.889,92",
+            "material_no": null,
+            "description": "1.889,92 0,00 0,00 0,00",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "1889,92",
+            "material_no": null,
+            "description": "1889,92 0,00 0,00 1889,92 0,00 0,00 1889,92",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "0,00",
+            "material_no": null,
+            "description": "0,00 0,00 0,00 0,00",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "412013657",
+            "material_no": null,
+            "description": "412013657 3308,0000 pc 0,00 % 0,10 € pc 330,80",
+            "quantity": 0.0,
+            "unit_price": 0.1,
+            "amount": 330.8,
+            "hs_code": "412013657",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "330,80",
+            "material_no": null,
+            "description": "330,80 0,00 0,00 0,00",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "330,80",
+            "material_no": null,
+            "description": "330,80 0,00 0,00 330,80 0,00 0,00 330,80",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 330.8,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "0,00",
+            "material_no": null,
+            "description": "0,00 0,00 0,00 0,00",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "420422000",
+            "material_no": null,
+            "description": "420422000 1555,0000 pc 0,00 % 1,81 € pc 2.814,55",
+            "quantity": 0.0,
+            "unit_price": 1.81,
+            "amount": 2814.55,
+            "hs_code": "420422000",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "2.814,55",
+            "material_no": null,
+            "description": "2.814,55 0,00 0,00 0,00",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "2814,55",
+            "material_no": null,
+            "description": "2814,55 0,00 0,00 2814,55 0,00 0,00 2814,55",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "0,00",
+            "material_no": null,
+            "description": "0,00 0,00 0,00 0,00",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "412013626",
+            "material_no": null,
+            "description": "412013626 495,0000 pc 0,00 % 0,20 € pc 99,00",
+            "quantity": 0.0,
+            "unit_price": 0.2,
+            "amount": 99.0,
+            "hs_code": "412013626",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "99,00",
+            "material_no": null,
+            "description": "99,00 0,00 0,00 0,00",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "99,00",
+            "material_no": null,
+            "description": "99,00 0,00 0,00 99,00 0,00 0,00 99,00",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 99.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "0,00",
+            "material_no": null,
+            "description": "0,00 0,00 0,00 0,00",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "420414098",
+            "material_no": null,
+            "description": "420414098 2864,0000 pc 0,00 % 1,73 € pc 4.954,72",
+            "quantity": 0.0,
+            "unit_price": 1.73,
+            "amount": 4954.72,
+            "hs_code": "420414098",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "4.954,72",
+            "material_no": null,
+            "description": "4.954,72 0,00 0,00 0,00",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "4954,72",
+            "material_no": null,
+            "description": "4954,72 0,00 0,00 4954,72 0,00 0,00 4954,72",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "0,00",
+            "material_no": null,
+            "description": "0,00 0,00 0,00 0,00",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "412334684",
+            "material_no": null,
+            "description": "412334684 7500,0000 pc 0,00 % 1,10 € pc 8.250,00",
+            "quantity": 0.0,
+            "unit_price": 1.1,
+            "amount": 8250.0,
+            "hs_code": "412334684",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "8.250,00",
+            "material_no": null,
+            "description": "8.250,00 0,00 0,00 0,00",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "8250,00",
+            "material_no": null,
+            "description": "8250,00 0,00 0,00 8250,00 0,00 0,00 8250,00",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "0,00",
+            "material_no": null,
+            "description": "0,00 0,00 0,00 0,00",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "412317793",
+            "material_no": null,
+            "description": "412317793 500,0000 pc 0,00 % 0,20 € pc 100,00",
+            "quantity": 0.0,
+            "unit_price": 0.2,
+            "amount": 100.0,
+            "hs_code": "412317793",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "100,00",
+            "material_no": null,
+            "description": "100,00 0,00 0,00 0,00",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "100,00",
+            "material_no": null,
+            "description": "100,00 0,00 0,00 100,00 0,00 0,00 100,00",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 100.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "0,00",
+            "material_no": null,
+            "description": "0,00 0,00 0,00 0,00",
+            "quantity": null,
+            "unit_price": 0.0,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

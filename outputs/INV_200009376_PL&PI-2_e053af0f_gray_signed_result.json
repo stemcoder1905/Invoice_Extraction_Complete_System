@@ -1,0 +1,31 @@
+{
+  "file_name": "INV_200009376_PL&PI-2_e053af0f_gray_signed.pdf",
+  "processing_time_ms": 21423.73,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "200009376",
+        "invoice_date": null,
+        "invoice_value": 3502.0,
+        "currency": "USD",
+        "consignor_name": "KEWAUNEE LABWAY INDIA PVT LTD",
+        "consignee_name": "KEWAUNEE LABWAY INDIA PRIVATE LIMITED",
+        "po_number": null,
+        "hs_code": "84148090",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": "EXW",
+        "line_items": []
+      }
+    }
+  ]
+}

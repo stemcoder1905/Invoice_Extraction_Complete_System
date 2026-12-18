@@ -1,0 +1,42 @@
+{
+  "file_name": "INVOICE_e053af8a_gray_signed.pdf",
+  "processing_time_ms": 6774.8,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "11/18/2026",
+        "invoice_value": 1133.16,
+        "currency": "USD",
+        "consignor_name": "Seaway Plastics Engineering LLC",
+        "consignee_name": "Seaway Plastics Engineering LLC",
+        "po_number": "4501444381",
+        "hs_code": "4501444381",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": "FOB",
+        "line_items": [
+          {
+            "item_no": "393315-07",
+            "material_no": null,
+            "description": "393315-07 399.00 4535-302-54431 Plastic Dummy Plug 4501444381 $2.840 $1,133.16",
+            "quantity": null,
+            "unit_price": 399.0,
+            "amount": 1133.16,
+            "hs_code": "4501444381",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "file_name": "INV 8607041575.pdf",
+  "processing_time_ms": 18988.03,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": null,
+        "invoice_value": 1750.0,
+        "currency": "USD",
+        "consignor_name": "Promate Solutions Corporation",
+        "consignee_name": "Philips India Limited",
+        "po_number": "4501435325",
+        "hs_code": "85285200004",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "1,700.00 $",
+            "material_no": null,
+            "description": "1,700.00 $ 1,700.00",
+            "quantity": null,
+            "unit_price": 1700.0,
+            "amount": 1700.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "0.00",
+            "material_no": null,
+            "description": "0.00",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "file_name": "INVOICE_e053af99_signed.pdf",
+  "processing_time_ms": 8771.64,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "23/11/2026",
+        "invoice_value": 132.68,
+        "currency": null,
+        "consignor_name": "PHILIPSINDIA LIMITED",
+        "consignee_name": "PHILIPSINDIA LIMITED",
+        "po_number": "4523130351",
+        "hs_code": "90181900",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": 1,
+        "country_of_origin": null,
+        "incoterms": "CIP",
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": "100912972",
+            "description": "1 100912972 34×28x9 0.76",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 0.76,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "1 PKGS TOT",
+            "material_no": null,
+            "description": "1 PKGS TOT. (M3)/GROSS: 0.009/ 0.76",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 0.76,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

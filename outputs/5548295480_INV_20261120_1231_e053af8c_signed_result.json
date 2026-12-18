@@ -1,0 +1,94 @@
+{
+  "file_name": "5548295480_INV_20261120_1231_e053af8c_signed.pdf",
+  "processing_time_ms": 25425.46,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "20/11/2026",
+        "invoice_value": 8984.68,
+        "currency": "USD",
+        "consignor_name": "PHILIPS INDIA LIMITED",
+        "consignee_name": "PHILIPS INDIA LIMITED",
+        "po_number": "4523124107",
+        "hs_code": "90181900",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": 1,
+        "country_of_origin": null,
+        "incoterms": "CIP",
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": "500043722",
+            "description": "1 500043722 66x39x11 2.18",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 2.18,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "1",
+            "material_no": "500043996",
+            "description": "1 500043996 84x54x78 60.00",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 60.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "1",
+            "material_no": "500043724",
+            "description": "1 500043724 92 ×62x 90 67.00",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 67.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "3 PKGS TOT",
+            "material_no": null,
+            "description": "3 PKGS TOT. (M3) / GROSS: 0.896 / 129.18",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 129.18,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "568.50",
+            "material_no": null,
+            "description": "568.50",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 568.5,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "20-NOV-202",
+            "material_no": null,
+            "description": "20-NOV-2026 2.18",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 2.18,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

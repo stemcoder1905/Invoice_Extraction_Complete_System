@@ -1,0 +1,31 @@
+{
+  "file_name": "INV_e053af4f_signed.pdf",
+  "processing_time_ms": 8624.48,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "11/18/2026",
+        "invoice_value": 1770.0,
+        "currency": "USD",
+        "consignor_name": "Honeywell AutomationIndia Limited",
+        "consignee_name": "Honeywell AutomationIndia Limited",
+        "po_number": "4423559521",
+        "hs_code": "9031808085",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "VALUEINUSD",
+        "incoterms": "FCA",
+        "line_items": []
+      }
+    }
+  ]
+}

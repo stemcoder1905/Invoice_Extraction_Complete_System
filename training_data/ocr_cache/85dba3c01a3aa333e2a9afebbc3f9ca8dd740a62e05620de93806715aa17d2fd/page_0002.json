@@ -1,0 +1,1 @@
+{"cache_version": 1, "source": "rapidocr", "tokens": [], "text_quality": {"score": 0.0, "word_count": 0, "character_count": 0, "coverage": 0.0, "line_count": 0, "printable_ratio": 0.0, "low_confidence_ratio": 1.0, "drawing_count": 0, "blank_page_skipped": false, "ocr_triggered": true, "ocr_confidence": 0.0}, "width": 850, "height": 1100}

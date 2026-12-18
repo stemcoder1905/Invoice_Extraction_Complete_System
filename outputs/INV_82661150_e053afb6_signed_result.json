@@ -1,0 +1,105 @@
+{
+  "file_name": "INV_82661150_e053afb6_signed.PDF",
+  "processing_time_ms": 533.39,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "2026-11-17",
+        "invoice_value": 3219.06,
+        "currency": "USD",
+        "consignor_name": "Philips Medical Systems NL BV",
+        "consignee_name": "Philips Ship to 473858 India Limited",
+        "po_number": null,
+        "hs_code": "4501449595",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": 5,
+        "country_of_origin": "India",
+        "incoterms": "CIP",
+        "line_items": [
+          {
+            "item_no": "4512-201-1",
+            "material_no": null,
+            "description": "4512-201-11922 2 1,609.53 3,219.06",
+            "quantity": null,
+            "unit_price": 1609.53,
+            "amount": 3219.06,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "3000-099-4",
+            "material_no": null,
+            "description": "3000-099-48491 4 31.87 127.48",
+            "quantity": null,
+            "unit_price": 31.87,
+            "amount": 127.48,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "3000-084-4",
+            "material_no": null,
+            "description": "3000-084-40621 2 48.99 97.98",
+            "quantity": null,
+            "unit_price": 48.99,
+            "amount": 97.98,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "3000-097-3",
+            "material_no": null,
+            "description": "3000-097-35121 2 610.02 1,220.04",
+            "quantity": null,
+            "unit_price": 610.02,
+            "amount": 1220.04,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "4512-201-1",
+            "material_no": null,
+            "description": "4512-201-12001 3 82.04 246.12",
+            "quantity": null,
+            "unit_price": 82.04,
+            "amount": 246.12,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "4598-012-0",
+            "material_no": null,
+            "description": "4598-012-05916 2 3,566.72 7,133.44",
+            "quantity": null,
+            "unit_price": 3566.72,
+            "amount": 7133.44,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "0%",
+            "material_no": null,
+            "description": "0% Output Tax 0.00",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

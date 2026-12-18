@@ -1,0 +1,63 @@
+{
+  "file_name": "inv - 2026-12-05T140318.872.pdf",
+  "processing_time_ms": 14601.94,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "S01000147289",
+        "invoice_date": "23-Nov-2026",
+        "invoice_value": 2114.08,
+        "currency": "USD",
+        "consignor_name": "Delivery address Customer address HoneywellAutomation India Ltd",
+        "consignee_name": "HoneywellAutomationIndia Ltd",
+        "po_number": "90 days net",
+        "hs_code": "8517620000",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "Canada",
+        "incoterms": "FCA",
+        "line_items": [
+          {
+            "item_no": "11/23/2026",
+            "material_no": null,
+            "description": "11/23/2026 2.00 Pcs 528.52 1,057.04",
+            "quantity": 2.0,
+            "unit_price": 528.52,
+            "amount": 1057.04,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "11/23/2026",
+            "material_no": null,
+            "description": "11/23/2026 2.00 Pcs 528.52 1,057.04",
+            "quantity": 2.0,
+            "unit_price": 528.52,
+            "amount": 1057.04,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "2,114.08",
+            "material_no": null,
+            "description": "2,114.08 000",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 2114.08,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

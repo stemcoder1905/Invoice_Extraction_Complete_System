@@ -1,0 +1,63 @@
+{
+  "file_name": "7112622720_INV_20261119_2428.pdf",
+  "processing_time_ms": 51859.66,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "19/11/2026",
+        "invoice_value": 4341.93,
+        "currency": null,
+        "consignor_name": "PHILIPSINDIA LIMITED",
+        "consignee_name": "PHILIPSINDIA LIMITED",
+        "po_number": "4523118081",
+        "hs_code": "90181200",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": 1,
+        "country_of_origin": null,
+        "incoterms": "CIP",
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": "100912561",
+            "description": "1 100912561 38x36x8 1.00",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "1 PKGS TOT",
+            "material_no": null,
+            "description": "1 PKGS TOT. (M3) / GROSS: 0.011/ 1.00",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "19-NOV-202",
+            "material_no": null,
+            "description": "19-NOV-2026 1.00",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1.0,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

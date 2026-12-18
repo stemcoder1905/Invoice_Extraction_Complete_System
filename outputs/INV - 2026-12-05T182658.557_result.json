@@ -1,0 +1,103 @@
+{
+  "file_name": "INV - 2026-12-05T182658.557.pdf",
+  "processing_time_ms": 55695.16,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "11/18/2026",
+        "invoice_value": 650.94,
+        "currency": "USD",
+        "consignor_name": "Eclipse combustion Pvt Ltd",
+        "consignee_name": "Eclipse combustion Pvt Ltd",
+        "po_number": "4423991859",
+        "hs_code": "7307995045",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "PREPAID",
+        "incoterms": "FCA",
+        "line_items": [
+          {
+            "item_no": "650.94",
+            "material_no": null,
+            "description": "650.94",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 650.94,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "650.94",
+            "material_no": null,
+            "description": "650.94",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 650.94,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "002",
+            "material_no": "15796-13",
+            "description": "002 15796-13 7320.20.5045 EAR99 NLR US 1EA 22.30 22.30",
+            "quantity": 1.0,
+            "unit_price": 22.3,
+            "amount": 22.3,
+            "hs_code": null,
+            "country_of_origin": "US"
+          },
+          {
+            "item_no": "54.64",
+            "material_no": null,
+            "description": "54.64",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 54.64,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "003",
+            "material_no": "EC11132",
+            "description": "003 EC11132 8421.99.0180 EAR99 NLR US 2 EA 27.32",
+            "quantity": 2.0,
+            "unit_price": null,
+            "amount": 27.32,
+            "hs_code": null,
+            "country_of_origin": "US"
+          },
+          {
+            "item_no": "005",
+            "material_no": "50126752-001",
+            "description": "005 50126752-001 7326.90.8688 EAR99 NLR US 2EA 40.69 81.38",
+            "quantity": 2.0,
+            "unit_price": 40.69,
+            "amount": 81.38,
+            "hs_code": "50126752",
+            "country_of_origin": "US"
+          },
+          {
+            "item_no": "23.15 185.",
+            "material_no": null,
+            "description": "23.15 185.20",
+            "quantity": null,
+            "unit_price": 23.15,
+            "amount": 185.2,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

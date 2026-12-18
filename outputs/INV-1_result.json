@@ -1,0 +1,206 @@
+{
+  "file_name": "INV-1.pdf",
+  "processing_time_ms": 98952.63,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "2026-11-19",
+        "invoice_value": 1346.58,
+        "currency": "USD",
+        "consignor_name": "Honeywell Sensing and Control(China) Co.,Ltd",
+        "consignee_name": "Honeywell Sensing and Control(China) Co., Ltd",
+        "po_number": "4423865806",
+        "hs_code": "9026801000",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "China",
+        "incoterms": "EXW",
+        "line_items": [
+          {
+            "item_no": "673.29",
+            "material_no": null,
+            "description": "673.29",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 673.29,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "673.29",
+            "material_no": null,
+            "description": "673.29",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 673.29,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "1",
+            "material_no": null,
+            "description": "1 Pressure Sensor PX3AN2BF010BSCHLC 4423321622 500 18.28480 China 9026209090 9,142.40",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 9142.4,
+            "hs_code": "4423321622",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "2",
+            "material_no": null,
+            "description": "2 Pressure Sensor PX3AN2BF010BSCHLC 4423321622 60 18.28483 China 9026209090 1,097.09",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1097.09,
+            "hs_code": "4423321622",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "Pressure S",
+            "material_no": null,
+            "description": "Pressure Sensor PX3AN2BF010BSCHLC 4422019855 240 15.93046 China 9026209090 3,823.31",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 3823.31,
+            "hs_code": "4422019855",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "PX3AN2BF01",
+            "material_no": null,
+            "description": "PX3AN2BF016BSCHL 4423266787 472 18.23350 China 9026209090 8,606.21",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 8606.21,
+            "hs_code": "4423266787",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "Thermostat",
+            "material_no": null,
+            "description": "Thermostat 2455R--01000076 4423755967 500 0.81148 China 9032100000 405.74",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 405.74,
+            "hs_code": "01000076",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "Pressure S",
+            "material_no": null,
+            "description": "Pressure Sensor ABP2MANT015PAAA3X 4422546427 512 2.45254 China 9026209090 1,255.70",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1255.7,
+            "hs_code": "4422546427",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "Pressure S",
+            "material_no": null,
+            "description": "Pressure Sensor ABPDANV150PGAA5 4423810246 1,000 3.36522 China 9026209090 3,365.22",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 3365.22,
+            "hs_code": "4423810246",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "Pressure S",
+            "material_no": null,
+            "description": "Pressure Sensor ABPDANV150PGAA5 4422976804 1,000 3.36522 China 9026209090 3,365.22",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 3365.22,
+            "hs_code": "4422976804",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "4423889350",
+            "material_no": null,
+            "description": "4423889350 500 3.35478 China 9026209090 1,677.39",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1677.39,
+            "hs_code": "4423889350",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "5",
+            "material_no": null,
+            "description": "5 Pressure Sensor GPTJG3YN100BSCHX 4423870236 100 10.98140 China 9026209090 1,098.14",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1098.14,
+            "hs_code": "4423870236",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "6",
+            "material_no": null,
+            "description": "6 Pressure Sensor GPTJG3YN400BSCHX 4423870238 100 11.06340 China 9026209090 1,106.34",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1106.34,
+            "hs_code": "4423870238",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "7",
+            "material_no": null,
+            "description": "7 Pressure Sensor GPTJG3YN600BSCHX 4423870239 100 11.05900 China 9026209090 1,105.90",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1105.9,
+            "hs_code": "4423870239",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "low pressu",
+            "material_no": null,
+            "description": "low pressure switch LEF00060BKPNKCAA2 4422708064 300 5.53980 China 8536500090 1,661.94",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1661.94,
+            "hs_code": "4422708064",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "lowpressur",
+            "material_no": null,
+            "description": "lowpressure switch LEF00060BKPNKCAA2 4422708054 210 5.53981 China 8536500090 1,163.36",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1163.36,
+            "hs_code": "4422708054",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "8536500090",
+            "material_no": null,
+            "description": "8536500090 2,714.50",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 2714.5,
+            "hs_code": "8536500090",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

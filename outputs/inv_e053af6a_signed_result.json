@@ -1,0 +1,42 @@
+{
+  "file_name": "inv_e053af6a_signed.pdf",
+  "processing_time_ms": 7000.69,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "24.11.2026",
+        "invoice_value": 6396.0,
+        "currency": "USD",
+        "consignor_name": "Honeyweli Healthcare Sotutians GmbH",
+        "consignee_name": "Estate Honeywell Automation (l) Ltd",
+        "po_number": null,
+        "hs_code": "902710",
+        "container_number": null,
+        "gross_weight": 113.76,
+        "net_weight": 113.76,
+        "packages_count": 200,
+        "country_of_origin": null,
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "8139851456",
+            "material_no": null,
+            "description": "8139851456/000010 E07-00-0001 200,000 BOX 31,98 6.396,00",
+            "quantity": null,
+            "unit_price": 31.98,
+            "amount": 6396.0,
+            "hs_code": "8139851456",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

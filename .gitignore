@@ -1,5 +1,7 @@
 ﻿venv/
 __pycache__/
+.pytest_cache/
+_backup_original/
 *.onnx
 *.bin
 *.pt

@@ -1,0 +1,42 @@
+{
+  "file_name": "INV - 2026-12-05T162933.622.pdf",
+  "processing_time_ms": 105.22,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "8461273413",
+        "invoice_date": "2026-11-20",
+        "invoice_value": 4.59,
+        "currency": "USD",
+        "consignor_name": "Honeywell(Tianjin)Limited",
+        "consignee_name": "Hadapsar Industrial Estate Honeywell Automation (I) Ltd",
+        "po_number": "4424065183",
+        "hs_code": "8544422100",
+        "container_number": null,
+        "gross_weight": 94.0,
+        "net_weight": 84.0,
+        "packages_count": 1,
+        "country_of_origin": "China",
+        "incoterms": "EXW",
+        "line_items": [
+          {
+            "item_no": "266234483",
+            "material_no": null,
+            "description": "266234483 4424065183 51202330-300 CABLE, BATTERY RAM CHARGER 30IN 8544422100 80V China 4 Pcs 4.59 18.36 USD",
+            "quantity": 4.0,
+            "unit_price": 4.59,
+            "amount": 18.36,
+            "hs_code": "266234483",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

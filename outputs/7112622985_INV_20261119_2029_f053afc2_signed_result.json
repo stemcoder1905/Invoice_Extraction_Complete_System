@@ -1,0 +1,63 @@
+{
+  "file_name": "7112622985_INV_20261119_2029_f053afc2_signed.pdf",
+  "processing_time_ms": 53870.37,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "19/11/2026",
+        "invoice_value": 985.41,
+        "currency": "USD",
+        "consignor_name": "PHILIPSINDIALIMITED Philips India Limited",
+        "consignee_name": "PHILIPSINDIALIMITED Philips India Limited",
+        "po_number": "4523119856",
+        "hs_code": "90181300",
+        "container_number": null,
+        "gross_weight": 2.92,
+        "net_weight": null,
+        "packages_count": 1,
+        "country_of_origin": null,
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": "100785394",
+            "description": "1 100785394 45x40x18 2.92",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 2.92,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "1 PKGS TOT",
+            "material_no": null,
+            "description": "1 PKGS TOT. (M3) / GROSS: 0.032/ 2.92",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 2.92,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "19-NOV-202",
+            "material_no": null,
+            "description": "19-NOV-2026 2.92",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 2.92,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

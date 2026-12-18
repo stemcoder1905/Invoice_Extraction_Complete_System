@@ -1,0 +1,42 @@
+{
+  "file_name": "534113430292-1.pdf",
+  "processing_time_ms": 11727.29,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "+91-040-68478400",
+        "invoice_date": "11/19/2026",
+        "invoice_value": 1100.0,
+        "currency": "USD",
+        "consignor_name": "AXONENTERPRISE,INC",
+        "consignee_name": "AXONENTERPRISE,INC",
+        "po_number": null,
+        "hs_code": null,
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "UNITED",
+        "incoterms": "CPT",
+        "line_items": [
+          {
+            "item_no": "2",
+            "material_no": null,
+            "description": "2 N/A AB5prototypecamera(Prototype camera—sample) 8525.89.5050 550.00 $1,100.00",
+            "quantity": null,
+            "unit_price": 550.0,
+            "amount": 1100.0,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "file_name": "9630775184_INV_20261119_8389.pdf",
+  "processing_time_ms": 48941.77,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "19/11/2026",
+        "invoice_value": 1686.76,
+        "currency": null,
+        "consignor_name": "PHILIPSINDIA LIMITED",
+        "consignee_name": "PHILIPSINDIA LIMITED",
+        "po_number": "4523119341",
+        "hs_code": "85013170",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": 1,
+        "country_of_origin": null,
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "100785342",
+            "material_no": null,
+            "description": "100785342 41x33x19 5.34",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 5.34,
+            "hs_code": "100785342",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "1 PKGS TOT",
+            "material_no": null,
+            "description": "1 PKGS TOT. (M3)/GROSS: 0.026 / 5.34",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 5.34,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "0.00",
+            "material_no": null,
+            "description": "0.00",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 0.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "19-NOV-202",
+            "material_no": null,
+            "description": "19-NOV-2026 5.34",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 5.34,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

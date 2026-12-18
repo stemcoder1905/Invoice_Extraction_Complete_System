@@ -1,0 +1,42 @@
+{
+  "file_name": "CI_1710553250_25-11-2026-101217-2_e053aff7_signed.pdf",
+  "processing_time_ms": 20117.87,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "E2026111304",
+        "invoice_date": "20261113",
+        "invoice_value": 2257.8,
+        "currency": "CNY",
+        "consignor_name": "Otis Science and Technology Development (Shanghai) Co., Ltd",
+        "consignee_name": "OTISElevator Company(India)Ltd",
+        "po_number": "87073447",
+        "hs_code": "87073447",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": "EXW",
+        "line_items": [
+          {
+            "item_no": "SOMBOARD",
+            "material_no": null,
+            "description": "SOMBOARD HAA26800AJ1 30 87073447 9 75.26 2257.80",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 75.26,
+            "hs_code": "87073447",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

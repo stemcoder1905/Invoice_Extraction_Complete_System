@@ -1,0 +1,31 @@
+{
+  "file_name": "52WN26344AA&52WN26379A&52WN26417A_CI_e053afcc_gray_signed.pdf",
+  "processing_time_ms": 7183.4,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "CPO202604286",
+        "invoice_date": "2026-10-21",
+        "invoice_value": 3050.04,
+        "currency": "CNY",
+        "consignor_name": "Otis Science and Technology Development (Shanghai) Co., Ltd",
+        "consignee_name": "OTIS ELEVATOR COMPANY INDIA LTD",
+        "po_number": null,
+        "hs_code": null,
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "Consignee",
+        "incoterms": "EXW",
+        "line_items": []
+      }
+    }
+  ]
+}

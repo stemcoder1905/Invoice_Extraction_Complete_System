@@ -1,0 +1,54 @@
+{
+  "file_name": "INV_e053afaa_signed.pdf",
+  "processing_time_ms": 56346.44,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "17.11.2026",
+        "invoice_value": 10080.0,
+        "currency": "USD",
+        "consignor_name": "Life SafetyDistribution GmbH",
+        "consignee_name": "HoneywellAutomationIndia Limited",
+        "po_number": "411013PUNE-PUNE",
+        "hs_code": "90268080",
+        "container_number": null,
+        "gross_weight": 7.0,
+        "net_weight": 7.0,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "17.11.2026",
+            "material_no": null,
+            "description": "17.11.2026 Life SafetyDistribution GmbH",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 17.11,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "17.11.2026",
+            "material_no": null,
+            "description": "17.11.2026",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 17.11,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "file_name": "13822736734_UPS_6187147714_CI.pdf",
+  "processing_time_ms": 665.51,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "13822736734",
+        "invoice_date": "22-Nov-2026",
+        "invoice_value": 311767.51,
+        "currency": "USD",
+        "consignor_name": "Qualcomm Semiconductor Limited",
+        "consignee_name": "Qualcomm Technologies, Inc",
+        "po_number": "281000011408",
+        "hs_code": "281000011408",
+        "container_number": null,
+        "gross_weight": 128.387,
+        "net_weight": 1.025,
+        "packages_count": 222,
+        "country_of_origin": "TW",
+        "incoterms": "CIP",
+        "line_items": [
+          {
+            "item_no": "500137949",
+            "material_no": null,
+            "description": "500137949 281000011410 0.781 0.781 838.574032 838.57",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 838.57,
+            "hs_code": "500137949",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

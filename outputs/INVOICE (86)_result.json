@@ -1,0 +1,42 @@
+{
+  "file_name": "INVOICE (86).pdf",
+  "processing_time_ms": 131.77,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "11/2/2026",
+        "invoice_value": null,
+        "currency": "USD",
+        "consignor_name": null,
+        "consignee_name": null,
+        "po_number": "4501448913",
+        "hs_code": "8000002238",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": 2,
+        "country_of_origin": "US",
+        "incoterms": "FCA",
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": null,
+            "description": "1 P/N: 8000002238 MFG: AVT US 9 $95.45 $859.05",
+            "quantity": null,
+            "unit_price": 95.45,
+            "amount": 859.05,
+            "hs_code": "8000002238",
+            "country_of_origin": "US"
+          }
+        ]
+      }
+    }
+  ]
+}

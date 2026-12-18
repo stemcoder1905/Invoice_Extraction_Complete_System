@@ -1,0 +1,62 @@
+{
+  "file_name": "INV_e053affa_signed.pdf",
+  "processing_time_ms": 8933.01,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "11/19/2026",
+        "invoice_value": 542.6,
+        "currency": "USD",
+        "consignor_name": "Eclipse combustion Pvt Ltd",
+        "consignee_name": "Eclipse combustion Pvt Ltd",
+        "po_number": "4423761055",
+        "hs_code": "8537109170",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "NUMBEROFPACKAGES",
+        "incoterms": "FCA",
+        "line_items": [
+          {
+            "item_no": "001 EC7850",
+            "material_no": "EC7850A1072",
+            "description": "001 EC7850A1072/U 8537.10.9170 EAR99 NLR MX 4EA 105.50 422.00",
+            "quantity": 4.0,
+            "unit_price": 105.5,
+            "amount": 422.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "002 EC7823",
+            "material_no": "EC7823A1004",
+            "description": "002 EC7823A1004/U 8537.10.9170 EAR99 NLR MX 1EA 120.60 120.60",
+            "quantity": 1.0,
+            "unit_price": 120.6,
+            "amount": 120.6,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "542.60",
+            "material_no": null,
+            "description": "542.60",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 542.6,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

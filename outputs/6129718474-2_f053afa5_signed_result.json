@@ -1,0 +1,31 @@
+{
+  "file_name": "6129718474-2_f053afa5_signed.pdf",
+  "processing_time_ms": 21407.76,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "ZKG64063",
+        "invoice_date": null,
+        "invoice_value": null,
+        "currency": "USD",
+        "consignor_name": "Siliconware Precision Industries Co.,Ltd",
+        "consignee_name": "Qualcomm Global Trading Pte.Ltd",
+        "po_number": null,
+        "hs_code": null,
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": null,
+        "line_items": []
+      }
+    }
+  ]
+}

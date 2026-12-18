@@ -1,0 +1,42 @@
+{
+  "file_name": "INV_e053aff1_signed.pdf",
+  "processing_time_ms": 7003.97,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "20/11/2026",
+        "invoice_value": 1000000.0,
+        "currency": "EUR",
+        "consignor_name": "CREDEMCREDITO EMILIANO HONEYWELLAUTOMATION(I) LTD",
+        "consignee_name": "IT68U0303201600010000850456 ISPAT PROFILE INDIA LTD",
+        "po_number": null,
+        "hs_code": "8536490099",
+        "container_number": null,
+        "gross_weight": 1385.0,
+        "net_weight": 9.0,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "141,00",
+            "material_no": null,
+            "description": "141,00 20/03/27",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 141.0,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

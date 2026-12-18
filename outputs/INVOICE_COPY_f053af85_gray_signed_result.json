@@ -1,0 +1,32 @@
+{
+  "file_name": "INVOICE_COPY_f053af85_gray_signed.pdf",
+  "processing_time_ms": 18583.96,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "11.11.2026",
+        "invoice_value": 323.58,
+        "currency": "EUR",
+        "consignor_name": "Honeywell Measurex (lreland) Limited",
+        "consignee_name": "Elster Water Metering Limited",
+        "po_number": "130 Camford Way",
+        "hs_code": "500032",
+        "container_number": null,
+        "gross_weight": 28.0,
+        "net_weight": 1.0,
+        "packages_count": null,
+        "country_of_origin": "Slovakia",
+        "incoterms": "CPT",
+        "line_items": []
+      }
+    }
+  ]
+}

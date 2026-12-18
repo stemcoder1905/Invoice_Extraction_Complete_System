@@ -1,0 +1,31 @@
+{
+  "file_name": "2518950626_INV_f053af02_signed.pdf",
+  "processing_time_ms": 14124.92,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "11-11-2026",
+        "invoice_value": null,
+        "currency": "USD",
+        "consignor_name": "Honeywell B.V",
+        "consignee_name": "Honeywell Technology Solution' Lab Pvt Ltd",
+        "po_number": null,
+        "hs_code": "84733099",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "INDIA",
+        "incoterms": null,
+        "line_items": []
+      }
+    }
+  ]
+}

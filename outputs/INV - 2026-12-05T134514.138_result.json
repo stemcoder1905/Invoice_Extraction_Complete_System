@@ -1,0 +1,112 @@
+{
+  "file_name": "INV - 2026-12-05T134514.138.pdf",
+  "processing_time_ms": 6740.27,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "2026-11-19",
+        "invoice_value": 5439.56,
+        "currency": "USD",
+        "consignor_name": "Honeywell Sensing and Control(China) Co.,Ltd",
+        "consignee_name": "Honeywell Automation (l) Ltd",
+        "po_number": "4423811038",
+        "hs_code": "7907009000",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "China",
+        "incoterms": "EXW",
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": null,
+            "description": "1 Cover GL40004 4423811038 1,000 1.50889 China 7907009000 1,508.89",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1508.89,
+            "hs_code": "4423811038",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "3923500000",
+            "material_no": null,
+            "description": "3923500000 164.77",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 164.77,
+            "hs_code": "3923500000",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "3923500000",
+            "material_no": null,
+            "description": "3923500000 284.39",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 284.39,
+            "hs_code": "3923500000",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "4",
+            "material_no": null,
+            "description": "4 3,000 0.01169 China 7318159090 35.07",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 35.07,
+            "hs_code": "7318159090",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "5",
+            "material_no": "GL46003",
+            "description": "5 GL46003 4423814943 4,000 0.01074 China 7318159090 42.96",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 42.96,
+            "hs_code": "4423814943",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "6",
+            "material_no": null,
+            "description": "6 Screw GL46005 4423814943 1,000 0.00483 China 7318159090 4.83",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 4.83,
+            "hs_code": "4423814943",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "7",
+            "material_no": null,
+            "description": "7 Contact block GL85600 4423814943 644 4.75200 China 8538900000 3,060.29",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 3060.29,
+            "hs_code": "4423814943",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "8",
+            "material_no": null,
+            "description": "8 Contact block GL85610 4423904298 100 3.38360 China 8538900000 338.36",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 338.36,
+            "hs_code": "4423904298",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "file_name": "INVOICE_e053af4f_gray_signed.pdf",
+  "processing_time_ms": 5213.11,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "11/19/2026",
+        "invoice_value": 7521.0,
+        "currency": "USD",
+        "consignor_name": "Seaway Plastics Engineering LLC",
+        "consignee_name": "Seaway Plastics Engineering LLC",
+        "po_number": "4501432999",
+        "hs_code": "4501432999",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": "FOB",
+        "line_items": [
+          {
+            "item_no": "654.00 459",
+            "material_no": null,
+            "description": "654.00 4598-016-49261 AC Cable Strain Relief Reinforced 4501432999 $11.500 $7,521.00",
+            "quantity": null,
+            "unit_price": 654.0,
+            "amount": 7521.0,
+            "hs_code": "4501432999",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

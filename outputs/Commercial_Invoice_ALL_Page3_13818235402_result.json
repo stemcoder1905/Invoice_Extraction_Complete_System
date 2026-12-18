@@ -1,0 +1,32 @@
+{
+  "file_name": "Commercial_Invoice_ALL_Page3_13818235402.PDF",
+  "processing_time_ms": 125.7,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "13818228399",
+        "invoice_date": "20-Nov-2026",
+        "invoice_value": 127473.73,
+        "currency": "USD",
+        "consignor_name": "QUALCOMM INDIA PVT.LTD",
+        "consignee_name": "Qualcomm India Pvt. Ltd",
+        "po_number": "281000011369",
+        "hs_code": "1052336",
+        "container_number": null,
+        "gross_weight": 60.18564,
+        "net_weight": 2.63084,
+        "packages_count": 132,
+        "country_of_origin": "US",
+        "incoterms": "DAP",
+        "line_items": []
+      }
+    }
+  ]
+}

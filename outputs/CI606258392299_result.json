@@ -1,0 +1,53 @@
+{
+  "file_name": "CI606258392299.pdf",
+  "processing_time_ms": 75759.71,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "606258392299",
+        "invoice_date": "18-Nov-2026",
+        "invoice_value": null,
+        "currency": "USD",
+        "consignor_name": "Qualcomm Technologies,Inc",
+        "consignee_name": "Hyderabad TelanganaIndia500081 Sustain Properties Pvt Ltd",
+        "po_number": null,
+        "hs_code": "13100000",
+        "container_number": "RITM6615288",
+        "gross_weight": null,
+        "net_weight": 0.01,
+        "packages_count": null,
+        "country_of_origin": "CN",
+        "incoterms": "DAP",
+        "line_items": [
+          {
+            "item_no": "1.0",
+            "material_no": null,
+            "description": "1.0 RITM6615288 0.01 0.1 10 13.100000 131.00",
+            "quantity": null,
+            "unit_price": 0.01,
+            "amount": 131.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "2.0",
+            "material_no": null,
+            "description": "2.0 RI7M6615288 0.02 p.2 10 14.310000 143.10",
+            "quantity": null,
+            "unit_price": 0.02,
+            "amount": 143.1,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

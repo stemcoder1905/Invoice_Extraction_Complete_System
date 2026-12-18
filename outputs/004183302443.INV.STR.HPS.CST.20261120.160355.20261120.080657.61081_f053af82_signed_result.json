@@ -1,0 +1,63 @@
+{
+  "file_name": "004183302443.INV.STR.HPS.CST.20261120.160355.20261120.080657.61081_f053af82_signed.PDF",
+  "processing_time_ms": 41463.95,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "5MY260026P",
+        "invoice_date": "2026-11-20",
+        "invoice_value": null,
+        "currency": null,
+        "consignor_name": "AMKORTECHNOLOGYKOREA,INC",
+        "consignee_name": "AMKORTECHNOLOGYKOREA,INC",
+        "po_number": "4100045087",
+        "hs_code": "4100045087",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": "FCA",
+        "line_items": [
+          {
+            "item_no": "110,ANAJI-",
+            "material_no": null,
+            "description": "110,ANAJI-RO 5MY260026P 2026.11.20",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 11.2,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "2026.11.20",
+            "material_no": null,
+            "description": "2026.11.20",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 11.2,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "CP90-97030",
+            "material_no": null,
+            "description": "CP90-97030-1 5NZ8691 4100045087 BRF-97030-08C1C/C FT 49 0 6.92710 339.43",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 339.43,
+            "hs_code": "4100045087",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

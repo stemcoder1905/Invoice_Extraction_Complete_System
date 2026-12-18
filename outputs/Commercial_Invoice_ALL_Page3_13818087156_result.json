@@ -1,0 +1,53 @@
+{
+  "file_name": "Commercial_Invoice_ALL_Page3_13818087156.PDF",
+  "processing_time_ms": 342.68,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "13818082655",
+        "invoice_date": "20-Nov-2026",
+        "invoice_value": 59493.34,
+        "currency": "USD",
+        "consignor_name": "QUALCOMM INDIA PVT.LTD",
+        "consignee_name": "Qualcomm India Pvt. Ltd",
+        "po_number": "28000012699",
+        "hs_code": "28000012699",
+        "container_number": null,
+        "gross_weight": 31.88268,
+        "net_weight": 3.636,
+        "packages_count": 91,
+        "country_of_origin": "US",
+        "incoterms": "DAP",
+        "line_items": [
+          {
+            "item_no": "1.1",
+            "material_no": null,
+            "description": "1.1 500137629 28000012699 3.636 18.18 5 2794.335849 13971.68",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 18.18,
+            "hs_code": "500137629",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "1.1",
+            "material_no": null,
+            "description": "1.1 500137786 28000012749 0.459 4.59 10 591.600000 5916.00",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 4.59,
+            "hs_code": "500137786",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

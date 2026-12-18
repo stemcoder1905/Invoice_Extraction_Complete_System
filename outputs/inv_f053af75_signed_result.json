@@ -1,0 +1,52 @@
+{
+  "file_name": "inv_f053af75_signed.pdf",
+  "processing_time_ms": 7316.08,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "11/18/2026",
+        "invoice_value": 18620.08,
+        "currency": "USD",
+        "consignor_name": "OnticEngineering&Manufacturing,Inc",
+        "consignee_name": "Honeywell AutomationIndiaLimited Honeywell Automation (l) Ltd",
+        "po_number": "4424012086",
+        "hs_code": "8531809051",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "SHENEKEEDERDSA",
+        "incoterms": "FCA",
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": null,
+            "description": "1 4.00 EA LG1093AA24.HW15 BE 4,655.02 0 4,655.02 18,620.08 18,620.08",
+            "quantity": 4.0,
+            "unit_price": 18620.08,
+            "amount": 18620.08,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "1",
+            "material_no": null,
+            "description": "1 12/7/2027 4.00",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 4.0,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

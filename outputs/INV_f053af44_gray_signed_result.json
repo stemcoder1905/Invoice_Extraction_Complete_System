@@ -1,0 +1,31 @@
+{
+  "file_name": "INV_f053af44_gray_signed.pdf",
+  "processing_time_ms": 5499.77,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "8461282877",
+        "invoice_date": "2026-11-24",
+        "invoice_value": null,
+        "currency": "USD",
+        "consignor_name": "Honeywell(Tianjin)Limited",
+        "consignee_name": "Honeywell(Tianjin)Limited",
+        "po_number": "4424041307",
+        "hs_code": null,
+        "container_number": null,
+        "gross_weight": 3.0,
+        "net_weight": 2.0,
+        "packages_count": 1,
+        "country_of_origin": null,
+        "incoterms": "EXW",
+        "line_items": []
+      }
+    }
+  ]
+}

@@ -1,69 +1,84 @@
+"""CPU latency, memory, schema pass-rate, and alias-audit batch benchmark."""
+
+from __future__ import annotations
+
+import argparse
 import json
-import time
 import statistics
-from pathlib import Path
+import tracemalloc
 from collections import Counter
-from main_pipeline import HeadlessInvoicePipeline
+from pathlib import Path
 
-INPUT_FOLDER = Path(__file__).resolve().parent / "raw_invoices"
-OUTPUT_FOLDER = Path(__file__).resolve().parent / "outputs"
-OUTPUT_FOLDER.mkdir(exist_ok=True)
+from src.extraction.field_aliases import write_alias_audit_csv
+from src.pipeline.hybrid_pipeline import HybridInvoicePipeline
+
+BASE_DIR = Path(__file__).resolve().parent
+RAW_DIR = BASE_DIR / "raw_invoices"
+OUTPUT_DIR = BASE_DIR / "outputs"
+REPORTS_DIR = BASE_DIR / "reports"
 
 
-def run_batch_benchmark():
-    pdf_files = sorted(INPUT_FOLDER.glob("*.pdf"))
+def run_batch_benchmark(input_dir: Path = RAW_DIR, max_files: int = 0) -> dict:
+    OUTPUT_DIR.mkdir(exist_ok=True)
+    REPORTS_DIR.mkdir(exist_ok=True)
+
+    pdf_files = sorted({p.resolve() for p in input_dir.rglob("*") if p.is_file() and p.suffix.lower() == ".pdf"})
+    if max_files > 0:
+        pdf_files = pdf_files[:max_files]
     if not pdf_files:
-        print(f"No PDF files found in {INPUT_FOLDER}")
-        return
+        print(f"No PDF files found in {input_dir}")
+        return {}
 
-    pipeline = HeadlessInvoicePipeline()
-
-    # Warm-up pass on first file so ONNX session initialization isn't counted in latency stats
-    _ = pipeline.process_file(str(pdf_files[0]))
-
-    all_results = []
+    pipeline = HybridInvoicePipeline()
     latencies_ms = []
-    valid_count = 0
-    error_count = 0
+    status_counts = Counter()
     field_fill_counts = Counter()
     total_invoices = 0
     failure_reasons = []
+    alias_rows = []
 
-    print(f"\nRunning benchmark across {len(pdf_files)} PDFs...\n")
-
+    tracemalloc.start()
     for idx, pdf_path in enumerate(pdf_files, start=1):
-        res = pipeline.process_file(str(pdf_path))
+        res = pipeline.process_file(pdf_path, collect_alias_audit=True)
+        alias_rows.extend(res.pop("_alias_audit_rows", []))
         latencies_ms.append(res["processing_time_ms"])
-        all_results.append(res)
 
-        out_file = OUTPUT_FOLDER / f"{pdf_path.stem}_result.json"
-        out_file.write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
+        (OUTPUT_DIR / f"{pdf_path.stem}_result.json").write_text(
+            json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
 
         for inv in res["invoices"]:
             total_invoices += 1
-            if inv["status"] == "VALID":
-                valid_count += 1
+            st = inv["status"]
+            status_counts[st] += 1
+            if st == "VALID":
                 for k, v in inv["data"].items():
-                    if v is not None and v != "":
+                    if v not in (None, "", [], {}):
                         field_fill_counts[k] += 1
             else:
-                error_count += 1
                 failure_reasons.append({
                     "file": pdf_path.name,
                     "pages": inv.get("pages"),
-                    "error": inv.get("validation_errors", "").splitlines()[0:3],
-                    "raw_fields": inv.get("raw_merged_fields", {}),
+                    "status": st,
+                    "issues": inv.get("validation", {}).get("issues", []),
+                    "missing_required": inv.get("validation", {}).get("missing_required", []),
                 })
 
-        status_summary = ", ".join(inv["status"] for inv in res["invoices"]) or "NO_INVOICES"
-        print(f"[{idx:02d}/{len(pdf_files):02d}] {pdf_path.name[:45]:<45} | {res['processing_time_ms']:>7.2f} ms | {status_summary}")
+        print(f"[{idx:03d}/{len(pdf_files):03d}] {pdf_path.name[:45]:<45} | {res['processing_time_ms']:>7.2f} ms | {[i['status'] for i in res['invoices']]}")
 
+    _, peak_bytes = tracemalloc.get_traced_memory()
+    tracemalloc.stop()
+
+    if alias_rows:
+        write_alias_audit_csv(alias_rows, REPORTS_DIR / "field_alias_audit.csv")
+
+    valid_count = status_counts.get("VALID", 0)
     report = {
         "total_pdfs_processed": len(pdf_files),
         "total_invoices_extracted": total_invoices,
-        "valid_invoices": valid_count,
-        "validation_errors": error_count,
+        "status_counts": dict(status_counts),
         "pass_rate_pct": round((valid_count / max(1, total_invoices)) * 100, 2),
+        "peak_memory_mb": round(peak_bytes / (1024 * 1024), 2),
         "latency_stats_ms": {
             "mean_ms": round(statistics.mean(latencies_ms), 2),
             "median_ms": round(statistics.median(latencies_ms), 2),
@@ -75,25 +90,18 @@ def run_batch_benchmark():
             field: f"{count}/{valid_count} ({round((count / max(1, valid_count)) * 100, 1)}%)"
             for field, count in sorted(field_fill_counts.items())
         },
-        "failures": failure_reasons,
+        "failures": failure_reasons[:100],
     }
 
-    report_path = OUTPUT_FOLDER / "benchmark_report.json"
-    report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
-
-    print("\n" + "=" * 75)
-    print("BATCH BENCHMARK SUMMARY")
-    print("=" * 75)
-    print(f"PDFs Processed      : {report['total_pdfs_processed']}")
-    print(f"Invoices Extracted  : {report['total_invoices_extracted']}")
-    print(f"Valid Schema Pass   : {report['valid_invoices']} ({report['pass_rate_pct']}%)")
-    print(f"Validation Errors   : {report['validation_errors']}")
-    print(f"Mean Latency / PDF  : {report['latency_stats_ms']['mean_ms']} ms")
-    print(f"Median Latency / PDF: {report['latency_stats_ms']['median_ms']} ms")
-    print(f"Total Batch Time    : {report['latency_stats_ms']['total_batch_seconds']} s")
-    print("=" * 75)
-    print(f"Full report saved to: {report_path}")
+    (OUTPUT_DIR / "benchmark_report.json").write_text(
+        json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    return report
 
 
 if __name__ == "__main__":
-    run_batch_benchmark()
+    parser = argparse.ArgumentParser(description="Run CPU batch extraction benchmark.")
+    parser.add_argument("--input-dir", default=str(RAW_DIR))
+    parser.add_argument("--max-files", type=int, default=0)
+    args = parser.parse_args()
+    run_batch_benchmark(Path(args.input_dir), max_files=args.max_files)

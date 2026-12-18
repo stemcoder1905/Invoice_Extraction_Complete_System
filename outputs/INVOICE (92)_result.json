@@ -1,0 +1,42 @@
+{
+  "file_name": "INVOICE (92).pdf",
+  "processing_time_ms": 221.55,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "16/11/2026",
+        "invoice_value": null,
+        "currency": "USD",
+        "consignor_name": "E.R. Precision Ltd",
+        "consignee_name": "E.R. Precision Ltd",
+        "po_number": "4501446891",
+        "hs_code": null,
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": 1,
+        "country_of_origin": "incoterm",
+        "incoterms": "FOB",
+        "line_items": [
+          {
+            "item_no": "4535-304-4",
+            "material_no": null,
+            "description": "4535-304-47111 Coil Mount Standoff, Rev. A 50 5.50 275.00",
+            "quantity": null,
+            "unit_price": 5.5,
+            "amount": 275.0,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

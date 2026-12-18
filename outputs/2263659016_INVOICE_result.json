@@ -1,0 +1,103 @@
+{
+  "file_name": "2263659016_INVOICE.pdf",
+  "processing_time_ms": 51076.8,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "75713302",
+        "invoice_date": "2026-11-19",
+        "invoice_value": null,
+        "currency": "USD",
+        "consignor_name": "LAB PVT LTD",
+        "consignee_name": "LAB PVT LTD",
+        "po_number": null,
+        "hs_code": "7318159000",
+        "container_number": null,
+        "gross_weight": 0.59,
+        "net_weight": 0.571,
+        "packages_count": 8,
+        "country_of_origin": "CN",
+        "incoterms": "FCA",
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": null,
+            "description": "1 Part Number:92010A001-18-8Stainless OB:7318159000 SteelPhillipsFlatHeadScrew,M2x0.4 0.024kg 5.940 USD 11.88 USD",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 11.88,
+            "hs_code": "7318159000",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "2",
+            "material_no": null,
+            "description": "2 Part Number:92010A112-18-8Stainless OB:7318159000 0.064 kg 0.066kg CN 2BOX 5.590USD 11.18 USD",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 11.18,
+            "hs_code": "7318159000",
+            "country_of_origin": "CN"
+          },
+          {
+            "item_no": "4",
+            "material_no": null,
+            "description": "4 Part Number:92010A016-18-8Stainless OB:7318159000 SteelPhillipsFlatHeadScrew,M2.5x 0.036kg 0.037kg CN 2BOX 5.660 USD 1",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 11.32,
+            "hs_code": "7318159000",
+            "country_of_origin": "CN"
+          },
+          {
+            "item_no": "5",
+            "material_no": null,
+            "description": "5 PartNumber:92010A116-18-8Stainless OB:7318159000 0.086 kg CN 2BOX 5.940USD 11.88 USD",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 11.88,
+            "hs_code": "7318159000",
+            "country_of_origin": "CN"
+          },
+          {
+            "item_no": "6",
+            "material_no": null,
+            "description": "6 PartNumber:92010A212-18-8Stainless OB:7318159000 0.118 kg CN 2BOX 8.700 USD 17.40 USD",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 17.4,
+            "hs_code": "7318159000",
+            "country_of_origin": "CN"
+          },
+          {
+            "item_no": "SteelPhill",
+            "material_no": null,
+            "description": "SteelPhillipsFlat PartNumber:92010A003-18-8Stainless HeadScrew,M2x0.4 OB:7318159000 0.034kg 0.035kg CN 2BOX 6.080USD 12.",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 12.16,
+            "hs_code": "7318159000",
+            "country_of_origin": "CN"
+          },
+          {
+            "item_no": "8",
+            "material_no": null,
+            "description": "8 Part Number:92010A012-18-8Stainless OB:7318159000 0.042 kg CN 2BOX 5.940 USD 11.88 USD",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 11.88,
+            "hs_code": "7318159000",
+            "country_of_origin": "CN"
+          }
+        ]
+      }
+    }
+  ]
+}

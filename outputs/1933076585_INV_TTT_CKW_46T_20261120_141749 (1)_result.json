@@ -1,0 +1,31 @@
+{
+  "file_name": "1933076585_INV_TTT_CKW_46T_20261120_141749 (1).pdf",
+  "processing_time_ms": 24481.72,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "69.40.40",
+        "invoice_value": null,
+        "currency": "USD",
+        "consignor_name": "Neltron Neltron Industrial Co.,Ltd",
+        "consignee_name": "On Shore Technology, Inc",
+        "po_number": null,
+        "hs_code": "8536694040",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": null,
+        "line_items": []
+      }
+    }
+  ]
+}

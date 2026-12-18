@@ -1,0 +1,52 @@
+{
+  "file_name": "202611205MY260026P_INV.PDF",
+  "processing_time_ms": 119.95,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": null,
+        "invoice_value": null,
+        "currency": null,
+        "consignor_name": "AMKOR TECHNOLOGY KOREA, INC",
+        "consignee_name": "Qualcomm India Private Limited",
+        "po_number": "4100045087",
+        "hs_code": "854231",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": "FCA",
+        "line_items": [
+          {
+            "item_no": "2026.11.20",
+            "material_no": null,
+            "description": "2026.11.20",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 11.2,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "CP90-97030",
+            "material_no": null,
+            "description": "CP90-97030-1 4100045087 BRF-97030-08C1C/C FT 49 0 6.92710 339.43",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 339.43,
+            "hs_code": "4100045087",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

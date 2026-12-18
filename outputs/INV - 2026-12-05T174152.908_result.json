@@ -1,0 +1,31 @@
+{
+  "file_name": "INV - 2026-12-05T174152.908.pdf",
+  "processing_time_ms": 75657.21,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "11/19/2026",
+        "invoice_value": 211.0,
+        "currency": "USD",
+        "consignor_name": null,
+        "consignee_name": null,
+        "po_number": "4423991792",
+        "hs_code": "8537109170",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "LICENCE",
+        "incoterms": "FCA",
+        "line_items": []
+      }
+    }
+  ]
+}

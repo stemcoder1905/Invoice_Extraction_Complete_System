@@ -1,0 +1,55 @@
+{
+  "file_name": "INV_e053afdb_signed (1).pdf",
+  "processing_time_ms": 28231.26,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "18.11.2026",
+        "invoice_value": 666.0,
+        "currency": "USD",
+        "consignor_name": "Honeywell Measurex(lreland).Ltd",
+        "consignee_name": "Honeywell Automation India Limited",
+        "po_number": "411013PUNE-PUNE",
+        "hs_code": "51202329",
+        "container_number": null,
+        "gross_weight": 3.61,
+        "net_weight": 3.61,
+        "packages_count": null,
+        "country_of_origin": "China",
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "000010",
+            "material_no": null,
+            "description": "000010 51202329-802 5 EA 38,18000 190,90 0%",
+            "quantity": 5.0,
+            "unit_price": null,
+            "amount": 190.9,
+            "hs_code": "51202329",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "000020",
+            "material_no": null,
+            "description": "000020 51202329-812 5 EA 26,56000 132,80 0%",
+            "quantity": 5.0,
+            "unit_price": null,
+            "amount": 132.8,
+            "hs_code": "51202329",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

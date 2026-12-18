@@ -1,0 +1,42 @@
+{
+  "file_name": "CI_5415532275_23-11-2026-100642-3.pdf",
+  "processing_time_ms": 23146.9,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "E2026111413",
+        "invoice_date": "20261114",
+        "invoice_value": null,
+        "currency": "CNY",
+        "consignor_name": "Otis Science and Technology Development (Shanghai) Co., Ltd",
+        "consignee_name": "OTISElevatorCompany(India)Ltd",
+        "po_number": "87073447",
+        "hs_code": "87073447",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": "EXW",
+        "line_items": [
+          {
+            "item_no": "SPB3PCBBOA",
+            "material_no": null,
+            "description": "SPB3PCBBOARDACD5 HAA26800BY2 500 87073447 3 226.81 113405.00",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 226.81,
+            "hs_code": "87073447",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

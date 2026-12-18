@@ -1,0 +1,42 @@
+{
+  "file_name": "INV SIN0626963.pdf",
+  "processing_time_ms": 31317.65,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "24/11/2026",
+        "invoice_value": 142.32,
+        "currency": "USD",
+        "consignor_name": "PHILIPSINDIALIMITED Philips India Limited",
+        "consignee_name": "PHILIPSINDIALIMITED Philips India Limited",
+        "po_number": null,
+        "hs_code": "85365099",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": 7,
+        "country_of_origin": null,
+        "incoterms": "CIP",
+        "line_items": [
+          {
+            "item_no": "7",
+            "material_no": "100864747",
+            "description": "7 100864747 20 ×12x 6 0.12",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 0.12,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

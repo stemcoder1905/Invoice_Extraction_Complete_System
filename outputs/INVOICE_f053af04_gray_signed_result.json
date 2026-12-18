@@ -1,0 +1,55 @@
+{
+  "file_name": "INVOICE_f053af04_gray_signed.pdf",
+  "processing_time_ms": 36070.63,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "11/20/2026",
+        "invoice_value": 5871.0,
+        "currency": "USD",
+        "consignor_name": "ELECTRONICS,INC",
+        "consignee_name": "ELECTRONICS,INC",
+        "po_number": "4501436227",
+        "hs_code": "90189019",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": "FCA",
+        "line_items": [
+          {
+            "item_no": "3 P/N:",
+            "material_no": null,
+            "description": "3 P/N: 135 47.13",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 47.13,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "2 P/N:",
+            "material_no": null,
+            "description": "2 P/N: 150 149 58.16",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 58.16,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "file_name": "13821936806_DHL _3572712426_CI.pdf",
+  "processing_time_ms": 306.83,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "13821936806",
+        "invoice_date": "22-Nov-2026",
+        "invoice_value": 4598.99,
+        "currency": "USD",
+        "consignor_name": "Qualcomm Semiconductor Limited",
+        "consignee_name": "Qualcomm Technologies, Inc",
+        "po_number": null,
+        "hs_code": "236064300",
+        "container_number": "RITM6629422",
+        "gross_weight": 1.22,
+        "net_weight": 0.458,
+        "packages_count": 5,
+        "country_of_origin": "TW",
+        "incoterms": "FCA",
+        "line_items": [
+          {
+            "item_no": "2",
+            "material_no": null,
+            "description": "2 5 1.22",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1.22,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "1.0",
+            "material_no": null,
+            "description": "1.0 RITM6629422 0.458 0.916 2 236.064300 472.13",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 472.13,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "2.0",
+            "material_no": null,
+            "description": "2.0 RITM6629422 0.003 0.009 3 40.267300 120.80",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 120.8,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "4.0",
+            "material_no": null,
+            "description": "4.0 RITM6629422 0.011 0.033 3 127.347300 382.04",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 382.04,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "5.0",
+            "material_no": null,
+            "description": "5.0 RITM6629422 0.011 0.022 2 127.347300 254.69",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 254.69,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "6.0",
+            "material_no": null,
+            "description": "6.0 RITM6629422 0 0 2 111.349700 222.70",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 222.7,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "7.0",
+            "material_no": null,
+            "description": "7.0 RITM6629422 0 0 2 111.349700 222.70",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 222.7,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "8.0",
+            "material_no": null,
+            "description": "8.0 RITM6629422 0 0 2 162.412900 324.83",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 324.83,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "9.0",
+            "material_no": null,
+            "description": "9.0 RITM6629422 0 0 2 265.347600 530.70",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 530.7,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "10.0",
+            "material_no": null,
+            "description": "10.0 RITM6629422 0.012 0.24 20 17.342100 346.84",
+            "quantity": null,
+            "unit_price": 0.24,
+            "amount": 346.84,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "file_name": "inv_e053af56_signed.pdf",
+  "processing_time_ms": 18441.3,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "11/18/2026",
+        "invoice_value": 1525.19,
+        "currency": "USD",
+        "consignor_name": "Honeywell Automation (I Ltd",
+        "consignee_name": "Honeywell Automation India Limited",
+        "po_number": "4423554476",
+        "hs_code": "9026204000",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "US",
+        "incoterms": "EXW",
+        "line_items": [
+          {
+            "item_no": "001",
+            "material_no": "060-6027-11TJG-01",
+            "description": "001 060-6027-11TJG-01 9026.20.4000 EAR99 US 2EA 762.595 1,525.19",
+            "quantity": 2.0,
+            "unit_price": null,
+            "amount": 1525.19,
+            "hs_code": null,
+            "country_of_origin": "US"
+          },
+          {
+            "item_no": "001",
+            "material_no": "060-0571-06-06",
+            "description": "001 060-0571-06-06 9031.80.8085 EAR99 US 1EA 962.18 962.18",
+            "quantity": 1.0,
+            "unit_price": 962.18,
+            "amount": 962.18,
+            "hs_code": null,
+            "country_of_origin": "US"
+          }
+        ]
+      }
+    }
+  ]
+}

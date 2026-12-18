@@ -1,0 +1,95 @@
+{
+  "raw_pdfs_total": 682,
+  "unique_sha256_pdfs": 656,
+  "exact_sha256_duplicate_groups": 26,
+  "normalized_stem_duplicate_groups": 78,
+  "existing_splits": {
+    "train.jsonl": {
+      "rows": 792,
+      "unique_pdfs": 224,
+      "unique_doc_stems": 105,
+      "augmented_rows": 528,
+      "total_tokens": 257724,
+      "o_token_ratio": 0.9362
+    },
+    "val.jsonl": {
+      "rows": 47,
+      "unique_pdfs": 43,
+      "unique_doc_stems": 29,
+      "augmented_rows": 0,
+      "total_tokens": 15449,
+      "o_token_ratio": 0.9443
+    }
+  },
+  "leakage": {
+    "train_val_pdf_path_overlap_count": 7,
+    "train_val_pdf_path_overlap_sample": [
+      "CI 4501598991.pdf",
+      "INV (15).pdf",
+      "INV (19).pdf",
+      "INV 5 2.pdf",
+      "INVOICE (8).pdf",
+      "INV_compressed (15).pdf",
+      "ilovepdf_merged (57).pdf"
+    ],
+    "train_val_doc_stem_overlap_count": 10,
+    "train_val_doc_stem_overlap_sample": [
+      "4979351635_inv",
+      "6999997981_inv_20261123_4360",
+      "ci",
+      "ilovepdf",
+      "inv",
+      "inv & pl",
+      "inv 5",
+      "inv 7",
+      "inv&pl",
+      "invoice"
+    ]
+  },
+  "missing_bio_labels_in_train": [
+    "I-INVOICE_VALUE",
+    "I-CURRENCY",
+    "B-CONSIGNOR_ADDRESS",
+    "I-CONSIGNOR_ADDRESS",
+    "B-CONSIGNEE_ADDRESS",
+    "I-CONSIGNEE_ADDRESS",
+    "I-NUMBER_OF_PACKAGES",
+    "I-GROSS_WEIGHT",
+    "I-NET_WEIGHT",
+    "I-INCOTERMS",
+    "I-COUNTRY_OF_ORIGIN",
+    "I-ECCN",
+    "I-CONTAINER_NUMBER",
+    "I-HS_CODE",
+    "I-CBM",
+    "I-FREIGHT_CHARGES",
+    "I-TRACKING_ID",
+    "I-ITEM_CODE",
+    "I-QUANTITY",
+    "I-UOM",
+    "I-UNIT_PRICE",
+    "B-ITEM_DISC",
+    "I-ITEM_DISC",
+    "I-ITEM_VALUE"
+  ],
+  "label_audit_csv": {
+    "exists": true,
+    "total_rows": 769,
+    "approved_rows": 0,
+    "review_status_counts": {
+      "REVIEW": 769
+    }
+  },
+  "verified_ground_truth_jsonl_records": 0,
+  "outputs_status_counts": {
+    "VALID": 740,
+    "VALIDATION_ERROR": 7
+  },
+  "outputs_valid_but_missing_required": {
+    "invoice_number": 430,
+    "invoice_date": 51,
+    "invoice_value": 148,
+    "currency": 87
+  },
+  "ready_for_supervised_training": false
+}

@@ -1,0 +1,31 @@
+{
+  "file_name": "CI_6754488882_24-11-2026-170910-2.pdf",
+  "processing_time_ms": 18806.01,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "CPO202604775",
+        "invoice_date": "2026-11-23",
+        "invoice_value": 3171.96,
+        "currency": "CNY",
+        "consignor_name": "OtisScience and Technology Development(Shanghai) Co.,Ltd",
+        "consignee_name": "Otis Elevator Co. (India) Ltd",
+        "po_number": null,
+        "hs_code": null,
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": "EXW",
+        "line_items": []
+      }
+    }
+  ]
+}

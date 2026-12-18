@@ -1,0 +1,133 @@
+{
+  "file_name": "INV_e053aff4_part1_signed.pdf",
+  "processing_time_ms": 162731.21,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "19.11.2026",
+        "invoice_value": 1332.0,
+        "currency": "USD",
+        "consignor_name": "Honeywell Measurex(lreland)Ltd",
+        "consignee_name": "Honeywell Automation India Limited",
+        "po_number": "411013PUNE-PUNE",
+        "hs_code": "8537109090",
+        "container_number": null,
+        "gross_weight": 7.22,
+        "net_weight": 0.72,
+        "packages_count": null,
+        "country_of_origin": "China",
+        "incoterms": "EXW",
+        "line_items": [
+          {
+            "item_no": "2",
+            "material_no": null,
+            "description": "2 EA 500,37000 1.000,74 0%",
+            "quantity": 2.0,
+            "unit_price": null,
+            "amount": 1000.74,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "324,47",
+            "material_no": null,
+            "description": "324,47 %0",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 324.47,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "000060",
+            "material_no": null,
+            "description": "000060 51202329-606 1 EA 43,99000 43,99 0%",
+            "quantity": 1.0,
+            "unit_price": null,
+            "amount": 43.99,
+            "hs_code": "51202329",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "000170",
+            "material_no": null,
+            "description": "000170 51202329-736 1 EA 23,24000 23,24 0%",
+            "quantity": 1.0,
+            "unit_price": null,
+            "amount": 23.24,
+            "hs_code": "51202329",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "000200",
+            "material_no": null,
+            "description": "000200 51202329-502 1 EA 73,87000 73,87 0%",
+            "quantity": 1.0,
+            "unit_price": null,
+            "amount": 73.87,
+            "hs_code": "51202329",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "000030",
+            "material_no": null,
+            "description": "000030 51202329-606 1 EA 43,99000 43,99 %0",
+            "quantity": 1.0,
+            "unit_price": null,
+            "amount": 43.99,
+            "hs_code": "51202329",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "000040",
+            "material_no": null,
+            "description": "000040 51202329-502 EA 73,87000 73,87 0%",
+            "quantity": 502.0,
+            "unit_price": null,
+            "amount": 73.87,
+            "hs_code": "51202329",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "000010",
+            "material_no": null,
+            "description": "000010 51202329-736 3 EA 23,24000 69,72 0%",
+            "quantity": 3.0,
+            "unit_price": null,
+            "amount": 69.72,
+            "hs_code": "51202329",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

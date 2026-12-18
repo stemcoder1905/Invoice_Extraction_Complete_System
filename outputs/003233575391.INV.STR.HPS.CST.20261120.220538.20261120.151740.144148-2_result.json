@@ -1,0 +1,31 @@
+{
+  "file_name": "003233575391.INV.STR.HPS.CST.20261120.220538.20261120.151740.144148-2.pdf",
+  "processing_time_ms": 24690.65,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "18-NOV-2026",
+        "invoice_date": "18-NOV-2026",
+        "invoice_value": 1076.19,
+        "currency": "USD",
+        "consignor_name": "WNC Corporation",
+        "consignee_name": "QUALCOMMIndia Private Limited",
+        "po_number": null,
+        "hs_code": "852990",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "MADEIN",
+        "incoterms": "FCA",
+        "line_items": []
+      }
+    }
+  ]
+}

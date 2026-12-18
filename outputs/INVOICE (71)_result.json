@@ -1,0 +1,62 @@
+{
+  "file_name": "INVOICE (71).pdf",
+  "processing_time_ms": 50399.02,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "S1038632",
+        "invoice_date": "11/9/2026",
+        "invoice_value": null,
+        "currency": null,
+        "consignor_name": null,
+        "consignee_name": null,
+        "po_number": "Braselton,GA30517",
+        "hs_code": null,
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "130.00 Ibs",
+            "material_no": null,
+            "description": "130.00 Ibs.gross",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 130.0,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "86.10 Ibs.",
+            "material_no": null,
+            "description": "86.10 Ibs.net",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 86.1,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "010",
+            "material_no": "5503127",
+            "description": "010 5503127 Bags-Self-Seal,4x5 Bag-BUB/Anti-StaticBubble 148.8000 892.80",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 892.8,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

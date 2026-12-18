@@ -1,0 +1,44 @@
+{
+  "file_name": "INV_f053af17_gray_signed.pdf",
+  "processing_time_ms": 25647.07,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "12.11.2026",
+        "invoice_value": 20466.8,
+        "currency": "EUR",
+        "consignor_name": "Honeywell Products& Solutions Sarl",
+        "consignee_name": "Honeywell Automation India Limited",
+        "po_number": "411013 PUNE-PUNE",
+        "hs_code": "90289090",
+        "container_number": null,
+        "gross_weight": 2.0,
+        "net_weight": 2.0,
+        "packages_count": null,
+        "country_of_origin": "Totals",
+        "incoterms": "FCA",
+        "line_items": [
+          {
+            "item_no": "20.466,80 ",
+            "material_no": null,
+            "description": "20.466,80 EUR",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 20466.8,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

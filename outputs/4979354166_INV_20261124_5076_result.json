@@ -1,0 +1,85 @@
+{
+  "file_name": "4979354166_INV_20261124_5076.pdf",
+  "processing_time_ms": 99076.31,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "24/11/2026",
+        "invoice_value": 611.67,
+        "currency": "USD",
+        "consignor_name": "PHILIPSINDIALIMITED Philips India Limited",
+        "consignee_name": "PHILIPSINDIALIMITED Philips India Limited",
+        "po_number": "4523134035",
+        "hs_code": "90181100",
+        "container_number": null,
+        "gross_weight": 4.4,
+        "net_weight": null,
+        "packages_count": 1,
+        "country_of_origin": null,
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": "500098332",
+            "description": "1 500098332 46x36x50 4.40",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 4.4,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "1 PKGS TOT",
+            "material_no": null,
+            "description": "1 PKGS TOT. (M3)/GROSS: 0.083/ 4.40",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 4.4,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "588.80",
+            "material_no": null,
+            "description": "588.80",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 588.8,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "24-NOV-202",
+            "material_no": null,
+            "description": "24-NOV-2026 4.40",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 4.4,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "24-NOV-202",
+            "material_no": null,
+            "description": "24-NOV-2026 4.40",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 4.4,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

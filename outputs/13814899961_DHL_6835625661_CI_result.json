@@ -1,0 +1,53 @@
+{
+  "file_name": "13814899961_DHL_6835625661_CI.pdf",
+  "processing_time_ms": 135.04,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "13814899961",
+        "invoice_date": "19-Nov-2026",
+        "invoice_value": 597.0,
+        "currency": "USD",
+        "consignor_name": "Qualcomm Semiconductor Limited",
+        "consignee_name": "QUALCOMM India Private Limited",
+        "po_number": null,
+        "hs_code": "000652015",
+        "container_number": "RITM6622927",
+        "gross_weight": 0.0130403,
+        "net_weight": 0.000260806,
+        "packages_count": 2,
+        "country_of_origin": "KR",
+        "incoterms": "FCA",
+        "line_items": [
+          {
+            "item_no": "1.0",
+            "material_no": null,
+            "description": "1.0 RITM6622927 0.000260806 0.00652015 25 11.940000 298.50",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 298.5,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "2.0",
+            "material_no": null,
+            "description": "2.0 RITM6622927 0.000260806 0.00652015 25 11.940000 298.50",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 298.5,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

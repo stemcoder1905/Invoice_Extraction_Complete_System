@@ -1,0 +1,62 @@
+{
+  "file_name": "INVOICE_BST26 INV S1563 INV.PDF",
+  "processing_time_ms": 118.93,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "24-Nov-26",
+        "invoice_value": 9527.5,
+        "currency": "CNY",
+        "consignor_name": "SHANGHAI BST ELECTRONIC CO., LTD",
+        "consignee_name": "OTIS Elevator Company (India) ltd",
+        "po_number": "87074091",
+        "hs_code": "87074091",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": 1,
+        "country_of_origin": "SHANGHAI",
+        "incoterms": "FOB",
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": null,
+            "description": "1 2 NAA26800A1 NAA26800A1-CPI Group indicator panel Monochrome LCD 87074091 87074091 40 20 131.73 174.6 5269.2 3492",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 131.73,
+            "hs_code": "87074091",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "3",
+            "material_no": "HAA23500M3",
+            "description": "3 HAA23500M3 HF020 ASSEMBLY SEPARATE/DUL,WITHOUT LOCK,TOP FLOOR 87074433 1 88.07 88.07",
+            "quantity": null,
+            "unit_price": 88.07,
+            "amount": 88.07,
+            "hs_code": "87074433",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "4",
+            "material_no": null,
+            "description": "4 5 HAA23500M4 HAA23500M10 HF020 ASSEMBLY SEPARATE/DUL, WITHOUT LOCK,MIDDLE FLOOR HF020 ASSEMBLY SINGLE,WITHOUTLOCK,BOTT",
+            "quantity": null,
+            "unit_price": 590.16,
+            "amount": 88.07,
+            "hs_code": "87074433",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

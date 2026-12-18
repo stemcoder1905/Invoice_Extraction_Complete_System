@@ -1,57 +1,44 @@
 [
   {
-    "file": "INV (19).pdf",
+    "file": "INV 7(2).PDF",
     "invoices": [
       {
-        "invoice_number": "CPO202603857",
-        "invoice_date": "2026-09-16",
-        "invoice_value": 756.28,
-        "currency": "USD",
-        "consignor_name": "Otis Science and Technology Development (Shanghai) Co., Ltd",
-        "consignee_name": "OTIS ELEVATOR COMPANY INDIA LTD",
+        "invoice_number": "FV24 117985",
+        "invoice_date": "18/12/2024",
+        "invoice_value": 2641.2,
+        "currency": null,
+        "consignor_name": "TALLERES AGUI, S.A",
+        "consignee_name": "POLG. IND. LINTZIRIN GAINA OTIS ELEVATOR COMPANY LIMITED",
         "po_number": null,
         "hs_code": null,
         "container_number": null,
-        "gross_weight": null,
-        "net_weight": null,
+        "gross_weight": 252.96,
+        "net_weight": 252.96,
         "packages_count": null,
-        "country_of_origin": "Consignee",
+        "country_of_origin": "Mercantil",
         "incoterms": "EXW",
-        "line_items": []
-      },
-      {
-        "invoice_number": "CPO202603772",
-        "invoice_date": "2026-09-11",
-        "invoice_value": 415.0,
-        "currency": "USD",
-        "consignor_name": "Otis Science and Technology Development (Shanghai) Co., Ltd",
-        "consignee_name": "OTIS ELEVATOR COMPANY INDIA LTD",
-        "po_number": null,
-        "hs_code": null,
-        "container_number": null,
-        "gross_weight": null,
-        "net_weight": null,
-        "packages_count": null,
-        "country_of_origin": "Consignee",
-        "incoterms": "EXW",
-        "line_items": []
-      },
-      {
-        "invoice_number": "CPO202603773",
-        "invoice_date": "2026-09-11",
-        "invoice_value": 12871.6,
-        "currency": "USD",
-        "consignor_name": "Otis Science and Technology Development (Shanghai) Co., Ltd",
-        "consignee_name": "OTIS ELEVATOR COMPANY INDIA LTD",
-        "po_number": null,
-        "hs_code": null,
-        "container_number": null,
-        "gross_weight": null,
-        "net_weight": null,
-        "packages_count": null,
-        "country_of_origin": "Consignee",
-        "incoterms": "EXW",
-        "line_items": []
+        "line_items": [
+          {
+            "item_no": "1 PALLET O",
+            "material_no": "PALLET",
+            "description": "1 PALLET OF 1,80 X 0,70 X 0,80 M",
+            "quantity": null,
+            "unit_price": 0.7,
+            "amount": 0.8,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "18/03/2025",
+            "material_no": null,
+            "description": "18/03/2025 2.641,20",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 2641.2,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
       }
     ]
   }

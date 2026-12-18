@@ -1,350 +1,230 @@
 {
-  "total_pdfs_processed": 38,
-  "total_invoices_extracted": 106,
-  "valid_invoices": 91,
-  "validation_errors": 15,
-  "pass_rate_pct": 85.85,
+  "total_pdfs_processed": 15,
+  "total_invoices_extracted": 16,
+  "status_counts": {
+    "VALID": 1,
+    "REVIEW_REQUIRED": 15
+  },
+  "pass_rate_pct": 6.25,
+  "peak_memory_mb": 3.15,
   "latency_stats_ms": {
-    "mean_ms": 25725.39,
-    "median_ms": 4030.62,
-    "min_ms": 1135.94,
-    "max_ms": 608020.46,
-    "total_batch_seconds": 977.56
+    "mean_ms": 1511.57,
+    "median_ms": 966.95,
+    "min_ms": 598.93,
+    "max_ms": 5617.08,
+    "total_batch_seconds": 22.67
   },
   "field_coverage_on_valid": {
-    "consignee_name": "91/91 (100.0%)",
-    "consignor_name": "91/91 (100.0%)",
-    "container_number": "1/91 (1.1%)",
-    "country_of_origin": "86/91 (94.5%)",
-    "currency": "91/91 (100.0%)",
-    "gross_weight": "12/91 (13.2%)",
-    "hs_code": "66/91 (72.5%)",
-    "invoice_date": "91/91 (100.0%)",
-    "invoice_number": "91/91 (100.0%)",
-    "invoice_value": "91/91 (100.0%)",
-    "net_weight": "66/91 (72.5%)",
-    "packages_count": "14/91 (15.4%)",
-    "po_number": "37/91 (40.7%)"
+    "buyer_name": "1/1 (100.0%)",
+    "confidence": "1/1 (100.0%)",
+    "consignee_address": "1/1 (100.0%)",
+    "consignee_name": "1/1 (100.0%)",
+    "consignor_name": "1/1 (100.0%)",
+    "country_of_origin": "1/1 (100.0%)",
+    "currency": "1/1 (100.0%)",
+    "field_confidences": "1/1 (100.0%)",
+    "field_sources": "1/1 (100.0%)",
+    "gross_weight": "1/1 (100.0%)",
+    "hs_code": "1/1 (100.0%)",
+    "hs_codes": "1/1 (100.0%)",
+    "incoterms": "1/1 (100.0%)",
+    "invoice_date": "1/1 (100.0%)",
+    "invoice_number": "1/1 (100.0%)",
+    "invoice_value": "1/1 (100.0%)",
+    "line_items": "1/1 (100.0%)",
+    "raw_extracted_values": "1/1 (100.0%)",
+    "seller_name": "1/1 (100.0%)"
   },
   "failures": [
     {
-      "file": "BST26 INV S1242 INV.pdf",
+      "file": "007516861575_INV_STR_HPS_CST_20250519_195431_20250519_140831_81244.PDF",
+      "pages": [
+        1,
+        2
+      ],
+      "status": "REVIEW_REQUIRED",
+      "issues": [
+        "Line item 2 amount is missing",
+        "Line item 4 amount is missing"
+      ],
+      "missing_required": [
+        "invoice_number"
+      ]
+    },
+    {
+      "file": "1_INVOICE_for_D2611339E_e053af3f_gray_signed.pdf",
       "pages": [
         1
       ],
-      "error": [
-        "1 validation error for CommercialInvoiceSchema",
-        "consignee_name",
-        "  Field required [type=missing, input_value={'invoice_date': '23-Sep-...e_number': '9004317782'}, input_type=dict]"
+      "status": "REVIEW_REQUIRED",
+      "issues": [
+        "Total reconciliation mismatch: expected 31939.61, invoice total 17629.92"
       ],
-      "raw_fields": {
-        "invoice_date": "23-Sep-26",
-        "invoice_value": "45,356.45",
-        "currency": "CNY",
-        "consignor_name": "23-Sep-26 9004317782",
-        "incoterms": "FOB",
-        "invoice_number": "9004317782"
-      }
+      "missing_required": [
+        "invoice_date"
+      ]
     },
     {
-      "file": "INV & PL (3).pdf",
-      "pages": [
-        1,
-        2
-      ],
-      "error": [
-        "1 validation error for CommercialInvoiceSchema",
-        "invoice_value",
-        "  Field required [type=missing, input_value={'invoice_number': '20260...279', 'currency': 'CNY'}, input_type=dict]"
-      ],
-      "raw_fields": {
-        "invoice_number": "2026081915",
-        "consignee_name": "OTIS ELEVATOR COMPANY",
-        "incoterms": "EXW",
-        "invoice_date": "2026-08-19",
-        "consignor_name": "Otis Science and Technology 20260819 448159737279",
-        "currency": "CNY"
-      }
-    },
-    {
-      "file": "INV (2).pdf",
-      "pages": [
-        1,
-        2,
-        3,
-        4
-      ],
-      "error": [
-        "1 validation error for CommercialInvoiceSchema",
-        "invoice_value",
-        "  Field required [type=missing, input_value={'invoice_number': '95574...'ADVANTECH EUROPE B.V.'}, input_type=dict]"
-      ],
-      "raw_fields": {
-        "invoice_number": "95574897",
-        "invoice_date": "02.09.2025",
-        "po_number": "4501353677",
-        "currency": "USD",
-        "consignee_name": "ENINPH01 PHILIPS INDIA LTD.",
-        "net_weight": "1",
-        "incoterms": "EXW",
-        "consignor_name": "ADVANTECH EUROPE B.V."
-      }
-    },
-    {
-      "file": "inv (7) 1.pdf",
+      "file": "2060982770_INV_20261126_7715.pdf",
       "pages": [
         1
       ],
-      "error": [
-        "3 validation errors for CommercialInvoiceSchema",
-        "invoice_value",
-        "  Field required [type=missing, input_value={'invoice_number': '2607V...or_name': 'MACLA, S.A.'}, input_type=dict]"
+      "status": "REVIEW_REQUIRED",
+      "issues": [
+        "Line item 4 quantity must be positive",
+        "Total reconciliation mismatch: expected 3444.29, invoice total 1732.09"
       ],
-      "raw_fields": {
-        "invoice_number": "2607VF0065",
-        "invoice_date": "03/07/26",
-        "incoterms": "CIF",
-        "consignor_name": "MACLA, S.A."
-      }
+      "missing_required": []
     },
     {
-      "file": "inv (7) 1.pdf",
-      "pages": [
-        3
-      ],
-      "error": [
-        "1 validation error for CommercialInvoiceSchema",
-        "consignee_name",
-        "  Field required [type=missing, input_value={'invoice_number': '2605V....A.', 'currency': 'USD'}, input_type=dict]"
-      ],
-      "raw_fields": {
-        "invoice_number": "2605VF0370",
-        "invoice_date": "29/05/26",
-        "invoice_value": "195.75",
-        "incoterms": "CIF",
-        "consignor_name": "MACLA, S.A.",
-        "currency": "USD"
-      }
-    },
-    {
-      "file": "INV 3.pdf",
+      "file": "2060983024_INV_20261126_6485.pdf",
       "pages": [
         1
       ],
-      "error": [
-        "2 validation errors for CommercialInvoiceSchema",
-        "invoice_value",
-        "  Field required [type=missing, input_value={'invoice_date': '09.01.2...e_number': '8419193905'}, input_type=dict]"
+      "status": "REVIEW_REQUIRED",
+      "issues": [
+        "Total reconciliation mismatch: expected 77190.72, invoice total 38642.48"
       ],
-      "raw_fields": {
-        "invoice_date": "09.01.2025",
-        "consignee_name": "C3736 SHIP TO P4146 HoneywellAutomationIndiaLimited Honeywell Automatio",
-        "packages_count": "1180",
-        "gross_weight": "0,66",
-        "net_weight": "0,66",
-        "incoterms": "FCA",
-        "country_of_origin": "Gross",
-        "hs_code": "85234910",
-        "consignor_name": "8419193905 09.01.2025",
-        "invoice_number": "8419193905"
-      }
+      "missing_required": []
     },
     {
-      "file": "INV 4.pdf",
+      "file": "2060983186_INV_.pdf",
       "pages": [
-        1,
-        2
+        1
       ],
-      "error": [
-        "2 validation errors for CommercialInvoiceSchema",
-        "invoice_number",
-        "  Field required [type=missing, input_value={'invoice_date': '13.01.2...nvoice_value': '949.00'}, input_type=dict]"
+      "status": "REVIEW_REQUIRED",
+      "issues": [
+        "Total reconciliation mismatch: expected 26272.59, invoice total 13236.29"
       ],
-      "raw_fields": {
-        "invoice_date": "13.01.2025",
-        "packages_count": "9026",
-        "incoterms": "FCA",
-        "consignor_name": "Honeywell International (India) Pvt Ltd",
-        "currency": "EUR",
-        "gross_weight": "3.000",
-        "country_of_origin": "of",
-        "invoice_value": "949.00"
-      }
+      "missing_required": []
     },
     {
-      "file": "INV 5 3.pdf",
+      "file": "2060983186_INV__e053affb_signed.pdf",
       "pages": [
-        1,
-        2,
-        3
+        1
       ],
-      "error": [
-        "2 validation errors for CommercialInvoiceSchema",
-        "invoice_value",
-        "  Field required [type=missing, input_value={'consignor_name': 'dient...ice_number': '52401756'}, input_type=dict]"
+      "status": "REVIEW_REQUIRED",
+      "issues": [
+        "Total reconciliation mismatch: expected 26272.59, invoice total 13236.29"
       ],
-      "raw_fields": {
-        "consignor_name": "dient Date",
-        "gross_weight": "0,1",
-        "net_weight": "0,025",
-        "incoterms": "DAP",
-        "tracking_id": "28000005778",
-        "invoice_date": "4727-00-24",
-        "currency": "EUR",
-        "country_of_origin": "HS",
-        "invoice_number": "52401756"
-      }
+      "missing_required": []
     },
     {
-      "file": "INV 7 1.pdf",
+      "file": "2060983385_INV.pdf",
       "pages": [
-        1,
-        2
+        1
       ],
-      "error": [
-        "3 validation errors for CommercialInvoiceSchema",
-        "invoice_number",
-        "  Field required [type=missing, input_value={'invoice_date': '10-Mar-...EZ Serilingampally Ltd'}, input_type=dict]"
+      "status": "REVIEW_REQUIRED",
+      "issues": [
+        "Total reconciliation mismatch: expected 36.93, invoice total 1603.19"
       ],
-      "raw_fields": {
-        "invoice_date": "10-Mar-2024",
-        "currency": "INR",
-        "consignor_name": "P, Mandal, INR in Total Vijay SEZ Serilingampally Ltd"
-      }
+      "missing_required": []
     },
     {
-      "file": "INV 7(2).PDF",
+      "file": "2060983385_INV_e053aff8_signed.pdf",
       "pages": [
-        1,
-        2
+        1
       ],
-      "error": [
-        "2 validation errors for CommercialInvoiceSchema",
-        "invoice_number",
-        "  Field required [type=missing, input_value={'invoice_date': '18/12/2....A.', 'currency': 'EUR'}, input_type=dict]"
+      "status": "REVIEW_REQUIRED",
+      "issues": [
+        "Total reconciliation mismatch: expected 36.93, invoice total 1603.19"
       ],
-      "raw_fields": {
-        "invoice_date": "18/12/2024",
-        "consignee_name": "OTIS ELEVATOR COMPANY",
-        "gross_weight": "1272",
-        "country_of_origin": "SPAIN",
-        "consignor_name": "TALLERES AGUI, S.A.",
-        "currency": "EUR"
-      }
+      "missing_required": []
     },
     {
-      "file": "INV 9 1.pdf",
+      "file": "2060983400_INV_.pdf",
       "pages": [
-        1,
-        2
+        1
       ],
-      "error": [
-        "2 validation errors for CommercialInvoiceSchema",
-        "invoice_value",
-        "  Field required [type=missing, input_value={'invoice_number': '00001...td.', 'currency': 'USD'}, input_type=dict]"
+      "status": "REVIEW_REQUIRED",
+      "issues": [
+        "Total reconciliation mismatch: expected 253.80, invoice total 132.68"
       ],
-      "raw_fields": {
-        "invoice_number": "0000154480",
-        "invoice_date": "01/06/2025",
-        "po_number": "28000005838",
-        "incoterms": "FOB",
-        "tracking_id": "28000005838",
-        "consignor_name": "Sustain Properties Pvt. Ltd.",
-        "currency": "USD"
-      }
+      "missing_required": []
     },
     {
-      "file": "INV&PL (5).pdf",
+      "file": "2060983400_INV__e053afd2_signed (1).pdf",
       "pages": [
-        1,
-        2,
-        3
+        1
       ],
-      "error": [
-        "1 validation error for CommercialInvoiceSchema",
-        "invoice_number",
-        "  Field required [type=missing, input_value={'invoice_date': '17-Sep-..., 'hs_code': '90272000'}, input_type=dict]"
+      "status": "REVIEW_REQUIRED",
+      "issues": [
+        "Total reconciliation mismatch: expected 253.80, invoice total 132.68"
       ],
-      "raw_fields": {
-        "invoice_date": "17-Sep-2026",
-        "consignor_name": "Thermo Fisher Scientific",
-        "consignee_name": "Dionex China Limited Thermo Fisher Scientific India Pvt. Ltd.",
-        "packages_count": "2",
-        "gross_weight": "80",
-        "net_weight": "56",
-        "cbm": "0.587979",
-        "invoice_value": "31,815.00",
-        "currency": "EUR",
-        "country_of_origin": "DE",
-        "hs_code": "90272000"
-      }
+      "missing_required": []
     },
     {
-      "file": "INV&PL (7).pdf",
+      "file": "2060983400_INV__e053afd2_signed.pdf",
       "pages": [
-        1,
-        2
+        1
       ],
-      "error": [
-        "1 validation error for CommercialInvoiceSchema",
-        "invoice_value",
-        "  Field required [type=missing, input_value={'invoice_number': '20260...Ltd', 'currency': 'CNY'}, input_type=dict]"
+      "status": "REVIEW_REQUIRED",
+      "issues": [
+        "Total reconciliation mismatch: expected 253.80, invoice total 132.68"
       ],
-      "raw_fields": {
-        "invoice_number": "2026091113",
-        "consignee_name": "OTIS ELEVATOR COMPANY",
-        "incoterms": "EXW",
-        "invoice_date": "2026-09-11",
-        "consignor_name": "No. Otis Science and Technology Development (Shanghai) Co., Ltd",
-        "currency": "CNY"
-      }
+      "missing_required": []
     },
     {
-      "file": "INV_11zon.pdf",
+      "file": "22C0855006_4540233990_Commercial Invoice.pdf",
       "pages": [
         1,
-        2,
-        3,
-        4,
         5,
-        6,
         7
       ],
-      "error": [
-        "3 validation errors for CommercialInvoiceSchema",
-        "invoice_number",
-        "  Field required [type=missing, input_value={'invoice_date': '2026-09...nvoice_value': '522.24'}, input_type=dict]"
+      "status": "REVIEW_REQUIRED",
+      "issues": [
+        "Total reconciliation mismatch: expected 3292730.28, invoice total 2184596.82"
       ],
-      "raw_fields": {
-        "invoice_date": "2026-09-16",
-        "currency": "EUR",
-        "country_of_origin": "ChinaHSCode",
-        "hs_code": "8302200090",
-        "freight_charges": "37681724",
-        "invoice_value": "522.24",
-        "tracking_id": "33148905472"
-      }
+      "missing_required": []
     },
     {
-      "file": "Revised FVI26-0958[2].pdf",
+      "file": "22C0855387_4397570390_Commercial Invoice (1).pdf",
       "pages": [
-        1,
+        1
+      ],
+      "status": "REVIEW_REQUIRED",
+      "issues": [
+        "Line item 2 amount is missing",
+        "Line item 8 amount is missing",
+        "Line item 12 amount is missing",
+        "Line item 13 amount is missing",
+        "Line item 14 amount is missing",
+        "Line item 17 amount is missing",
+        "Line item 19 amount is missing",
+        "Line item 21 amount is missing",
+        "Line item 24 amount is missing",
+        "Line item 25 amount is missing",
+        "Line item 27 amount is missing",
+        "Total reconciliation mismatch: expected 31073.21, invoice total 102476.81"
+      ],
+      "missing_required": [
+        "invoice_number"
+      ]
+    },
+    {
+      "file": "22C0855496_4520165727_Commercial Invoice.pdf",
+      "pages": [
+        1
+      ],
+      "status": "REVIEW_REQUIRED",
+      "issues": [
+        "Line item 7 amount is missing",
+        "Line item 8 amount is missing"
+      ],
+      "missing_required": []
+    },
+    {
+      "file": "22C0855496_4520165727_Commercial Invoice.pdf",
+      "pages": [
         2
       ],
-      "error": [
-        "2 validation errors for CommercialInvoiceSchema",
-        "invoice_value",
-        "  Field required [type=missing, input_value={'invoice_date': '5/07/20...ANY (INDIA) 953PLC0091'}, input_type=dict]"
+      "status": "REVIEW_REQUIRED",
+      "issues": [
+        "Line item 2 amount is missing",
+        "Line item 3 amount is missing",
+        "Total reconciliation mismatch: expected 111168.96, invoice total 55584.48"
       ],
-      "raw_fields": {
-        "invoice_date": "5/07/2026",
-        "consignee_name": "OTIS ELEVATOR COMPANY (INDIA) LTD",
-        "gross_weight": "510",
-        "net_weight": "473.30",
-        "incoterms": "EXW",
-        "invoice_number": "FVI26-0958",
-        "consignor_name": "43000250 OTIS ELEVATOR COMPANY (INDIA) 953PLC0091"
-      }
+      "missing_required": []
     }
   ]
 }

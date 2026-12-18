@@ -1,0 +1,64 @@
+{
+  "file_name": "INVOICE_f053af04_gray_signed (1).pdf",
+  "processing_time_ms": 16761.64,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "11/13/2026",
+        "invoice_value": 3600.0,
+        "currency": "USD",
+        "consignor_name": "Seawoy Plostics Enqineerinq LLC",
+        "consignee_name": "Seawoy Plostics Enqineerinq LLC",
+        "po_number": "4501454215",
+        "hs_code": "90181300",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": "FOB",
+        "line_items": [
+          {
+            "item_no": "393219-07",
+            "material_no": null,
+            "description": "393219-07 400.00 4535-302-44051 T-Shell to Frame Attachment, 4501454215 $9.000 $3,600.00",
+            "quantity": null,
+            "unit_price": 400.0,
+            "amount": 3600.0,
+            "hs_code": "4501454215",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "393220-07",
+            "material_no": null,
+            "description": "393220-07 2,000.00 4535-302-54431 Plastic Dummy Plug 4501444381 $2.840 $5,680.00",
+            "quantity": null,
+            "unit_price": 2000.0,
+            "amount": 5680.0,
+            "hs_code": "4501444381",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "393207-07",
+            "material_no": null,
+            "description": "393207-07 51.00 4598-012-65572 Housing, Inner \"Lexan 925 Alpine 4501439404 $48.870 $2,492.37",
+            "quantity": null,
+            "unit_price": 51.0,
+            "amount": 2492.37,
+            "hs_code": "4501439404",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

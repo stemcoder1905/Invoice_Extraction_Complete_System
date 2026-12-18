@@ -1,0 +1,31 @@
+{
+  "file_name": "6129718595-3.pdf",
+  "processing_time_ms": 18399.55,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": "ZKG64151",
+        "invoice_date": null,
+        "invoice_value": null,
+        "currency": "USD",
+        "consignor_name": "Siliconwarc Prccision Industrics Co.,Ltd",
+        "consignee_name": "Qualcomm Global Trading Ptc.Ltd",
+        "po_number": null,
+        "hs_code": null,
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": null,
+        "line_items": []
+      }
+    }
+  ]
+}

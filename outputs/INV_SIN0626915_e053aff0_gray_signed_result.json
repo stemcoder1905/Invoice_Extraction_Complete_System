@@ -1,0 +1,52 @@
+{
+  "file_name": "INV_SIN0626915_e053aff0_gray_signed.pdf",
+  "processing_time_ms": 10336.98,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "23/11/2026",
+        "invoice_value": 395.13,
+        "currency": "USD",
+        "consignor_name": "PHILIPS INDIA LIMITED",
+        "consignee_name": "PHILIPS INDIA LIMITED",
+        "po_number": "4501446189",
+        "hs_code": "85235130",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": 1,
+        "country_of_origin": null,
+        "incoterms": "CIP",
+        "line_items": [
+          {
+            "item_no": "1",
+            "material_no": "500043717",
+            "description": "1 500043717 20 × 12 x 6 0.40",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 0.4,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "116.55",
+            "material_no": null,
+            "description": "116.55",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 116.55,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

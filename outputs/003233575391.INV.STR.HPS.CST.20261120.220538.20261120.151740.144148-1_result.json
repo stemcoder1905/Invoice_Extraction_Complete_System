@@ -1,0 +1,72 @@
+{
+  "file_name": "003233575391.INV.STR.HPS.CST.20261120.220538.20261120.151740.144148-1.pdf",
+  "processing_time_ms": 23130.07,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "19-NOV-2026",
+        "invoice_value": null,
+        "currency": null,
+        "consignor_name": "WNC Corporation",
+        "consignee_name": "Qualcomm India Private Limited",
+        "po_number": null,
+        "hs_code": "852990",
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": "Qualcomm",
+        "incoterms": null,
+        "line_items": [
+          {
+            "item_no": "1-1",
+            "material_no": null,
+            "description": "1-1 DMVQ-Q08,RB8 CORE 3PCS 5.00 6.00 6.33 /0.04",
+            "quantity": 3.0,
+            "unit_price": 6.33,
+            "amount": 0.04,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "4-4",
+            "material_no": null,
+            "description": "4-4 DMVQ-Q08,RB8 CORE 3PCS 5.00 6.00 6.33 /0.04",
+            "quantity": 3.0,
+            "unit_price": 6.33,
+            "amount": 0.04,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "5-6",
+            "material_no": null,
+            "description": "5-6 DMVQ-Q08,RB8 CORE 8PCS 14.10 16.10 12.65 /0.08",
+            "quantity": 8.0,
+            "unit_price": 12.65,
+            "amount": 0.08,
+            "hs_code": null,
+            "country_of_origin": null
+          },
+          {
+            "item_no": "0.28--",
+            "material_no": null,
+            "description": "0.28--",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 0.28,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "file_name": "inv_f053afee_gray_signed.pdf",
+  "processing_time_ms": 8139.44,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "12-11-2026",
+        "invoice_value": null,
+        "currency": null,
+        "consignor_name": "Privatei.Honeywell Intermational International (India) Pvt Ltd",
+        "consignee_name": "lndia) Pvt Ltd",
+        "po_number": null,
+        "hs_code": null,
+        "container_number": null,
+        "gross_weight": null,
+        "net_weight": null,
+        "packages_count": null,
+        "country_of_origin": null,
+        "incoterms": null,
+        "line_items": []
+      }
+    }
+  ]
+}

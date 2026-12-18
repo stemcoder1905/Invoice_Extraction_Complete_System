@@ -1,0 +1,55 @@
+{
+  "file_name": "INV - 2026-12-05T165420.592.pdf",
+  "processing_time_ms": 473.51,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source": "pymupdf",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "16.11.2026",
+        "invoice_value": 16170.0,
+        "currency": "EUR",
+        "consignor_name": "Honeywell Automation India Limited",
+        "consignee_name": "Honeywell Automation (I) Ltd",
+        "po_number": "411013 PUNE-PUNE",
+        "hs_code": "80080033",
+        "container_number": null,
+        "gross_weight": 199.0,
+        "net_weight": 174.0,
+        "packages_count": null,
+        "country_of_origin": "Slovakia",
+        "incoterms": "EXW",
+        "line_items": [
+          {
+            "item_no": "000020",
+            "material_no": null,
+            "description": "000020 80080033 20 EA 808,50 16.170,00 0%",
+            "quantity": 20.0,
+            "unit_price": 808.5,
+            "amount": 16170.0,
+            "hs_code": "80080033",
+            "country_of_origin": null
+          },
+          {
+            "item_no": "000030",
+            "material_no": null,
+            "description": "000030 80080033 3 EA 881,50 2.644,50 0%",
+            "quantity": 3.0,
+            "unit_price": 881.5,
+            "amount": 2644.5,
+            "hs_code": "80080033",
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}

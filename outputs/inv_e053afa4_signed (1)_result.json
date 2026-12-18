@@ -1,0 +1,31 @@
+{
+  "file_name": "inv_e053afa4_signed (1).pdf",
+  "processing_time_ms": 6124.29,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": null,
+        "invoice_value": null,
+        "currency": "USD",
+        "consignor_name": "Estate Honeywell AutomationIndiaLimited Honeywell Automation(l) Ltd",
+        "consignee_name": "Nagel(AG",
+        "po_number": null,
+        "hs_code": "85234910",
+        "container_number": null,
+        "gross_weight": 58.0,
+        "net_weight": 58.0,
+        "packages_count": null,
+        "country_of_origin": "BG",
+        "incoterms": "FCA",
+        "line_items": []
+      }
+    }
+  ]
+}

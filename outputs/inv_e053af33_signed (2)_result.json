@@ -1,0 +1,47 @@
+{
+  "file_name": "inv_e053af33_signed (2).pdf",
+  "processing_time_ms": 484292.42,
+  "total_invoices_found": 1,
+  "invoices": [
+    {
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": "rapidocr",
+      "status": "VALID",
+      "data": {
+        "invoice_number": null,
+        "invoice_date": "20.11.2026",
+        "invoice_value": 573.0,
+        "currency": "USD",
+        "consignor_name": "LifeSafetyDistribution GmbH",
+        "consignee_name": "HoneywellAutomationIndlaLimited C3736 Horeywell Automation India Limited",
+        "po_number": "411013 PUNE-PUNE",
+        "hs_code": "90279000",
+        "container_number": null,
+        "gross_weight": 7755.0,
+        "net_weight": 7755.0,
+        "packages_count": null,
+        "country_of_origin": "seve",
+        "incoterms": "EXW",
+        "line_items": [
+          {
+            "item_no": "20.11.2026",
+            "material_no": null,
+            "description": "20.11.2026 LifeSafetyDistribution GmbH",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 20.11,
+            "hs_code": null,
+            "country_of_origin": null
+          }
+        ]
+      }
+    }
+  ]
+}
