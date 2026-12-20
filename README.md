@@ -29,7 +29,7 @@ Invoice-Extraction-Model/
 │   └── utils/
 │       ├── text_utils.py           # Locale number parsing & bbox normalization
 │       └── dataset_audit.py        # SHA-256/stem dedup, leakage audit & verified BIO builder
-├── tests/                          # Pytest suite (42 unit & integration tests)
+├── tests/                          # Pytest suite (44 unit & integration tests)
 ├── reports/                        # Audit, alias-audit & evaluation reports
 ├── models/                         # Consistent model storage & metadata
 ├── _backup_original/               # Backup of original pre-repair files
@@ -69,9 +69,21 @@ python upload_app.py
 python build_training_dataset.py --audit-only
 ```
 
-### 6. Build Verified Dataset & Train Models (Requires `training_data/verified_ground_truth.jsonl` with `"verified": true`)
+### 6. Build Verified Dataset & Train Models
+Option A — Generate an audited review sheet from `raw_invoices/`, approve verified rows in Excel (`approval_status = APPROVED`), and import:
+```powershell
+python prepare_review_sheet.py --fast-only   # cached + digital PDFs (add without --fast-only to OCR remaining scanned PDFs)
+# Open training_data\review_for_approval.csv, inspect/correct fields, and set approval_status = APPROVED on verified rows
+python build_training_dataset.py --approve-csv training_data\review_for_approval.csv
+```
+
+Option B — Build directly from an existing verified JSONL file (`"verified": true`):
 ```powershell
 python build_training_dataset.py --verified-gt training_data\verified_ground_truth.jsonl
+```
+
+Then train and evaluate:
+```powershell
 python train_lgbm_extractor.py
 python train_layoutlmv3_cpu.py --epochs 8 --batch-size 2 --grad-accum 4 --export-onnx
 ```

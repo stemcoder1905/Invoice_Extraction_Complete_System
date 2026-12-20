@@ -183,3 +183,59 @@ def test_lightgbm_loads_with_crlf_line_endings(tmp_path: Path) -> None:
     ext = LightGBMTokenExtractor(model_path=crlf_model, meta_path=orig_meta, require_weights=True)
     assert ext.available is True
     assert ext.booster.num_trees() > 0
+
+
+def test_review_sheet_generation_and_approval_import(tmp_path: Path) -> None:
+    from src.utils.review_workflow import generate_review_sheet, import_approved_review_csv
+
+    raw_dir = tmp_path / "raw"
+    raw_dir.mkdir()
+    _make_pdf(raw_dir / "inv1.pdf", [[
+        (40, 60, "COMMERCIAL INVOICE"),
+        (40, 90, "Invoice No: REV-101"),
+        (40, 110, "Invoice Date: 2026-11-20"),
+        (40, 140, "Grand Total: USD 200.00"),
+    ]])
+    _make_pdf(raw_dir / "inv2.pdf", [[
+        (40, 60, "COMMERCIAL INVOICE"),
+        (40, 90, "Invoice No: REV-202"),
+        (40, 110, "Invoice Date: 2026-11-21"),
+        (40, 140, "Grand Total: EUR 350.00"),
+    ]])
+
+    out_csv = tmp_path / "review.csv"
+    out_jsonl = tmp_path / "candidates.jsonl"
+    summary = generate_review_sheet(
+        raw_dir=raw_dir,
+        out_csv=out_csv,
+        out_jsonl=out_jsonl,
+        cache_root=tmp_path / "cache",
+        resume=False,
+    )
+    assert summary["total_review_rows"] == 2
+    assert out_csv.is_file()
+
+    # Mark both rows APPROVED in CSV
+    import csv as _csv
+    with out_csv.open("r", encoding="utf-8-sig", newline="") as f:
+        rows = list(_csv.DictReader(f))
+        cols = list(rows[0].keys())
+    for r in rows:
+        r["approval_status"] = "APPROVED"
+    with out_csv.open("w", encoding="utf-8-sig", newline="") as f:
+        w = _csv.DictWriter(f, fieldnames=cols)
+        w.writeheader()
+        w.writerows(rows)
+
+    train_dir = tmp_path / "train_out"
+    res = import_approved_review_csv(
+        review_csv=out_csv,
+        candidates_jsonl=out_jsonl,
+        verified_gt_jsonl=tmp_path / "verified_ground_truth.jsonl",
+        raw_dir=raw_dir,
+        train_dir=train_dir,
+        val_size=0.5,
+    )
+    assert res["approved_records"] == 2
+    assert (train_dir / "train.jsonl").is_file()
+    assert (train_dir / "val.jsonl").is_file()
