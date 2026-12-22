@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+import argparse
 import json
-import sys
 from pathlib import Path
 
 from src.pipeline.hybrid_pipeline import HybridInvoicePipeline
+from src.validation.schema import format_custom_pipeline_output
 
 _PIPELINE: HybridInvoicePipeline | None = None
 
@@ -18,9 +19,11 @@ def _get_pipeline() -> HybridInvoicePipeline:
     return _PIPELINE
 
 
-def predict_pdf_to_json(pdf_path: str) -> dict:
-    """Run canonical hybrid pipeline and return normalized first-invoice record + full invoices list."""
-    res = _get_pipeline().process_file(pdf_path)
+def predict_pdf_to_json(pdf_path: str, per_page: bool = False, canonical: bool = False):
+    """Run hybrid pipeline and return custom `{"invoice": ...}` output (or canonical debug output)."""
+    res = _get_pipeline().process_file(pdf_path, per_page=per_page)
+    if not canonical:
+        return format_custom_pipeline_output(res)
     first_data = res["invoices"][0]["data"] if res.get("invoices") else {}
     return {
         "file_name": res["file_name"],
@@ -33,9 +36,11 @@ def predict_pdf_to_json(pdf_path: str) -> dict:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        sample = next(Path("raw_invoices").rglob("*.pdf"))
-        target_pdf = str(sample)
-    else:
-        target_pdf = sys.argv[1]
-    print(json.dumps(predict_pdf_to_json(target_pdf), indent=2, ensure_ascii=False))
+    parser = argparse.ArgumentParser(description="Extract structured invoice JSON from a PDF or image.")
+    parser.add_argument("target", nargs="?", help="Path to PDF or image (defaults to first PDF in raw_invoices/)")
+    parser.add_argument("--per-page", action="store_true", help="Emit one {\"invoice\": ...} object per page")
+    parser.add_argument("--canonical", action="store_true", help="Return full canonical debug/validation payload")
+    args = parser.parse_args()
+
+    target_pdf = args.target or str(next(Path("raw_invoices").rglob("*.pdf")))
+    print(json.dumps(predict_pdf_to_json(target_pdf, per_page=args.per_page, canonical=args.canonical), indent=2, ensure_ascii=False))

@@ -222,6 +222,11 @@ def validate_candidate_for_field(field: str, val: str) -> bool:
     if field == "container_number":
         return bool(re.fullmatch(r"[A-Z]{3}[UJZ]\d{7}", re.sub(r"\s+", "", v.upper())))
 
+    if field == "terms_of_payment":
+        if any(bad in vl for bad in ("freight term", "delivery term", "incoterm", "transaction type", "bill of lading")):
+            return False
+        return 3 <= len(v) <= 60 and bool(re.search(r"[A-Za-z]", v))
+
     if field == "incoterms":
         code = re.sub(r"[^A-Za-z]", "", v).upper()[:3]
         return code in RECOGNIZED_INCOTERMS

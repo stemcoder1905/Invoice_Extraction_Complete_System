@@ -9,6 +9,7 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import HTMLResponse, JSONResponse
 
 from src.pipeline.hybrid_pipeline import HybridInvoicePipeline
+from src.validation.schema import format_custom_pipeline_output
 
 app = FastAPI(title="Invoice Extraction System", version="2.0.0")
 _PIPELINE: HybridInvoicePipeline | None = None
@@ -35,7 +36,11 @@ def index() -> str:
 
 
 @app.post("/extract")
-async def extract_invoice(file: UploadFile = File(...)) -> JSONResponse:
+async def extract_invoice(
+    file: UploadFile = File(...),
+    per_page: bool = False,
+    canonical: bool = False,
+) -> JSONResponse:
     suffix = Path(file.filename or "invoice.pdf").suffix.lower()
     if suffix not in {".pdf", ".png", ".jpg", ".jpeg", ".tif", ".tiff"}:
         raise HTTPException(status_code=400, detail=f"Unsupported file extension: {suffix}")
@@ -45,8 +50,9 @@ async def extract_invoice(file: UploadFile = File(...)) -> JSONResponse:
         tmp_path = Path(tmp.name)
 
     try:
-        result = get_pipeline().process_file(tmp_path)
+        result = get_pipeline().process_file(tmp_path, per_page=per_page)
         result["file_name"] = Path(file.filename or tmp_path.name).name
-        return JSONResponse(content=result)
+        payload = result if canonical else format_custom_pipeline_output(result)
+        return JSONResponse(content=payload)
     finally:
         tmp_path.unlink(missing_ok=True)

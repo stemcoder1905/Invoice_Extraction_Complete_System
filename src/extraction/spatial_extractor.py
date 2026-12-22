@@ -18,8 +18,9 @@ from src.validation.schema import UOM_MAP, is_valid_hs_code
 HEADER_FIELD_SET = {
     "invoice_number", "po_number", "reference_number", "invoice_date", "due_date",
     "invoice_value", "subtotal", "tax_amount", "discount", "freight_charges",
-    "currency", "incoterms", "gross_weight", "net_weight", "packages_count",
-    "country_of_origin", "hs_code", "tracking_id", "container_number", "cbm", "eccn",
+    "currency", "incoterms", "terms_of_payment", "gross_weight", "net_weight",
+    "packages_count", "country_of_origin", "hs_code", "tracking_id", "container_number",
+    "cbm", "eccn",
 }
 
 TABLE_COLUMN_PATTERNS: dict[str, re.Pattern[str]] = {

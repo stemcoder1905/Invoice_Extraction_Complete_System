@@ -16,7 +16,7 @@ ORG_SUFFIX_RE = re.compile(
 
 CONSIGNOR_LABEL_RE = re.compile(
     r"^(?:(?:Seller|Shipper|Consignor|Exporter|Supplier|Vendor)\s*(?:or|/)\s*(?:Shipper|Exporter|Seller|Consignor|Supplier)|"
-    r"Shipper(?:\s*/\s*Exporter)?|Exporter|Seller|Supplier|From|Consignor|Ship\s*From|Vendor|Beneficiary)"
+    r"Invo[il1]ce\s+from|Shipper(?:\s*/\s*Exporter)?|Exporter|Seller|Supplier|From|Consignor|Ship\s*From|Vendor|Beneficiary)"
     r"(?:\s+Tax\s*ID\s*:?)?\b",
     re.I,
 )
@@ -97,7 +97,7 @@ def _is_valid_party_name(name: Optional[str]) -> bool:
         return False
     if len(low) < 4 or low in NOISE_PARTY_VALUES or low.isdigit():
         return False
-    if any(bad in low for bad in ("tax id", "gstin", "invoice no", "page 1", "packing list", "forwarder", "forwarding agent", "billing address", "delivery address", "port of ")):
+    if any(bad in low for bad in ("tax id", "gstin", "invoice no", "invoice from", "involce from", "page 1", "packing list", "forwarder", "forwarding agent", "billing address", "delivery address", "port of ")):
         return False
     if _looks_like_address_line(name):
         return False

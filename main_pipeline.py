@@ -35,12 +35,16 @@ def main() -> None:
     parser.add_argument("target", nargs="?", default="raw_invoices", help="PDF file or folder")
     parser.add_argument("--out", default="outputs", help="Output folder")
     parser.add_argument("--audit-csv", default="reports/field_alias_audit.csv", help="Alias audit CSV path")
+    parser.add_argument("--per-page", action="store_true", help="Emit one {\"invoice\": ...} object per page")
+    parser.add_argument("--canonical", action="store_true", help="Save full canonical debug/validation payload")
     args = parser.parse_args()
 
     results = run_cli_batch(
         target=Path(args.target),
         output_dir=Path(args.out),
         audit_csv=Path(args.audit_csv) if args.audit_csv else None,
+        per_page=args.per_page,
+        canonical=args.canonical,
     )
     print(f"Processed {len(results)} document(s) into {args.out}")
     if results:

@@ -191,3 +191,61 @@ def test_spatial_barriers_grouped_subrows_and_currency_row_skip() -> None:
     assert items[0]["amount"] == 385.0
     assert items[0]["country_of_origin"] == "TW"
     assert items[0]["hs_code"] == "90309010005"
+
+
+def test_custom_json_format_and_terms_of_payment() -> None:
+    from src.validation.schema import format_custom_invoice_json, format_custom_pipeline_output
+
+    raw = {
+        "invoice_number": "NAA/22552270",
+        "consignor_address": "Plot B78+B79, MIDC Chakan, Pune 410501 India",
+        "invoice_value": 61830.0,
+        "currency": "EUR",
+        "consignor_name": "Philips GBS LLP",
+        "invoice_date": "2026-12-11",
+        "country_of_origin": "IN",
+        "incoterms": "EXW",
+        "terms_of_payment": "Payment 75 days",
+        "line_items": [
+            {
+                "item_description": "AC CEB M2 SER 3.0T",
+                "unit_price": 123.66,
+                "quantity": 500,
+                "amount": 61830,
+                "product_code": "300014138061",
+                "unit": "PCS",
+                "hs_code": "96200010",
+            }
+        ],
+    }
+    report, normalized = validate_invoice(raw)
+    out = format_custom_invoice_json({"data": normalized, "confidence": report["confidence"]})
+    inv = out["invoice"]
+    assert list(inv.keys()) == [
+        "invoice_number", "consignor_address", "invoice_value", "invoice_currency",
+        "consignor_name", "invoice_date", "Consignee_Name", "Consignee_Address",
+        "total_no_of_pkgs", "country_of_origin", "incoterms", "terms_of_payment",
+        "confidence_score", "items",
+    ]
+    assert inv["invoice_number"] == "NAA/22552270"
+    assert inv["invoice_value"] == 61830
+    assert inv["invoice_currency"] == "EUR"
+    assert inv["invoice_date"] == "11.12.2026"
+    assert inv["Consignee_Name"] == ""
+    assert inv["Consignee_Address"] == ""
+    assert inv["total_no_of_pkgs"] == ""
+    assert inv["terms_of_payment"] == "Payment 75 days"
+    assert isinstance(inv["confidence_score"], str) and "." in inv["confidence_score"]
+    assert inv["items"][0] == {
+        "cntry_of_orig": "",
+        "unit_price": 123.66,
+        "item_description": "AC CEB M2 SER 3.0T",
+        "quantity": 500,
+        "item_value": 61830,
+        "item_code": "300014138061",
+        "uom": "pcs",
+        "hsn": "96200010",
+    }
+
+    multi = format_custom_pipeline_output({"invoices": [{"data": normalized, "confidence": 0.99}, {"data": normalized, "confidence": 0.99}]})
+    assert isinstance(multi, list) and len(multi) == 2 and "invoice" in multi[0]

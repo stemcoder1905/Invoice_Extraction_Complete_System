@@ -226,6 +226,7 @@ class CommercialInvoiceSchema(BaseModel):
     discount: Optional[float] = None
     freight_charges: Optional[float] = None
     incoterms: Optional[str] = None
+    terms_of_payment: Optional[str] = None
     consignor_name: Optional[str] = None
     consignor_address: Optional[str] = None
     consignee_name: Optional[str] = None
@@ -502,3 +503,71 @@ def normalize_and_validate(raw_fields: dict[str, Any]) -> str:
         return CommercialInvoiceSchema(**normalized).model_dump_json()
     except Exception:
         return "{}"
+
+
+def _clean_num_or_empty(val: Any) -> Any:
+    if val in (None, ""):
+        return ""
+    try:
+        num = float(val)
+    except (TypeError, ValueError):
+        return ""
+    return int(num) if num.is_integer() else round(num, 6)
+
+
+def format_custom_invoice_json(inv_or_data: dict[str, Any]) -> dict[str, Any]:
+    """Serialize one canonical invoice into the requested `{"invoice": {...}}` JSON structure."""
+    d = inv_or_data.get("data", inv_or_data)
+    conf = inv_or_data.get("confidence", d.get("confidence", 0.0)) or 0.0
+
+    raw_dt = d.get("invoice_date") or ""
+    formatted_date = ""
+    if raw_dt:
+        m_iso = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", str(raw_dt).strip())
+        formatted_date = f"{m_iso.group(3)}.{m_iso.group(2)}.{m_iso.group(1)}" if m_iso else str(raw_dt)
+
+    items_out: list[dict[str, Any]] = []
+    for it in (d.get("line_items") or []):
+        uom_val = str(it.get("unit") or "").strip()
+        items_out.append({
+            "cntry_of_orig": it.get("country_of_origin") or "",
+            "unit_price": _clean_num_or_empty(it.get("unit_price")),
+            "item_description": it.get("item_description") or "",
+            "quantity": _clean_num_or_empty(it.get("quantity")),
+            "item_value": _clean_num_or_empty(it.get("amount")),
+            "item_code": it.get("product_code") or it.get("part_number") or "",
+            "uom": uom_val.lower() if uom_val else "",
+            "hsn": it.get("hs_code") or "",
+        })
+
+    pkgs = d.get("packages_count")
+    pkgs_out: Any = int(pkgs) if pkgs not in (None, "") else ""
+
+    return {
+        "invoice": {
+            "invoice_number": d.get("invoice_number") or "",
+            "consignor_address": d.get("consignor_address") or "",
+            "invoice_value": _clean_num_or_empty(d.get("invoice_value")),
+            "invoice_currency": d.get("currency") or "",
+            "consignor_name": d.get("consignor_name") or "",
+            "invoice_date": formatted_date,
+            "Consignee_Name": d.get("consignee_name") or "",
+            "Consignee_Address": d.get("consignee_address") or "",
+            "total_no_of_pkgs": pkgs_out,
+            "country_of_origin": d.get("country_of_origin") or "",
+            "incoterms": d.get("incoterms") or "",
+            "terms_of_payment": d.get("terms_of_payment") or "",
+            "confidence_score": f"{float(conf):.2f}",
+            "items": items_out,
+        }
+    }
+
+
+def format_custom_pipeline_output(result: dict[str, Any]) -> Any:
+    """Format pipeline result as `{"invoice": ...}` (single) or list of `{"invoice": ...}` (multi)."""
+    invoices = result.get("invoices") or []
+    if not invoices:
+        return format_custom_invoice_json({})
+    if len(invoices) == 1:
+        return format_custom_invoice_json(invoices[0])
+    return [format_custom_invoice_json(inv) for inv in invoices]

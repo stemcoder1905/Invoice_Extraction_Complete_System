@@ -32,7 +32,12 @@ from src.ml.page_splitter import (
 from src.ml.traditional import LightGBMTokenExtractor
 from src.ocr.reader import extract_document_tokens
 from src.utils.text_utils import parse_locale_number
-from src.validation.schema import is_valid_hs_code, parse_date_string, validate_invoice
+from src.validation.schema import (
+    format_custom_pipeline_output,
+    is_valid_hs_code,
+    parse_date_string,
+    validate_invoice,
+)
 
 
 def _merge_field(
@@ -226,6 +231,7 @@ class HybridInvoicePipeline:
         file_path: str | Path,
         use_cache: bool = True,
         collect_alias_audit: bool = False,
+        per_page: bool = False,
     ) -> dict[str, Any]:
         """Extract all commercial invoices inside a single-page or multi-page/multi-invoice file."""
         start_time = time.perf_counter()
@@ -263,7 +269,7 @@ class HybridInvoicePipeline:
                 )
                 alias_audit_records.extend(chunk_alias_rows)
 
-                if not consolidated:
+                if not consolidated or per_page:
                     consolidated.append({
                         "pages": [page_num],
                         "sources": [page_data.get("source", "unknown")],
@@ -359,21 +365,24 @@ def run_cli_batch(
     target: Path,
     output_dir: Path = PROJECT_ROOT / "outputs",
     audit_csv: Optional[Path] = PROJECT_ROOT / "reports" / "field_alias_audit.csv",
-) -> list[dict[str, Any]]:
+    per_page: bool = False,
+    canonical: bool = False,
+) -> list[Any]:
     """Run canonical pipeline on a file or directory and optionally write alias audit CSV."""
     output_dir.mkdir(parents=True, exist_ok=True)
     pdfs = sorted(target.rglob("*.pdf")) if target.is_dir() else [target]
     pipeline = HybridInvoicePipeline()
-    all_results: list[dict[str, Any]] = []
+    all_results: list[Any] = []
     all_alias_rows: list[dict[str, Any]] = []
 
     for pdf in pdfs:
-        res = pipeline.process_file(pdf, collect_alias_audit=(audit_csv is not None))
+        res = pipeline.process_file(pdf, collect_alias_audit=(audit_csv is not None), per_page=per_page)
         all_alias_rows.extend(res.pop("_alias_audit_rows", []))
+        out_payload = res if canonical else format_custom_pipeline_output(res)
         (output_dir / f"{pdf.stem}_result.json").write_text(
-            json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8"
+            json.dumps(out_payload, indent=2, ensure_ascii=False), encoding="utf-8"
         )
-        all_results.append(res)
+        all_results.append(out_payload)
 
     if audit_csv is not None and all_alias_rows:
         write_alias_audit_csv(all_alias_rows, audit_csv)

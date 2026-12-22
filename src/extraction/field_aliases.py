@@ -104,6 +104,9 @@ CANONICAL_ALIASES: dict[str, tuple[str, ...]] = {
         "incoterms", "inco terms", "terms of delivery", "delivery terms", "trade terms",
         "inco1", "shipping terms",
     ),
+    "terms_of_payment": (
+        "terms of payment", "payment terms", "payment term", "pay terms", "credit terms",
+    ),
     "consignor_name": (
         "shipper", "exporter", "seller", "supplier", "consignor", "ship from",
         "from", "vendor", "beneficiary", "manufacturer", "issued by",
@@ -214,6 +217,10 @@ REGEX_ALIAS_RULES: dict[str, re.Pattern[str]] = {
     ),
     "incoterms": re.compile(
         r"\b(?:inco\s*terms?|terms\s+of\s+delivery|delivery\s+terms|trade\s+terms|inco1)\b",
+        re.I,
+    ),
+    "terms_of_payment": re.compile(
+        r"\b(?:terms\s+of\s+payment|payment\s*terms?|pay(?:ment)?\s+conditions?|credit\s*terms?)\b",
         re.I,
     ),
     "consignor_name": re.compile(

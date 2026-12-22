@@ -58,6 +58,10 @@ FIELD_PATTERNS: dict[str, list[str]] = {
         r"(?:inco\s*terms?|terms\s+of\s+delivery|delivery\s+terms)[:\s]*\b(EXW|FCA|FAS|FOB|CFR|CIF|CPT|CIP|DAP|DPU|DDP|DAT|DDU)\b",
         r"\b(EXW|FCA|FAS|FOB|CFR|CIF|CPT|CIP|DAP|DPU|DDP)\b",
     ],
+    "terms_of_payment": [
+        r"(?:terms\s+of\s+payment|payment\s*terms?)[:\s]+([A-Za-z0-9][A-Za-z0-9 /.,&-]{2,48})",
+        r"\b(Payment\s+\d{1,3}\s+days|Net\s+\d{1,3}\s*(?:days)?|L/?C\s+at\s+sight|Cash\s+in\s+advance|No\s+Charge)\b",
+    ],
     "country_of_origin": [
         r"(?:made\s*in|country\s*of\s*origin|origin\s+of\s+goods|c\.?o\.?o\.?|原产国)[:\s#-]+([A-Z]{2}|[A-Za-z][A-Za-z .'-]{2,40})",
     ],
