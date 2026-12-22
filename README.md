@@ -29,7 +29,7 @@ Invoice-Extraction-Model/
 │   └── utils/
 │       ├── text_utils.py           # Locale number parsing & bbox normalization
 │       └── dataset_audit.py        # SHA-256/stem dedup, leakage audit & verified BIO builder
-├── tests/                          # Pytest suite (44 unit & integration tests)
+├── tests/                          # Pytest suite (46 unit & integration tests)
 ├── reports/                        # Audit, alias-audit & evaluation reports
 ├── models/                         # Consistent model storage & metadata
 ├── _backup_original/               # Backup of original pre-repair files

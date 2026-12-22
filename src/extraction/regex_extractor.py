@@ -32,7 +32,8 @@ FIELD_PATTERNS: dict[str, list[str]] = {
         r"(?:dated|date\s*of\s*issue)[:\s]*(\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4})\b",
     ],
     "invoice_value": [
-        r"(?:grand\s+total|invoice\s+(?:total|value|amount)|total\s+(?:net\s+)?(?:payable|value|amount|invoice)|amount\s+(?:due|payable)|final\s+amount|合计|总计)\s*(?:\([A-Z]{3}\))?[:\s]*(?:US\$|USD|EUR|GBP|CNY|RMB|INR|SGD|AUD|HKD|[$€£¥₹])?\s*([\d.,']+[.,]\d{2})\b",
+        r"(?:grand\s+total|invoice\s+(?:total|value|amount)|total\s+(?:net\s+)?(?:payable|value|amount|invoice)|amount\s+(?:due|payable)|final\s+amount|合计|总计)\s*(?:\([A-Z]{3}\))?[:\s]{0,15}(?:(?:US\$|USD|EUR|GBP|CNY|RMB|INR|SGD|AUD|HKD|TWD|[$€£¥₹])\s*){1,2}([\d.,']+[.,]\d{2})\b",
+        r"(?:grand\s+total|invoice\s+(?:total|value|amount)|total\s+(?:net\s+)?(?:payable|value|amount|invoice)|amount\s+(?:due|payable)|final\s+amount|合计|总计)\s*(?:\([A-Z]{3}\))?[:\s]{0,10}([\d.,']+[.,]\d{2})\b",
         r"(?:total|final)\s*(?:price\s*net|amount|ext\.?\s*price)\s*(?:\[?[A-Z]{3}\]?)?[:\s$€£¥₹]{0,10}([\d.,']+[.,]\d{2})\b",
     ],
     "po_number": [
@@ -48,10 +49,10 @@ FIELD_PATTERNS: dict[str, list[str]] = {
         r"\b(\d{1,4})\s*(?:PALLETS|PACKAGES|CARTONS|PKGS|BOXES)\b",
     ],
     "gross_weight": [
-        r"(?:total\s+)?(?:gross\s*(?:wt\.?|weight)|g\.?\s*/?\s*w\.?|毛重)[:\s#]*([\d,]+(?:\.\d+)?)\s*(?:kgs?|lbs?|mt|g)?\b",
+        r"(?:total\s+)?(?:gross\s*(?:wt\.?|weight)|g\.?\s*/?\s*w\.?|毛重)(?:\s*\([^)]+\))?[:\s#]*([\d,]+(?:\.\d+)?)\s*(?:kgs?|lbs?|mt|g)?\b",
     ],
     "net_weight": [
-        r"(?:total\s+)?(?:net\s*(?:wt\.?|weight)|n\.?\s*/?\s*w\.?|净重)[:\s#]*([\d,]+(?:\.\d+)?)\s*(?:kgs?|lbs?|mt|g)?\b",
+        r"(?:total\s+)?(?:net\s*(?:wt\.?|weight)|n\.?\s*/?\s*w\.?|净重)(?:\s*\([^)]+\))?[:\s#]*([\d,]+(?:\.\d+)?)\s*(?:kgs?|lbs?|mt|g)?\b",
     ],
     "incoterms": [
         r"(?:inco\s*terms?|terms\s+of\s+delivery|delivery\s+terms)[:\s]*\b(EXW|FCA|FAS|FOB|CFR|CIF|CPT|CIP|DAP|DPU|DDP|DAT|DDU)\b",
@@ -64,10 +65,11 @@ FIELD_PATTERNS: dict[str, list[str]] = {
         r"(?:ECCN|export\s*control\s*classification\s*number)[:\s]*((?=[A-Z0-9]*\d)[A-Z0-9]{5}|EAR99)\b",
     ],
     "container_number": [
-        r"\b([A-Z]{4}\d{7}|RITM\d{6,10})\b",
+        r"(?:container\s*(?:no\.?|number|#)|cntr\s*no\.?)[:\s#]*([A-Z]{4}\d{7})\b",
+        r"\b([A-Z]{3}[UJZ]\d{7})\b",
     ],
     "hs_code": [
-        r"(?:export\s+hs|hts|hs\s*code|h\.?\s*s\.?\s*code|commodity\s*code|harmonized\s*code|tariff(?:\s*code)?|hsn(?:/sac)?|duty\s*tariff\s*code|海关编码)[:\s#-]*(\d{4}\s*[.-]?\s*\d{2}(?:\s*[.-]?\s*\d{2,4})?)",
+        r"(?:import\s+hs|export\s+hs|hts|hs\s*code|h\.?\s*s\.?\s*code|commodity\s*code|harmonized\s*code|tariff(?:\s*code)?|hsn(?:/sac)?|duty\s*tariff\s*code|海关编码)[:\s#-]*(\d{4}\s*[.-]?\s*\d{2}(?:\s*[.-]?\s*\d{2,5})?)",
     ],
     "cbm": [
         r"(?:cbm|cubic\s*meters?)[:\s]*([\d.]+)",
@@ -146,7 +148,7 @@ def extract_regex_fields(text: str) -> dict[str, Any]:
             if field == "invoice_number":
                 val = re.sub(r"\s*-\s*", "-", val)
             if field == "hs_code":
-                val = is_valid_hs_code(val) or ""
+                val = is_valid_hs_code(val, allow_11=True) or ""
             elif field == "country_of_origin":
                 val = normalize_country_of_origin(val, strict_iso=True) or ""
             elif field == "currency":

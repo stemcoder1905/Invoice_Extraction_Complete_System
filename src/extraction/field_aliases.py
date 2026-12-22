@@ -333,6 +333,13 @@ def _passes_context_guard(
         if any(k in val_low for k in ("kg", "kgs", "lbs", "pcs", "ea", "pallet", "carton", "cbm")):
             return False
 
+    # 6. Freight Term ("COLLECT"/"PREPAID") must not become numeric freight_charges
+    if field == "freight_charges" and ("freight term" in low or "term" in norm_label):
+        return False
+
+    if field == "packages_count" and "weight" in low:
+        return False
+
     return True
 
 

@@ -23,17 +23,27 @@ HEADER_FIELD_SET = {
 }
 
 TABLE_COLUMN_PATTERNS: dict[str, re.Pattern[str]] = {
-    "item_no": re.compile(r"\b(?:sr\.?|s/?no\.?|line|pos|item\s*(?:no\.?|#))\b", re.I),
+    "item_no": re.compile(r"\b(?:sr\.?|s/?no\.?|line\s*(?:no\.?|#)?|pos\.?|item\s*(?:no\.?|#))\b", re.I),
+    "order_no": re.compile(r"\b(?:order\s*(?:no\.?|number)|p\.?\s*o\.?\s*(?:no\.?|number))\b", re.I),
     "product_code": re.compile(r"\b(?:part\s*(?:no\.?|number)|item\s*code|product\s*code|material(?:\s*no\.?)?|sku|model|catalog)\b", re.I),
-    "item_description": re.compile(r"\b(?:item\s*description|description(?:\s+of\s+goods)?|product|goods|details|particulars|article)\b", re.I),
+    "weight": re.compile(r"\b(?:net\s*weight|gross\s*weight|extended\s*net\s*weight)\b", re.I),
+    "item_description": re.compile(r"\b(?:item\s*description|description(?:\s+of\s+goods)?|commodities|goods|details|particulars|article)\b", re.I),
     "hs_code": re.compile(r"\b(?:h\.?s\.?\s*(?:code|no\.?|tariff)?|hsn|hts|commodity\s*code|tariff)\b", re.I),
     "country_of_origin": re.compile(r"\b(?:c\.?o\.?o\.?|origin|country\s*of\s*origin)\b", re.I),
     "quantity": re.compile(r"\b(?:qty|quantity|qnty|shipped\s*qty|invoiced\s*qty|nos)\b", re.I),
-    "unit": re.compile(r"\b(?:uom|u/?m|unit(?:\s+of\s+measure)?)\b", re.I),
-    "unit_price": re.compile(r"\b(?:unit\s*(?:price|cost|value)|u/?price|rate|net\s*price|price)\b", re.I),
+    "unit": re.compile(r"\b(?:uom|u/?m|unit\s+of\s+measure)\b", re.I),
+    "unit_price": re.compile(r"\b(?:unit\s*(?:selling\s*)?(?:price|cost|value)|u/?price|rate|net\s*price|selling\s*price)\b", re.I),
     "tax": re.compile(r"\b(?:tax|vat|gst)\b", re.I),
-    "amount": re.compile(r"\b(?:total\s*(?:value|amount|price)?|amount|net\s*amount|line\s*total|extended(?:\s*price)?)\b", re.I),
+    "amount": re.compile(r"\b(?:extended\s*(?:value|price|amount)|line\s*total|net\s*amount|total\s*(?:value|amount|price)|item\s*value|amount)\b", re.I),
 }
+
+_BOX_BARRIER_RE = re.compile(
+    r"\b(?:tax\s*id|freight\s*term|payment\s*term|port\s+of|letter\s+of\s+credit|flight\s*no|"
+    r"mode\s+of\s+transport|transaction\s*type|total\s+line\s+item|insurance|packing|"
+    r"intermediate\s+consignee|ultimate\s+consignee|forwarding\s+agent|contact(?:/notify)?|"
+    r"net\s+weight\s+total|invoice\s+total|reference\s*no|mawb|hawb|tracking)\b",
+    re.I,
+)
 
 CHARGE_RE = re.compile(
     r"\b(freight|shipping|handling|insurance|duties?|customs|tax|vat|gst|discount|charge|fee|surcharge)\b",
@@ -169,17 +179,23 @@ def spatial_extract_header_fields(
     source_pdf: str = "",
     page_number: int = 1,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    """Extract header fields using centralized aliases + 2D spatial proximity.
+    """Extract header fields using centralized aliases + 2D spatial proximity with box barriers.
 
     Returns `(extracted_fields, alias_audit_rows)`.
     """
     best_by_field: dict[str, tuple[float, Any, str]] = {}
     audit_rows: list[dict[str, Any]] = []
 
+    detected_labels: list[tuple[dict[str, Any], Any, str]] = []
+    barrier_cells: list[dict[str, Any]] = []
+
     for c in cells:
         ltxt = c["text"].strip()
-        if len(ltxt) < 2 or len(ltxt) > 90:
+        if len(ltxt) < 2 or len(ltxt) > 95:
             continue
+
+        if _BOX_BARRIER_RE.search(ltxt):
+            barrier_cells.append(c)
 
         # Split inline "Label: Value" first so label matching focuses on the label prefix
         label_part = ltxt
@@ -188,7 +204,7 @@ def spatial_extract_header_fields(
             parts = ltxt.split(":", 1)
             label_part = parts[0].strip()
             inline_val = parts[1].strip()
-        if len(label_part) > 45 or label_part.count(",") >= 2:
+        if len(label_part) > 72 or label_part.count(",") >= 2:
             continue
 
         alias_match = resolve_field_alias(label_part, nearby_value=inline_val, allowed_fields=HEADER_FIELD_SET)
@@ -204,13 +220,16 @@ def spatial_extract_header_fields(
                 if alias_match is not None:
                     inline_val = cand_val
 
-        if alias_match is None:
-            continue
+        if alias_match is not None:
+            detected_labels.append((c, alias_match, inline_val))
+            barrier_cells.append(c)
 
+    for c, alias_match, inline_val in detected_labels:
         field = alias_match.canonical_field
         lx0, ly0, lx1, ly1 = c["x0"], c["y0"], c["x1"], c["y1"]
-        max_dy = 220 if field == "country_of_origin" else 70
-        x_pad = 40 if field == "country_of_origin" else 20
+        lyc = (ly0 + ly1) / 2.0
+        max_dy = 220 if field == "country_of_origin" else 65
+        x_pad = 40 if field == "country_of_origin" else 28
 
         candidates: list[tuple[dict[str, Any], str]] = []
         if inline_val:
@@ -219,8 +238,41 @@ def spatial_extract_header_fields(
         for o in cells:
             if o is c:
                 continue
-            is_below = 2 <= (o["y0"] - ly1) <= max_dy and o["x1"] >= (lx0 - x_pad) and o["x0"] <= (lx1 + x_pad)
-            is_right = abs(o["y0"] - ly0) <= 14 and 0 < (o["x0"] - lx1) <= 320
+            oxc = (o["x0"] + o["x1"]) / 2.0
+            oyc = (o["y0"] + o["y1"]) / 2.0
+
+            is_below = (
+                -4 <= (o["y0"] - ly1) <= max_dy
+                and oyc > lyc
+                and o["x1"] >= (lx0 - x_pad)
+                and o["x0"] <= (lx1 + x_pad)
+            )
+            is_right = abs(o["y0"] - ly0) <= 14 and 0 < (o["x0"] - lx1) <= 240
+
+            # Enforce spatial barriers: never jump over another box/field label horizontally or vertically
+            if is_below:
+                v_blocked = any(
+                    b is not c and b is not o
+                    and (b["y0"] + b["y1"]) / 2.0 > lyc + 2
+                    and (b["y0"] + b["y1"]) / 2.0 < oyc - 2
+                    and b["x1"] >= min(lx0, o["x0"]) - 8
+                    and b["x0"] <= max(lx1, o["x1"]) + 8
+                    for b in barrier_cells
+                )
+                if v_blocked:
+                    is_below = False
+
+            if is_right:
+                h_blocked = any(
+                    b is not c and b is not o
+                    and abs(b["y0"] - ly0) <= 15
+                    and b["x0"] >= lx1 - 2
+                    and b["x0"] <= o["x1"]
+                    for b in barrier_cells
+                )
+                if h_blocked:
+                    is_right = False
+
             if is_below or is_right:
                 candidates.append((o, o["text"]))
 
@@ -245,7 +297,7 @@ def spatial_extract_header_fields(
             dates = extract_date_candidates(best_raw)
             normalized_val = dates[0] if dates else best_raw[:45]
         elif field == "hs_code":
-            normalized_val = is_valid_hs_code(best_raw)
+            normalized_val = is_valid_hs_code(best_raw, allow_11=True)
         elif field == "country_of_origin":
             normalized_val = normalize_country_of_origin(best_raw, strict_iso=True)
         elif field in {"gross_weight", "net_weight", "invoice_value", "subtotal", "tax_amount", "discount", "freight_charges", "cbm"}:
@@ -278,29 +330,127 @@ def spatial_extract_header_fields(
     return extracted, audit_rows
 
 
-def _detect_table_header(rows: list[list[dict[str, Any]]]) -> tuple[Optional[int], list[tuple[str, float]], Optional[int]]:
-    """Detect single-row or 2-row wrapped table headers."""
+def _detect_table_header(rows: list[list[dict[str, Any]]]) -> tuple[Optional[int], list[tuple[str, float]], Optional[int], Optional[str]]:
+    """Detect single-row or 2-row wrapped table headers and optional header-level default unit."""
+    best_candidate: Optional[tuple[int, int, list[tuple[str, float]], int, Optional[str]]] = None
+
     for idx, row in enumerate(rows):
-        # Try single row and combined (row + next_row) for wrapped headers like "Unit\nPrice"
+        row_text = " ".join(c["text"] for c in row)
+        if re.search(r"\b(?:total\s+line\s+item|freight\s+term|payment\s+term|total\s+gross\s+weight)\b", row_text, re.I):
+            continue
+
         candidates_to_check = [(row, idx)]
         if idx + 1 < len(rows) and (rows[idx + 1][0]["y0"] - row[0]["y1"]) <= 18:
             candidates_to_check.append((row + rows[idx + 1], idx + 1))
 
         for header_cells, end_idx in candidates_to_check:
+            # Map each cell to at most ONE column kind to avoid single-cell ambiguity
             matches: dict[str, float] = {}
+            used_cells: set[int] = set()
             for kind, pat in TABLE_COLUMN_PATTERNS.items():
-                hits = [c for c in header_cells if pat.search(c["text"])]
-                if hits:
-                    chosen = min(hits, key=lambda c: c["x0"])
-                    matches[kind] = (chosen["x0"] + chosen["x1"]) / 2.0
+                hits = [
+                    (ci, c) for ci, c in enumerate(header_cells)
+                    if ci not in used_cells and pat.search(c["text"])
+                ]
+                if not hits:
+                    continue
+                if kind == "unit" and all(re.search(r"\b(?:selling|price|per\s+unit)\b", c["text"], re.I) for _, c in hits):
+                    continue
+                chosen_i, chosen_c = min(hits, key=lambda pair: pair[1]["x0"])
+                cx = (chosen_c["x0"] + chosen_c["x1"]) / 2.0
+                # Ensure columns do not collapse onto the exact same x coordinate
+                if any(abs(cx - ex_x) < 28.0 for ex_x in matches.values()):
+                    continue
+                matches[kind] = cx
+                used_cells.add(chosen_i)
 
-            has_desc_or_amt = "item_description" in matches or "amount" in matches
+            has_desc_or_amt = "item_description" in matches or "amount" in matches or "item_no" in matches
             has_numeric_col = "quantity" in matches or "unit_price" in matches or "amount" in matches
-            if has_desc_or_amt and has_numeric_col and len(matches) >= 2:
+            if has_desc_or_amt and has_numeric_col and len(matches) >= 3:
                 headers = sorted(matches.items(), key=lambda kv: kv[1])
                 header_y = min(c["y0"] for c in row)
-                return end_idx, headers, header_y
-    return None, [], None
+                hdr_ordered = sorted(header_cells, key=lambda c: (round(c["y0"] / 8), c["x0"]))
+                hdr_blob = " ".join(c["text"] for c in hdr_ordered)
+                m_uom = re.search(r"\bUOM\s*:?\s*([A-Z]{2,5})\b", hdr_blob, re.I)
+                default_unit = UOM_MAP.get(m_uom.group(1).upper()) if m_uom else None
+                score = len(headers) * 10 + (5 if "amount" in matches else 0) + (5 if "quantity" in matches else 0)
+                if best_candidate is None or score > best_candidate[0]:
+                    best_candidate = (score, end_idx, headers, header_y, default_unit)
+            elif best_candidate is None and has_desc_or_amt and has_numeric_col and len(matches) >= 2:
+                headers = sorted(matches.items(), key=lambda kv: kv[1])
+                header_y = min(c["y0"] for c in row)
+                best_candidate = (len(headers) * 10, end_idx, headers, header_y, None)
+
+    if best_candidate is not None:
+        _, end_idx, headers, header_y, default_unit = best_candidate
+        return end_idx, headers, header_y, default_unit
+    return None, [], None, None
+
+
+_TEMPLATE_NOISE_RE = re.compile(
+    r"^(?:ITEM\s+DETAIL\s*:?|(?:CoO\s+QUANTITY\s*)+(?:CUSTOMER\s+PART\s+NO\.?:?\s*)?|"
+    r"LICENSE\s+DECISION\s+LICENSE\s+NUMBER\s+ECN\s+EXPORT\s+HS\s+IMPORT\s+HS\s*)$",
+    re.I,
+)
+
+
+def _extract_wrapped_item_metadata(item: dict[str, Any], line: str) -> bool:
+    """Enrich an item from sub-rows (ITEM DETAIL, CoO, EXPORT/IMPORT HS); return True if sub-row consumed."""
+    clean_line = re.sub(r"\s+", " ", line).strip()
+    if not clean_line or _TEMPLATE_NOISE_RE.match(clean_line):
+        return True
+
+    # Detect DHL/Oracle sub-rows: "ITEM DETAIL: 30-75973-101 / CCA, CCA TESTED"
+    m_det = re.match(r"^ITEM\s*DETAIL\s*:?\s*(.+)$", clean_line, re.I)
+    if m_det:
+        detail = m_det.group(1).strip()
+        if not detail or _TEMPLATE_NOISE_RE.match(detail):
+            return True
+        prev_desc = (item.get("item_description") or "").strip()
+        if (
+            not prev_desc
+            or prev_desc == item.get("original_text")
+            or prev_desc == item.get("item_no")
+            or not re.search(r"[A-Za-z]{2,}", prev_desc)
+        ):
+            item["item_description"] = detail
+        elif detail not in prev_desc:
+            item["item_description"] = f"{prev_desc} {detail}".strip()
+        m_part = re.match(r"^([A-Z0-9][A-Z0-9-]{4,24})(?:\s*/|\s+|$)", detail)
+        if m_part and re.search(r"\d", m_part.group(1)) and not item.get("part_number"):
+            item["part_number"] = m_part.group(1)
+            item["product_code"] = item.get("product_code") or m_part.group(1)
+        return True
+
+    # Detect CoO sub-row or split value row ("TW 2.0 ITEM USED : No")
+    if re.search(r"\bCoO\b", clean_line) and re.search(r"\bQUANTITY\b", clean_line):
+        m_coo = re.search(r"\bCoO\s+([A-Z]{2})\b", clean_line)
+        if m_coo and not item.get("country_of_origin"):
+            item["country_of_origin"] = normalize_country_of_origin(m_coo.group(1), strict_iso=True)
+        m_cust_pn = re.search(r"CUSTOMER\s+PART\s+NO\.?\s*:\s*([A-Z0-9-]{3,24})\b", clean_line, re.I)
+        if m_cust_pn and m_cust_pn.group(1).upper() not in {"ITEM", "NO"} and not item.get("part_number"):
+            item["part_number"] = m_cust_pn.group(1)
+            item["product_code"] = item.get("product_code") or m_cust_pn.group(1)
+        return True
+
+    m_coo_split = re.match(r"^([A-Z]{2})\s+\d+(?:\.\d+)?(?:\s+ITEM\s+USED\b.*)?$", clean_line)
+    if m_coo_split:
+        coo_c = normalize_country_of_origin(m_coo_split.group(1), strict_iso=True)
+        if coo_c and not item.get("country_of_origin"):
+            item["country_of_origin"] = coo_c
+        return True
+
+    # Detect License/HS sub-row: "LICENSE DECISION NLR ... EXPORT HS 90309010005 IMPORT HS 90309090"
+    if re.search(r"\b(?:LICENSE\s+DECISION|EXPORT\s+HS|IMPORT\s+HS)\b", clean_line, re.I):
+        m_imp = re.search(r"\bIMPORT\s+HS\s*:?\s*(\d{6,10})\b", clean_line, re.I)
+        m_exp = re.search(r"\bEXPORT\s+HS\s*:?\s*(\d{6,11})\b", clean_line, re.I)
+        if m_imp:
+            item["hs_code"] = is_valid_hs_code(m_imp.group(1))
+        elif m_exp and not item.get("hs_code"):
+            item["hs_code"] = is_valid_hs_code(m_exp.group(1), allow_11=True)
+        return True
+
+    return False
 
 
 def extract_line_items_from_cells(
@@ -331,14 +481,19 @@ def extract_line_items_from_cells(
         row.sort(key=lambda c: c["x0"])
     rows.sort(key=lambda r: min(c["y0"] for c in r))
 
-    header_end_idx, column_headers, table_top = _detect_table_header(rows)
+    header_end_idx, column_headers, table_top, default_unit = _detect_table_header(rows)
     if header_end_idx is None:
         return _assemble_from_ml_tokens(ml_line_tokens or [], page_number)
 
     table_bottom = max(c["y1"] for c in cells)
     for r_idx in range(header_end_idx + 1, len(rows)):
         line_low = " ".join(c["text"] for c in rows[r_idx]).lower()
-        if re.search(r"\b(?:grand\s*total|invoice\s*total|subtotal|sub-total|amount\s*due|balance\s*due|bank\s+information|authorized\s+signature)\b", line_low):
+        if re.search(
+            r"\b(?:grand\s*total|invoice\s*total|net\s*weight\s*total|insurance\s+freight\s+packing|"
+            r"subtotal|sub-total|amount\s*due|balance\s*due|bank\s+information|authorized\s+signature|"
+            r"certifications\s*:|itn/citation)\b",
+            line_low,
+        ):
             table_bottom = max(table_top or 0, rows[r_idx][0]["y0"] - 4)
             break
 
@@ -361,10 +516,17 @@ def extract_line_items_from_cells(
         if not line:
             continue
         # Skip repeated table headers, package dimension/weight rows, or clear footer summaries
-        if re.match(r"^(?:sr\.?|item\s*no\.?|description|qty|quantity|unit\s*price)\b", line, re.I) and not re.search(r"\d+[.,]\d{2}", line):
+        if re.match(r"^(?:sr\.?|line\s*no\.?|item\s*no\.?|description|qty|quantity|unit\s*(?:selling\s*)?price)\b", line, re.I) and not re.search(r"\d+[.,]\d{2}", line):
             continue
-        if re.search(r"^(?:subtotal|sub-total|grand\s*total|total\s*(?:amount|value|invoice)|bank\s+details|payment\s+terms)\b", line, re.I):
+        if re.search(r"^(?:subtotal|sub-total|grand\s*total|invoice\s*total|total\s*(?:amount|value|invoice)|bank\s+details|payment\s+terms)\b", line, re.I):
             continue
+        # Skip currency-only summary rows (e.g. "EUR 43687.93")
+        if re.fullmatch(r"(?:USD|EUR|GBP|INR|CNY|RMB|SGD|AUD|HKD|TWD|[$€£¥₹])\s*[\d,.' ]+(?:[.,]\d{2})?", line, re.I):
+            continue
+
+        if items and _extract_wrapped_item_metadata(items[-1], line):
+            continue
+
         if items:
             m_hs_wrap = re.search(r"\b(?:HS|Tariff|Commodity)\s*(?:Code)?\s*:?\s*(\d{4}[.-]?\d{2}(?:[.-]?\d{2,4})?)\b", line, re.I)
             if m_hs_wrap and not items[-1].get("hs_code"):
@@ -382,7 +544,7 @@ def extract_line_items_from_cells(
                 by_col.setdefault(col, []).append(c)
 
         qty: Optional[float] = None
-        unit: Optional[str] = None
+        unit: Optional[str] = default_unit
         unit_price: Optional[float] = None
         amount: Optional[float] = None
         tax: Optional[float] = None
@@ -425,7 +587,7 @@ def extract_line_items_from_cells(
         # Column-aligned HS code & strict case-sensitive CoO
         if "hs_code" in by_col:
             for c in by_col["hs_code"]:
-                hs_cand = is_valid_hs_code(c["text"])
+                hs_cand = is_valid_hs_code(c["text"], allow_11=True)
                 if hs_cand:
                     hs_code = hs_cand
                     break
@@ -464,13 +626,15 @@ def extract_line_items_from_cells(
         desc = " ".join(c["text"] for c in by_col.get("item_description", [])).strip()
         item_no = " ".join(c["text"] for c in by_col.get("item_no", [])).strip() or None
         prod_code = " ".join(c["text"] for c in by_col.get("product_code", [])).strip() or None
+        if prod_code and re.fullmatch(r"RITM\d+", prod_code, re.I):
+            # ORDER NUMBER cell is not the part/product code if blank; keep until ITEM DETAIL sets part_number
+            prod_code = None
 
         # Append wrapped continuation description lines if previous item had no description or continuation has no numbers
         if amount is None and unit_price is None and qty is None:
             if items and desc and not re.search(r"\d+[.,]\d{2}", line):
                 prev_desc = items[-1].get("item_description") or ""
                 items[-1]["item_description"] = f"{prev_desc} {line}".strip()
-                # Also check wrapped HS / CoO labels like "HS Code: 85176290" or "Origin: CN"
                 m_hs_wrap = re.search(r"\b(?:HS|Tariff|Commodity)\s*(?:Code)?\s*:?\s*(\d{4}[.-]?\d{2}(?:[.-]?\d{2,4})?)\b", line, re.I)
                 if m_hs_wrap and not items[-1].get("hs_code"):
                     items[-1]["hs_code"] = is_valid_hs_code(m_hs_wrap.group(1))
@@ -486,8 +650,14 @@ def extract_line_items_from_cells(
                 and c not in by_col.get("unit_price", [])
                 and c not in by_col.get("quantity", [])
                 and c not in by_col.get("item_no", [])
+                and c not in by_col.get("order_no", [])
+                and c not in by_col.get("weight", [])
             ).strip()
 
+        # Skip currency-only spurious rows when description holds only a currency word
+        desc_no_curr = re.sub(r"\b(?:USD|EUR|GBP|INR|CNY|RMB|SGD|AUD|HKD|TWD)\b", "", desc, flags=re.I).strip(" :.,-")
+        if not desc_no_curr and qty is None and unit_price is None:
+            continue
         if not desc and amount is None:
             continue
 

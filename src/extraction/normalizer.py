@@ -181,7 +181,7 @@ def validate_candidate_for_field(field: str, val: str) -> bool:
             return False
         if parse_date_string(v) is not None and not re.search(r"[A-Za-z]", v):
             return False
-        if "," in v or re.search(r"\d\.\d{2}$", v):
+        if "," in v or re.search(r"\d\.\d{1,2}$", v):
             return False
         if field == "po_number" and any(
             w in vl for w in ("unit", "level", "tower", "floor", "road", "street", "plot", "block")
@@ -196,6 +196,9 @@ def validate_candidate_for_field(field: str, val: str) -> bool:
 
     if field in {"invoice_value", "subtotal", "tax_amount", "discount", "freight_charges"}:
         num = parse_locale_number(v)
+        # Reject pure 8-12 digit tracking/ID integers mistaken for monetary amounts when unformatted
+        if re.fullmatch(r"\d{8,}", v):
+            return False
         return num is not None and num > 0 and bool(re.search(r"\d", v))
 
     if field == "packages_count":
@@ -215,6 +218,9 @@ def validate_candidate_for_field(field: str, val: str) -> bool:
     if field == "currency":
         norm_c = CURRENCY_ALIASES.get(v.upper(), re.sub(r"[^A-Z]", "", v.upper()))
         return norm_c in RECOGNIZED_CURRENCIES
+
+    if field == "container_number":
+        return bool(re.fullmatch(r"[A-Z]{3}[UJZ]\d{7}", re.sub(r"\s+", "", v.upper())))
 
     if field == "incoterms":
         code = re.sub(r"[^A-Za-z]", "", v).upper()[:3]

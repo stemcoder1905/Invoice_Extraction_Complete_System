@@ -98,8 +98,8 @@ def parse_date_string(value: Any) -> Optional[str]:
     return None
 
 
-def is_valid_hs_code(value: Any) -> Optional[str]:
-    """Validate and normalize a 6..10 digit HS code; reject obvious dates/POs."""
+def is_valid_hs_code(value: Any, allow_11: bool = False) -> Optional[str]:
+    """Validate and normalize a 6..10 digit HS code (or 11-digit CCC code when labeled); reject dates/POs."""
     if value is None:
         return None
     raw = str(value).strip()
@@ -111,7 +111,8 @@ def is_valid_hs_code(value: Any) -> Optional[str]:
         digits = "".join(g for g in m_dotted.groups() if g)
     else:
         digits = re.sub(r"\D", "", raw)
-    if len(digits) not in (6, 8, 10):
+    allowed_lens = (6, 8, 10, 11) if allow_11 else (6, 8, 10)
+    if len(digits) not in allowed_lens:
         return None
     # Reject YYYYMMDD dates such as 20261120 or 20250519
     if len(digits) == 8 and digits.startswith(("19", "20")):
@@ -195,7 +196,7 @@ class LineItemSchema(BaseModel):
     @field_validator("hs_code", mode="before")
     @classmethod
     def _norm_hs(cls, v: Any) -> Optional[str]:
-        return is_valid_hs_code(v)
+        return is_valid_hs_code(v, allow_11=True)
 
     @field_validator("currency", mode="before")
     @classmethod
@@ -273,11 +274,11 @@ class CommercialInvoiceSchema(BaseModel):
                 d[new_k] = d[old_k]
 
         if isinstance(d.get("hs_code"), list):
-            hs_list = [h for h in (is_valid_hs_code(x) for x in d["hs_code"]) if h]
+            hs_list = [h for h in (is_valid_hs_code(x, allow_11=True) for x in d["hs_code"]) if h]
             d["hs_codes"] = list(dict.fromkeys(hs_list))
             d["hs_code"] = d["hs_codes"][0] if d["hs_codes"] else None
         elif d.get("hs_code") and not d.get("hs_codes"):
-            valid_hs = is_valid_hs_code(d["hs_code"])
+            valid_hs = is_valid_hs_code(d["hs_code"], allow_11=True)
             d["hs_code"] = valid_hs
             if valid_hs:
                 d["hs_codes"] = [valid_hs]
@@ -334,7 +335,7 @@ class CommercialInvoiceSchema(BaseModel):
     @field_validator("hs_code", mode="before")
     @classmethod
     def clean_hs_code(cls, v: Any) -> Optional[str]:
-        return is_valid_hs_code(v)
+        return is_valid_hs_code(v, allow_11=True)
 
 
 def validate_invoice(raw_fields: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:

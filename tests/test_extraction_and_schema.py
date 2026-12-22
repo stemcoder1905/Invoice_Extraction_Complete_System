@@ -111,3 +111,83 @@ def test_schema_validation_aliases_and_reconciliation() -> None:
     assert inv.hs_code is None
     assert inv.currency is None
     assert inv.incoterms is None
+
+
+def test_dual_shipper_label_obo_and_address_guard() -> None:
+    cells = [
+        _cell("SELLER or SHIPPER", 33, 57, 127, 65),
+        _cell("Qualcomm Semiconductor Limited o/b/o", 42, 72, 260, 83),
+        _cell("Qualcomm Technologies, Inc.", 42, 83, 210, 94),
+        _cell("No. 16-1 Zhanye 2nd Rd.", 42, 95, 190, 106),
+        _cell("East District Hsinchu City Taiwan 300091", 42, 108, 250, 119),
+        _cell("ULTIMATE CONSIGNEE", 33, 170, 140, 178),
+        _cell("4 th Floor, Delphi B - Wing, Business Park, 400076, India", 42, 185, 340, 198),
+        _cell("QUALCOMM India Private Limited", 42, 200, 260, 212),
+    ]
+    res = extract_parties_from_cells(cells)
+    assert res["consignor_name"] == "Qualcomm Semiconductor Limited o/b/o Qualcomm Technologies, Inc."
+    assert "Hsinchu City Taiwan 300091" in (res["consignor_address"] or "")
+    assert res["consignee_name"] == "QUALCOMM India Private Limited"
+
+
+def test_spatial_barriers_grouped_subrows_and_currency_row_skip() -> None:
+    from src.extraction.normalizer import validate_candidate_for_field
+    from src.extraction.spatial_extractor import spatial_extract_header_fields
+
+    assert not validate_candidate_for_field("container_number", "RITM6647356")
+    assert validate_candidate_for_field("container_number", "MSCU1234567")
+
+    hdr_cells = [
+        _cell("REFERENCE NO.", 494, 84, 570, 92),
+        _cell("MAWB NO. / HAWB NO. / TRACKING NUM. / BILL OF LADING", 494, 113, 773, 121),
+        _cell("1534340054", 493, 127, 566, 139),
+        _cell("TOTAL LINE ITEM QUANTITY", 700, 379, 835, 388),
+        _cell("TOTAL GROSS WEIGHT (Kgs)", 494, 407, 632, 416),
+        _cell("4", 494, 418, 505, 428),
+        _cell("TOTAL NET WEIGHT (Kgs)", 700, 407, 823, 415),
+        _cell("3.2669", 700, 418, 740, 428),
+        _cell("FREIGHT", 430, 825, 473, 834),
+        _cell("PACKING", 580, 825, 625, 834),
+        _cell("INVOICE TOTAL:", 732, 824, 837, 835),
+        _cell("17680.72", 784, 834, 839, 846),
+    ]
+    hdr, _ = spatial_extract_header_fields(hdr_cells)
+    assert hdr.get("tracking_id") == "1534340054"
+    assert hdr.get("reference_number") is None
+    assert hdr.get("gross_weight") == 4.0
+    assert hdr.get("net_weight") == 3.2669
+    assert hdr.get("invoice_value") == 17680.72
+    assert hdr.get("freight_charges") is None
+
+    table_cells = [
+        _cell("TOTAL LINE ITEM QUANTITY", 700, 379, 835, 388),
+        _cell("LINE No", 45, 469, 82, 478),
+        _cell("ORDER NUMBER", 126, 469, 206, 478),
+        _cell("NET WEIGHT PER UNIT (Kgs)", 394, 464, 478, 483),
+        _cell("QUANTITY", 626, 462, 676, 471),
+        _cell("UNIT SELLING PRICE", 720, 462, 820, 471),
+        _cell("EXTENDED VALUE", 861, 462, 949, 471),
+        # Data row + wrapped detail subrows + currency-only row that must be ignored
+        _cell("1.0", 38, 488, 56, 500),
+        _cell("RITM6647356", 103, 487, 186, 498),
+        _cell("0", 381, 487, 388, 498),
+        _cell("2", 611, 488, 618, 500),
+        _cell("192.501500", 709, 487, 778, 498),
+        _cell("385.00", 846, 487, 886, 498),
+        _cell("ITEM DETAIL:", 33, 518, 87, 525),
+        _cell("30-75973-101 / CCA, CCA TESTED", 98, 518, 312, 525),
+        _cell("CoO TW QUANTITY 2.0", 33, 547, 140, 555),
+        _cell("EXPORT HS 90309010005 IMPORT HS", 573, 574, 825, 585),
+        _cell("EUR", 794, 710, 820, 722),
+        _cell("43687.93", 840, 710, 898, 722),
+    ]
+    items, _ = extract_line_items_from_cells(table_cells, page_number=1)
+    assert len(items) == 1
+    assert items[0]["item_no"] == "1.0"
+    assert items[0]["item_description"] == "30-75973-101 / CCA, CCA TESTED"
+    assert items[0]["part_number"] == "30-75973-101"
+    assert items[0]["quantity"] == 2.0
+    assert items[0]["unit_price"] == 192.5015
+    assert items[0]["amount"] == 385.0
+    assert items[0]["country_of_origin"] == "TW"
+    assert items[0]["hs_code"] == "90309010005"

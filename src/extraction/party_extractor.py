@@ -15,21 +15,25 @@ ORG_SUFFIX_RE = re.compile(
 )
 
 CONSIGNOR_LABEL_RE = re.compile(
-    r"^(?:Shipper(?:\s*/\s*Exporter)?|Exporter|Seller|Supplier|From|Consignor|Ship\s*From|Vendor|Beneficiary)\b",
+    r"^(?:(?:Seller|Shipper|Consignor|Exporter|Supplier|Vendor)\s*(?:or|/)\s*(?:Shipper|Exporter|Seller|Consignor|Supplier)|"
+    r"Shipper(?:\s*/\s*Exporter)?|Exporter|Seller|Supplier|From|Consignor|Ship\s*From|Vendor|Beneficiary)"
+    r"(?:\s+Tax\s*ID\s*:?)?\b",
     re.I,
 )
 CONSIGNEE_LABEL_RE = re.compile(
-    r"^(?:Consignee(?:\s*/\s*(?:Ship|Bill)\s*To)?|Billed\s*To|Bill\s*To|Bilto|3U1to|"
-    r"Sold\s*To|Ship\s*To|Deliver\s*To|Buyer|Importer|Invoice\s*To|Notify\s*Party)\b",
+    r"^(?:(?:Ultimate|Intermediate)?\s*Consignee(?:\s*(?:or|/)\s*(?:Ship|Bill)\s*To)?|Billed\s*To|Bill\s*To|Bilto|3U1to|"
+    r"Sold\s*To|Ship\s*To|Deliver\s*To|Buyer|Importer|Invoice\s*To|Notify\s*Party)(?:\s+Tax\s*ID\s*:?)?\b",
     re.I,
 )
 
 STOP_ADDRESS_LINE_RE = re.compile(
     r"^(?:Country\s+of\s+(?:origin|destination)|Company|Vendor|Supplier|Customer\s*No|"
-    r"Contact|Phone|Tel|Fax|Email|E-mail|For\s+inquir|Sold\s*To|Bill(?:ed)?\s*To|"
-    r"Ship\s*To|Invoice\s*to|Consignee|Shipper|Exporter|Seller|Buyer|Importer|"
+    r"Contact(?:/Notify)?|Phone|Tel|Fax|Email|E-mail|For\s+inquir|Sold\s*To|Bill(?:ed)?\s*To|"
+    r"Ship\s*To|Invoice\s*to|(?:Ultimate|Intermediate)?\s*Consignee|Forwarding\s*Agent|"
+    r"Seller(?:\s+or\s+Shipper)?|Shipper|Exporter|Buyer|Importer|Tax\s*ID|"
+    r"Port\s+of\s+(?:Export|Unloading)|Letter\s+of\s+Credit|Flight\s*No|Mode\s+of\s+Transport|"
     r"Item\b|Invoice\s*No|Reference|Customer\s*Order|DN\s*No|GST|IEC|PAN|CIN|VAT|EORI|"
-    r"Account\s*Name|Payment\s*Terms|Incoterms|Port\s*of|Currency)\b",
+    r"Account\s*Name|Payment\s*Term|Incoterms|Port\s*of|Currency|Certification)\b",
     re.I,
 )
 
@@ -40,8 +44,10 @@ COUNTRY_END_RE = re.compile(
 )
 
 NOISE_PARTY_VALUES = {
-    "buyer", "consignee", "shipper", "seller", "exporter", "consignor", "contact",
-    "attn", "phone", "tel", "fax", "list", "limited", "india", "city india", "address",
+    "buyer", "consignee", "ultimate consignee", "intermediate consignee", "forwarding agent",
+    "shipper", "or shipper", "seller", "or seller", "exporter", "or exporter", "consignor",
+    "contact", "attn", "phone", "tel", "fax", "list", "limited", "india", "city india",
+    "address", "tax id", "port of export", "port of unloading",
     "invoice", "commercial invoice", "tax invoice", "see below", "seebelow", "as above",
     "same as", "n/a", "none", "to order", "billing address", "delivery address",
     "shipping address", "company", "billing address company delivery address",
@@ -72,13 +78,28 @@ def fix_ocr_spacing(text: str) -> str:
     return deduplicate_repeated_text(re.sub(r"\s+", " ", s)).strip(" ,-:")
 
 
+def _looks_like_address_line(text: str) -> bool:
+    if not text or ORG_SUFFIX_RE.search(text):
+        return False
+    low = text.strip().lower()
+    if re.match(r"^(?:\d+\s*(?:st|nd|rd|th)?\s*(?:floor|flr|level|unit|suite|plot|block|bldg|building|room|no\.?)|units?\s+\d|level\s+\d|no\.?\s*\d|plot\s+no)", low):
+        return True
+    if re.search(r"\b(?:floor|wing|business\s+park|industrial\s+estate|street|road|rd\.|avenue|ave\.|lane|sector)\b", low) and "," in low:
+        return True
+    return False
+
+
 def _is_valid_party_name(name: Optional[str]) -> bool:
     if not name:
         return False
     low = re.sub(r"\s+", " ", name).strip(" :.,-").lower()
+    if low.startswith(("or ", "and ")):
+        return False
     if len(low) < 4 or low in NOISE_PARTY_VALUES or low.isdigit():
         return False
-    if any(bad in low for bad in ("tax id", "gstin", "invoice no", "page 1", "packing list", "forwarder", "billing address", "delivery address")):
+    if any(bad in low for bad in ("tax id", "gstin", "invoice no", "page 1", "packing list", "forwarder", "forwarding agent", "billing address", "delivery address", "port of ")):
+        return False
+    if _looks_like_address_line(name):
         return False
     return bool(re.search(r"[A-Za-z]{3,}", low))
 
@@ -141,12 +162,16 @@ def _extract_from_label_stream(
         txt = fix_ocr_spacing(c["text"])
         if not label_re.search(txt):
             continue
+        if re.search(r"\bIntermediate\s+Consignee\b", txt, re.I):
+            continue
         after = label_re.sub("", txt, count=1).strip(" :#-")
+        after = re.sub(r"^(?:or|and|/)\s+(?:Shipper|Seller|Exporter|Consignor|Consignee)\b", "", after, flags=re.I).strip(" :#-")
+        after = re.sub(r"\bTAX\s*ID\s*:?$", "", after, flags=re.I).strip(" :#-")
         if after and _is_valid_party_name(after) and not opposite_re.search(after):
             return after, c
 
         # Look below within the same column
-        for cand_cell in stream[idx + 1: idx + 8]:
+        for j, cand_cell in enumerate(stream[idx + 1: idx + 8], start=idx + 1):
             if cand_cell["y0"] <= c["y0"]:
                 continue
             if (cand_cell["y0"] - c["y1"]) > 70:
@@ -155,9 +180,18 @@ def _extract_from_label_stream(
                 continue
             cand = fix_ocr_spacing(cand_cell["text"])
             if opposite_re.search(cand) or STOP_ADDRESS_LINE_RE.search(cand):
-                continue
+                break
             if _is_valid_party_name(cand):
-                return cand, cand_cell
+                anchor_cell = cand_cell
+                # Combine two-line legal names ending with o/b/o ("on behalf of") or c/o
+                if re.search(r"\b(?:o/b/o|on\s+behalf\s+of|c/o)\s*$", cand, re.I) and (j + 1) < len(stream):
+                    nxt = stream[j + 1]
+                    if 0 <= (nxt["y0"] - cand_cell["y1"]) <= 18 and abs(nxt["x0"] - cand_cell["x0"]) <= 80:
+                        nxt_txt = fix_ocr_spacing(nxt["text"])
+                        if _is_valid_party_name(nxt_txt) and not STOP_ADDRESS_LINE_RE.search(nxt_txt):
+                            cand = f"{cand} {nxt_txt}"
+                            anchor_cell = nxt
+                return cand, anchor_cell
     return None, None
 
 

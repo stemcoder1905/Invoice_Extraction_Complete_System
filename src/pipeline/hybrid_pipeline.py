@@ -206,7 +206,7 @@ class HybridInvoicePipeline:
             if norm_coo:
                 merged["country_of_origin"] = norm_coo
         if merged.get("hs_code"):
-            valid_hs = is_valid_hs_code(merged["hs_code"])
+            valid_hs = is_valid_hs_code(merged["hs_code"], allow_11=True)
             if valid_hs:
                 merged["hs_code"] = valid_hs
             else:
@@ -215,15 +215,6 @@ class HybridInvoicePipeline:
         for party_key in ("consignor_name", "consignee_name", "seller_name", "buyer_name"):
             if merged.get(party_key):
                 merged[party_key] = deduplicate_repeated_text(str(merged[party_key]))
-
-        # Fill missing invoice_value ONLY from line-item sum when primary total extraction failed
-        if merged.get("invoice_value") is None and items:
-            item_sum = round(sum(float(it["amount"]) for it in items if it.get("amount") is not None), 2)
-            charge_sum = round(sum(float(ch["amount"]) for ch in charges if ch.get("amount") is not None), 2)
-            if item_sum > 0:
-                merged["invoice_value"] = round(item_sum + charge_sum, 2)
-                field_sources["invoice_value"] = "line_item_reconciliation"
-                field_confs["invoice_value"] = 0.72
 
         merged["field_sources"] = field_sources
         merged["field_confidences"] = field_confs
@@ -316,6 +307,8 @@ class HybridInvoicePipeline:
                         curr_val = parse_locale_number(v) or 0.0
                         if curr_val > prev_val and extracted.get("field_sources", {}).get("invoice_value") == "spatial_alias":
                             prev[k] = v
+                            prev.setdefault("field_sources", {})["invoice_value"] = "spatial_alias"
+                            prev.setdefault("field_confidences", {})["invoice_value"] = 0.90
                 if page_num not in consolidated[-1]["pages"]:
                     consolidated[-1]["pages"].append(page_num)
                 if page_data.get("source") not in consolidated[-1]["sources"]:
@@ -323,7 +316,17 @@ class HybridInvoicePipeline:
 
         invoices_out: list[dict[str, Any]] = []
         for item in consolidated:
-            validation, normalized = validate_invoice(item["fields"])
+            flds = item["fields"]
+            if flds.get("invoice_value") is None and flds.get("line_items"):
+                items_list = flds.get("line_items") or []
+                charges_list = flds.get("additional_charges") or []
+                item_sum = round(sum(float(it["amount"]) for it in items_list if it.get("amount") is not None), 2)
+                charge_sum = round(sum(float(ch["amount"]) for ch in charges_list if ch.get("amount") is not None), 2)
+                if item_sum > 0:
+                    flds["invoice_value"] = round(item_sum + charge_sum, 2)
+                    flds.setdefault("field_sources", {})["invoice_value"] = "line_item_reconciliation"
+                    flds.setdefault("field_confidences", {})["invoice_value"] = 0.72
+            validation, normalized = validate_invoice(flds)
             invoices_out.append({
                 "pages": item["pages"],
                 "source": ", ".join(s for s in item["sources"] if s),
