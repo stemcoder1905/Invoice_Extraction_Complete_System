@@ -25,15 +25,16 @@ HEADER_FIELD_SET = {
 
 TABLE_COLUMN_PATTERNS: dict[str, re.Pattern[str]] = {
     "item_no": re.compile(r"\b(?:sr\.?|s/?no\.?|line\s*(?:no\.?|#)?|pos\.?|item\s*(?:no\.?|#))\b", re.I),
+    "shipping_mark": re.compile(r"\b(?:shipping\s*mark|marks?\s*(?:&|and)?\s*nos?\.?)\b", re.I),
     "order_no": re.compile(r"\b(?:order\s*(?:no\.?|number)|p\.?\s*o\.?\s*(?:no\.?|number))\b", re.I),
-    "product_code": re.compile(r"\b(?:part\s*(?:no\.?|number)|item\s*code|product\s*code|material(?:\s*no\.?)?|sku|model|catalog)\b", re.I),
+    "product_code": re.compile(r"(?:\bpart\s*#|\b(?:part\s*(?:no\.?|number)|item\s*code|product\s*code|material(?:\s*no\.?)?|sku|model|catalog)\b)", re.I),
     "weight": re.compile(r"\b(?:net\s*weight|gross\s*weight|extended\s*net\s*weight)\b", re.I),
-    "item_description": re.compile(r"\b(?:item\s*description|description(?:\s+of\s+goods)?|commodities|goods|details|particulars|article)\b", re.I),
+    "item_description": re.compile(r"\b(?:item\s*name|item\s*description|description(?:\s+of\s+goods)?|commodities|goods|details|particulars|article)\b", re.I),
     "hs_code": re.compile(r"\b(?:h\.?s\.?\s*(?:code|no\.?|tariff)?|hsn|hts|commodity\s*code|tariff)\b", re.I),
     "country_of_origin": re.compile(r"\b(?:c\.?o\.?o\.?|origin|country\s*of\s*origin)\b", re.I),
     "quantity": re.compile(r"\b(?:qty|quantity|qnty|shipped\s*qty|invoiced\s*qty|nos)\b", re.I),
     "unit": re.compile(r"\b(?:uom|u/?m|unit\s+of\s+measure)\b", re.I),
-    "unit_price": re.compile(r"\b(?:unit\s*(?:selling\s*)?(?:price|cost|value)|u/?price|rate|net\s*price|selling\s*price)\b", re.I),
+    "unit_price": re.compile(r"\b(?:unit\s*(?:selling\s*)?(?:price|cost|value)|u/?price|rate|net\s*price|selling\s*price|price)\b", re.I),
     "tax": re.compile(r"\b(?:tax|vat|gst)\b", re.I),
     "amount": re.compile(r"\b(?:extended\s*(?:value|price|amount)|line\s*total|net\s*amount|total\s*(?:value|amount|price)|item\s*value|amount)\b", re.I),
 }
@@ -124,8 +125,8 @@ def group_tokens_into_cells(tokens: list[dict[str, Any]]) -> list[dict[str, Any]
                 gap = tok["x0"] - prev["x1"]
                 prev_h = max(1, prev["y1"] - prev["y0"])
                 both_words = not re.search(r"\d", prev["text"]) and not re.search(r"\d", tok["text"])
-                max_gap = max(18 if both_words else 9, int(row_h * 0.12), int(prev_h * 0.12))
-                if 0 <= gap <= max_gap:
+                max_gap = max(7, min(14, int(prev_h * 0.55))) if both_words else max(6, min(9, int(prev_h * 0.4)))
+                if not prev["text"].endswith(")") and 0 <= gap <= max_gap:
                     prev["text"] += " " + tok["text"]
                     prev["x0"] = min(prev["x0"], tok["x0"])
                     prev["y0"] = min(prev["y0"], tok["y0"])
@@ -345,13 +346,14 @@ def _detect_table_header(rows: list[list[dict[str, Any]]]) -> tuple[Optional[int
             candidates_to_check.append((row + rows[idx + 1], idx + 1))
 
         for header_cells, end_idx in candidates_to_check:
-            # Map each cell to at most ONE column kind to avoid single-cell ambiguity
+            # Prefer bottom-row sub-headers (e.g. "Item Name", "Part #") over merged banner cells ("Description of goods")
+            ordered_hdr = sorted(header_cells, key=lambda c: (-c["y0"], c["x0"]))
             matches: dict[str, float] = {}
             used_cells: set[int] = set()
             for kind, pat in TABLE_COLUMN_PATTERNS.items():
                 hits = [
-                    (ci, c) for ci, c in enumerate(header_cells)
-                    if ci not in used_cells and pat.search(c["text"])
+                    (ci, c) for ci, c in enumerate(ordered_hdr)
+                    if ci not in used_cells and pat.search(re.sub(r"([a-z])([A-Z])", r"\1 \2", c["text"]))
                 ]
                 if not hits:
                     continue
@@ -454,10 +456,19 @@ def _extract_wrapped_item_metadata(item: dict[str, Any], line: str) -> bool:
     return False
 
 
+def _parse_pure_table_number(text: str) -> Optional[float]:
+    """Parse numeric quantity/price/amount cells, rejecting alphanumeric part/SKU codes."""
+    s = (text or "").strip()
+    if not s or re.search(r"[A-Za-z]", re.sub(r"\b(?:USD|EUR|GBP|INR|CNY|RMB|SGD|AUD|HKD|TWD)\b", "", s, flags=re.I)):
+        return None
+    return parse_locale_number(s)
+
+
 def extract_line_items_from_cells(
     cells: list[dict[str, Any]],
     ml_line_tokens: Optional[list[dict[str, Any]]] = None,
     page_number: int = 1,
+    footer_out: Optional[dict[str, Any]] = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Extract structured line items and additional charges using table geometry and ML tokens."""
     if not cells:
@@ -491,8 +502,8 @@ def extract_line_items_from_cells(
         line_low = " ".join(c["text"] for c in rows[r_idx]).lower()
         if re.search(
             r"\b(?:grand\s*total|invoice\s*total|net\s*weight\s*total|insurance\s+freight\s+packing|"
-            r"subtotal|sub-total|amount\s*due|balance\s*due|bank\s+information|authorized\s+signature|"
-            r"certifications\s*:|itn/citation)\b",
+            r"subtotal|sub-total|amount\s*due|balance\s*due|bank\s+information|bank\s*detail|please\s+remit|in\s+favour\s+of|"
+            r"authorized\s+signature|certifications\s*:|itn/citation)\b",
             line_low,
         ):
             table_bottom = max(table_top or 0, rows[r_idx][0]["y0"] - 4)
@@ -519,7 +530,14 @@ def extract_line_items_from_cells(
         # Skip repeated table headers, package dimension/weight rows, or clear footer summaries
         if re.match(r"^(?:sr\.?|line\s*no\.?|item\s*no\.?|description|qty|quantity|unit\s*(?:selling\s*)?price)\b", line, re.I) and not re.search(r"\d+[.,]\d{2}", line):
             continue
-        if re.search(r"^(?:subtotal|sub-total|grand\s*total|invoice\s*total|total\s*(?:amount|value|invoice)|bank\s+details|payment\s+terms)\b", line, re.I):
+        if re.search(r"^(?:total|subtotal|sub-total|grand\s*total|invoice\s*total|total\s*(?:amount|value|invoice)|bank\s+details?|please\s+remit|in\s+favour|payment\s+terms)\b", line, re.I):
+            if re.match(r"^(?:total|grand\s*total|invoice\s*total)\b", line, re.I):
+                tot_nums = [parse_locale_number(c["text"]) for c in row if re.search(r"\d+[.,]\d{2}\b", c["text"])]
+                tot_nums = [v for v in tot_nums if v is not None]
+                if tot_nums and footer_out is not None:
+                    footer_out["invoice_value"] = tot_nums[-1]
+            if re.match(r"^(?:total|grand\s*total|invoice\s*total|bank\s+details?|please\s+remit)\b", line, re.I):
+                break
             continue
         # Skip currency-only summary rows (e.g. "EUR 43687.93")
         if re.fullmatch(r"(?:USD|EUR|GBP|INR|CNY|RMB|SGD|AUD|HKD|TWD|[$€£¥₹])\s*[\d,.' ]+(?:[.,]\d{2})?", line, re.I):
@@ -559,7 +577,7 @@ def extract_line_items_from_cells(
                 qty = parse_locale_number(m_u.group(1))
                 unit = UOM_MAP.get(m_u.group(2).upper(), m_u.group(2).upper())
             else:
-                qty = parse_locale_number(q_txt)
+                qty = _parse_pure_table_number(q_txt)
 
         if "unit" in by_col and not unit:
             u_raw = re.sub(r"[^A-Za-z]", "", " ".join(c["text"] for c in by_col["unit"])).upper()
@@ -567,20 +585,20 @@ def extract_line_items_from_cells(
 
         if "unit_price" in by_col:
             for c in by_col["unit_price"]:
-                val = parse_locale_number(c["text"])
+                val = _parse_pure_table_number(c["text"])
                 if val is not None:
                     unit_price = val
                     break
 
         if "amount" in by_col:
-            vals = [parse_locale_number(c["text"]) for c in by_col["amount"]]
+            vals = [_parse_pure_table_number(c["text"]) for c in by_col["amount"]]
             vals = [v for v in vals if v is not None]
             if vals:
                 amount = vals[-1]
 
         if "tax" in by_col:
             for c in by_col["tax"]:
-                val = parse_locale_number(c["text"])
+                val = _parse_pure_table_number(c["text"])
                 if val is not None:
                     tax = val
                     break
@@ -599,11 +617,11 @@ def extract_line_items_from_cells(
                     coo = coo_cand
                     break
 
-        # Fallback numeric parsing on row if columns shifted slightly
+        # Fallback numeric parsing on row if columns shifted slightly (accepts 1- or 2-decimal prices like 11.4)
         right_nums = [
-            parse_locale_number(c["text"])
+            _parse_pure_table_number(c["text"])
             for c in row
-            if re.search(r"\d+[.,]\d{2}\b", c["text"])
+            if re.search(r"\d+[.,]\d{1,4}\b", c["text"])
         ]
         right_nums = [v for v in right_nums if v is not None]
         if amount is None and right_nums:
@@ -652,6 +670,8 @@ def extract_line_items_from_cells(
                 and c not in by_col.get("quantity", [])
                 and c not in by_col.get("item_no", [])
                 and c not in by_col.get("order_no", [])
+                and c not in by_col.get("shipping_mark", [])
+                and c not in by_col.get("product_code", [])
                 and c not in by_col.get("weight", [])
             ).strip()
 

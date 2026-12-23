@@ -21,17 +21,20 @@ CONSIGNOR_LABEL_RE = re.compile(
     re.I,
 )
 CONSIGNEE_LABEL_RE = re.compile(
-    r"^(?:(?:Ultimate|Intermediate)?\s*Consignee(?:\s*(?:or|/)\s*(?:Ship|Bill)\s*To)?|Billed\s*To|Bill\s*To|Bilto|3U1to|"
-    r"Sold\s*To|Ship\s*To|Deliver\s*To|Buyer|Importer|Invoice\s*To|Notify\s*Party)(?:\s+Tax\s*ID\s*:?)?\b",
+    r"^(?:Buyer\s*/\s*bi[ln]{1,2}\s*to|(?:Ultimate|Intermediate)?\s*Consignee(?:\s*(?:or|/)\s*(?:Ship|Bill)\s*To)?|"
+    r"Billed\s*To|Bill\s*To|Bilto|3U1to|Sold\s*To|Ship\s*To|Deliver\s*To|Buyer|Importer|Invoice\s*To|Notify\s*Party)"
+    r"(?:\s+Tax\s*ID\s*:?)?\b",
     re.I,
 )
 
 STOP_ADDRESS_LINE_RE = re.compile(
     r"^(?:Country\s+of\s+(?:origin|destination)|Company|Vendor|Supplier|Customer\s*No|"
-    r"Contact(?:/Notify)?|Phone|Tel|Fax|Email|E-mail|For\s+inquir|Sold\s*To|Bill(?:ed)?\s*To|"
+    r"Contact(?:/Notify)?|Phone|Tel|Fax|Email|E-mail|For\s+inquir|Sold\s*To|Bill(?:ed)?\s*To|Buyer\s*/\s*bi[ln]{1,2}\s*to|"
     r"Ship\s*To|Invoice\s*to|(?:Ultimate|Intermediate)?\s*Consignee|Forwarding\s*Agent|"
     r"Seller(?:\s+or\s+Shipper)?|Shipper|Exporter|Buyer|Importer|Tax\s*ID|"
     r"Port\s+of\s+(?:Export|Unloading)|Letter\s+of\s+Credit|Flight\s*No|Mode\s+of\s+Transport|"
+    r"Order\s*No|Contract\s*number|IMS\s*Code|Transportation\s*Method|Terms\s+of\s+(?:Delivery|Payment)|"
+    r"Bank\s*detail|Please\s+remit|In\s*favour\s+of|A/C\s*No|Shipping\s*mark|"
     r"Item\b|Invoice\s*No|Reference|Customer\s*Order|DN\s*No|GST|IEC|PAN|CIN|VAT|EORI|"
     r"Account\s*Name|Payment\s*Term|Incoterms|Port\s*of|Currency|Certification)\b",
     re.I,
@@ -47,7 +50,8 @@ NOISE_PARTY_VALUES = {
     "buyer", "consignee", "ultimate consignee", "intermediate consignee", "forwarding agent",
     "shipper", "or shipper", "seller", "or seller", "exporter", "or exporter", "consignor",
     "contact", "attn", "phone", "tel", "fax", "list", "limited", "india", "city india",
-    "address", "tax id", "port of export", "port of unloading",
+    "address", "tax id", "port of export", "port of unloading", "order no", "contract number",
+    "ims code", "bank detail", "transportation method", "terms of delivery", "payment terms",
     "invoice", "commercial invoice", "tax invoice", "see below", "seebelow", "as above",
     "same as", "n/a", "none", "to order", "billing address", "delivery address",
     "shipping address", "company", "billing address company delivery address",
@@ -97,7 +101,11 @@ def _is_valid_party_name(name: Optional[str]) -> bool:
         return False
     if len(low) < 4 or low in NOISE_PARTY_VALUES or low.isdigit():
         return False
-    if any(bad in low for bad in ("tax id", "gstin", "invoice no", "invoice from", "involce from", "page 1", "packing list", "forwarder", "forwarding agent", "billing address", "delivery address", "port of ")):
+    if any(bad in low for bad in ("tax id", "gstin", "invoice no", "invoice from", "involce from", "page 1", "packing list", "forwarder", "forwarding agent", "billing address", "delivery address", "port of ", "order no", "contract number", "ims code", "bank detail")):
+        return False
+    if re.fullmatch(r"(?:ex-?works|exw|fca|fas|fob|cfr|cif|cpt|cip|dap|dpu|ddp|dat|ddu)", low):
+        return False
+    if re.fullmatch(r"[A-Z]{1,6}[-\s/]?\d{4,}", name.strip(), re.I):
         return False
     if _looks_like_address_line(name):
         return False
@@ -170,7 +178,31 @@ def _extract_from_label_stream(
         if after and _is_valid_party_name(after) and not opposite_re.search(after):
             return after, c
 
-        # Look below within the same column
+        # 1. Check same-row horizontal right value first (bounded above by the previous label row's bottom)
+        prev_label_y1 = max(
+            (p["y1"] for p in stream[:idx] if p["y1"] <= c["y0"] + 2 and (p["x0"] <= c["x1"] + 30)),
+            default=c["y0"] - 40,
+        )
+        c_yc = (c["y0"] + c["y1"]) / 2.0
+        right_cands = [
+            o for o in stream
+            if o is not c
+            and o["x0"] >= c["x1"] - 4
+            and o["y0"] >= prev_label_y1 - 4
+            and (
+                abs(((o["y0"] + o["y1"]) / 2.0) - c_yc) <= 22
+                or (o["y0"] <= c["y0"] and o["y1"] <= c["y1"] + 25)
+            )
+            and not opposite_re.search(fix_ocr_spacing(o["text"]))
+            and not STOP_ADDRESS_LINE_RE.search(fix_ocr_spacing(o["text"]))
+        ]
+        right_cands.sort(key=lambda o: (o["y0"], o["x0"]))
+        for cand_cell in right_cands:
+            cand = fix_ocr_spacing(cand_cell["text"])
+            if _is_valid_party_name(cand):
+                return cand, cand_cell
+
+        # 2. Otherwise look below within the same column
         for j, cand_cell in enumerate(stream[idx + 1: idx + 8], start=idx + 1):
             if cand_cell["y0"] <= c["y0"]:
                 continue
@@ -183,7 +215,6 @@ def _extract_from_label_stream(
                 break
             if _is_valid_party_name(cand):
                 anchor_cell = cand_cell
-                # Combine two-line legal names ending with o/b/o ("on behalf of") or c/o
                 if re.search(r"\b(?:o/b/o|on\s+behalf\s+of|c/o)\s*$", cand, re.I) and (j + 1) < len(stream):
                     nxt = stream[j + 1]
                     if 0 <= (nxt["y0"] - cand_cell["y1"]) <= 18 and abs(nxt["x0"] - cand_cell["x0"]) <= 80:
@@ -193,6 +224,87 @@ def _extract_from_label_stream(
                             anchor_cell = nxt
                 return cand, anchor_cell
     return None, None
+
+
+def _collect_grid_box_address(
+    page_cells: list[dict[str, Any]],
+    anchor_cell: dict[str, Any],
+    is_left: bool,
+    party_name: str,
+) -> Optional[str]:
+    """Extract address in a boxed table row (either below company or right of an 'Address' label)."""
+    ay0 = anchor_cell["y0"]
+    # Check if there's an explicit 'Address' label right below the Seller/Buyer label row
+    x_min = 0 if is_left else 500
+    x_max = 580 if is_left else 1000
+    addr_labels = [
+        c for c in page_cells
+        if x_min <= (c["x0"] + c["x1"]) / 2.0 < x_max
+        and re.fullmatch(r"address\s*:?", fix_ocr_spacing(c["text"]), re.I)
+        and abs(c["y0"] - ay0) <= 95
+    ]
+    if addr_labels:
+        lbl = min(addr_labels, key=lambda c: abs(c["y0"] - ay0))
+        vx_min = lbl["x1"] + 5
+        vx_max = 578 if is_left else 1000
+        # Bound vertically below Seller/Buyer row and above the next label row (e.g. PaymentTerms)
+        stop_ys = [
+            c["y0"] for c in page_cells
+            if c["y0"] > lbl["y0"] + 15
+            and x_min <= (c["x0"] + c["x1"]) / 2.0 < x_max
+            and STOP_ADDRESS_LINE_RE.search(fix_ocr_spacing(c["text"]))
+        ]
+        y_low = ay0 + 20 if lbl["y0"] >= ay0 else lbl["y0"] - 45
+        y_high = min(lbl["y0"] + 75, min(stop_ys) - 6) if stop_ys else (lbl["y0"] + 75)
+        box_cells = [
+            c for c in page_cells
+            if c["x0"] >= vx_min and c["x1"] <= vx_max and y_low <= c["y0"] <= y_high
+            and not STOP_ADDRESS_LINE_RE.search(fix_ocr_spacing(c["text"]))
+            and not re.match(r"^(?:TT\s*\d+\s*DAYS|Net\s+\d+\s*days|BY\s+SEA|BY\s+AIR|EX-?WORKS|FOB|CIF|FCA)\b", fix_ocr_spacing(c["text"]), re.I)
+        ]
+        if box_cells:
+            box_cells.sort(key=lambda c: (round(c["y0"] / 12), c["x0"]))
+            merged_lines: list[tuple[float, str]] = []
+            for c in box_cells:
+                if merged_lines and abs(c["y0"] - merged_lines[-1][0]) <= 10:
+                    merged_lines[-1] = (merged_lines[-1][0], merged_lines[-1][1] + " " + c["text"])
+                else:
+                    merged_lines.append((float(c["y0"]), c["text"]))
+            return ", ".join(fix_ocr_spacing(ln) for _, ln in merged_lines if fix_ocr_spacing(ln)) or None
+
+    # Handle full-width boxed Consignee row (Consignee label on left, multi-line address to its right)
+    if anchor_cell["x0"] >= 150:
+        same_row_lbls = [
+            c["y1"] for c in page_cells
+            if c["x0"] < anchor_cell["x0"] - 20
+            and anchor_cell["y0"] - 5 <= c["y0"] <= anchor_cell["y0"] + 45
+            and CONSIGNEE_LABEL_RE.search(fix_ocr_spacing(c["text"]))
+        ]
+        lbl_bottom = max(same_row_lbls) if same_row_lbls else anchor_cell["y1"]
+        stop_ys = [
+            c["y0"] for c in page_cells
+            if c["y0"] > max(anchor_cell["y0"] + 15, lbl_bottom + 4)
+            and STOP_ADDRESS_LINE_RE.search(fix_ocr_spacing(c["text"]))
+        ]
+        max_y = min(stop_ys) - 6 if stop_ys else anchor_cell["y1"] + 75
+        same_col_rows = [
+            c for c in page_cells
+            if anchor_cell["y1"] - 2 <= c["y0"] <= min(anchor_cell["y1"] + 75, max_y)
+            and c["x0"] >= anchor_cell["x0"] - 30
+            and not STOP_ADDRESS_LINE_RE.search(fix_ocr_spacing(c["text"]))
+        ]
+        same_col_rows.sort(key=lambda c: (round(c["y0"] / 12), c["x0"]))
+        if same_col_rows:
+            merged_lines = []
+            for c in same_col_rows:
+                if merged_lines and abs(c["y0"] - merged_lines[-1][0]) <= 10:
+                    merged_lines[-1] = (merged_lines[-1][0], merged_lines[-1][1] + " " + c["text"])
+                else:
+                    merged_lines.append((float(c["y0"]), c["text"]))
+            kept = [fix_ocr_spacing(ln) for _, ln in merged_lines if fix_ocr_spacing(ln)]
+            if kept:
+                return ", ".join(kept)
+    return None
 
 
 def extract_parties_from_cells(
@@ -213,11 +325,14 @@ def extract_parties_from_cells(
     consignee_cell: Optional[dict[str, Any]] = None
 
     # 1. Explicit labeled extraction within each column stream first
+    # Scan streams; prefer explicit 'Consignee' over 'Buyer/bill to' when both appear separately
     for stream in (left_stream, right_stream):
         if not consignor_name:
             consignor_name, consignor_cell = _extract_from_label_stream(stream, CONSIGNOR_LABEL_RE, CONSIGNEE_LABEL_RE)
-        if not consignee_name:
-            consignee_name, consignee_cell = _extract_from_label_stream(stream, CONSIGNEE_LABEL_RE, CONSIGNOR_LABEL_RE)
+        c_cand, c_cell = _extract_from_label_stream(stream, CONSIGNEE_LABEL_RE, CONSIGNOR_LABEL_RE)
+        if c_cand:
+            if not consignee_name or (c_cell and c_cell["y0"] > (consignee_cell["y0"] if consignee_cell else -1) and c_cand.isupper()):
+                consignee_name, consignee_cell = c_cand, c_cell
 
     # 2. NER predictions if valid and distinct
     if not consignor_name and _is_valid_party_name(ner_consignor):
@@ -263,8 +378,11 @@ def extract_parties_from_cells(
                     consignor_cell = c
                     break
         if consignor_cell is not None:
-            col_cells = left_stream if (consignor_cell["x0"] + consignor_cell["x1"]) / 2.0 < 500 else right_stream
-            consignor_addr = _collect_column_address(col_cells, consignor_cell["x0"], consignor_cell["y0"], consignor_name)
+            is_left = (consignor_cell["x0"] + consignor_cell["x1"]) / 2.0 < 500
+            col_cells = left_stream if is_left else right_stream
+            consignor_addr = _collect_grid_box_address(full_top, consignor_cell, is_left=is_left, party_name=consignor_name)
+            if not consignor_addr:
+                consignor_addr = _collect_column_address(col_cells, consignor_cell["x0"], consignor_cell["y0"], consignor_name)
 
     consignee_addr: Optional[str] = None
     if consignee_name:
@@ -274,8 +392,11 @@ def extract_parties_from_cells(
                     consignee_cell = c
                     break
         if consignee_cell is not None:
-            col_cells = left_stream if (consignee_cell["x0"] + consignee_cell["x1"]) / 2.0 < 500 else right_stream
-            consignee_addr = _collect_column_address(col_cells, consignee_cell["x0"], consignee_cell["y0"], consignee_name)
+            is_left = (consignee_cell["x0"] + consignee_cell["x1"]) / 2.0 < 500
+            col_cells = left_stream if is_left else right_stream
+            consignee_addr = _collect_grid_box_address(full_top, consignee_cell, is_left=is_left, party_name=consignee_name)
+            if not consignee_addr:
+                consignee_addr = _collect_column_address(col_cells, consignee_cell["x0"], consignee_cell["y0"], consignee_name)
 
     return {
         "consignor_name": consignor_name if _is_valid_party_name(consignor_name) else None,

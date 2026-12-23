@@ -289,8 +289,20 @@ class AliasMatch:
 
 
 def normalize_label(label: str) -> str:
-    """Normalize punctuation, casing, and common invoice abbreviations."""
-    text = re.sub(r"[:#\[\]()]+", " ", (label or "").lower())
+    """Normalize punctuation, camelCase/glued OCR words, casing, and abbreviations."""
+    raw = str(label or "")
+    raw = re.sub(r"([a-z])([A-Z])", r"\1 \2", raw)
+    for glued, spaced in (
+        (r"country\s*of\s*origin", "country of origin"),
+        (r"terms\s*of\s*(delivery|payment)", r"terms of \1"),
+        (r"payment\s*terms?", "payment terms"),
+        (r"total\s*amount", "total amount"),
+        (r"invoice\s*no", "invoice no"),
+        (r"order\s*no", "order no"),
+        (r"bill\s*to", "bill to"),
+    ):
+        raw = re.sub(glued, spaced, raw, flags=re.I)
+    text = re.sub(r"[:#\[\]()]+", " ", raw.lower())
     text = re.sub(r"[._-]+", " ", text)
     words = [ABBREVIATION_MAP.get(w, w) for w in text.split()]
     return re.sub(r"\s+", " ", " ".join(words)).strip()

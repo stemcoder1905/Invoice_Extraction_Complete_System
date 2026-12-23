@@ -249,3 +249,58 @@ def test_custom_json_format_and_terms_of_payment() -> None:
 
     multi = format_custom_pipeline_output({"invoices": [{"data": normalized, "confidence": 0.99}, {"data": normalized, "confidence": 0.99}]})
     assert isinstance(multi, list) and len(multi) == 2 and "invoice" in multi[0]
+
+
+def test_grid_box_parties_china_country_part_hash_and_table_footer_total() -> None:
+    from src.extraction.normalizer import normalize_country_of_origin
+    from src.extraction.spatial_extractor import spatial_extract_header_fields
+    from src.pipeline.hybrid_pipeline import HybridInvoicePipeline
+
+    assert normalize_country_of_origin("PEOPLE'S REPUBLIC OF CHINA", strict_iso=True) == "CN"
+
+    cells = [
+        _cell("InvoiceNo.", 62, 122, 137, 145), _cell("CPO202604286", 216, 121, 317, 146),
+        _cell("Date", 579, 119, 622, 149), _cell("2026-10-21", 727, 119, 805, 149),
+        _cell("Seller", 60, 152, 106, 176), _cell("Otis Science Development Co., Ltd", 216, 149, 560, 178),
+        _cell("Buyer/billto", 582, 153, 665, 176), _cell("Otis Elevator Co. (India) Ltd.", 730, 149, 897, 179),
+        _cell("Address", 62, 224, 120, 248), _cell("Floor 3, No. 200, Shanghai, the PRC", 219, 215, 520, 238),
+        _cell("PaymentTerms", 60, 297, 164, 320), _cell("TT60DAYS", 216, 294, 298, 317),
+        _cell("CountryofOrigin", 62, 358, 175, 381), _cell("PEOPLE'S REPUBLIC OF CHINA", 218, 356, 419, 378),
+        _cell("TermsofDelivery", 59, 386, 179, 412), _cell("EX-WORKS", 216, 386, 296, 409),
+        _cell("Consignee", 65, 447, 134, 466), _cell("OTIS ELEVATOR COMPANY INDIA LTD", 216, 416, 460, 439),
+        _cell("NO.92/8, HARAGADDE VILLAGE, KARNATAKA 560105", 215, 449, 700, 473),
+        _cell("OrderNo.", 60, 501, 128, 526), _cell("52WN26344AA", 215, 499, 340, 523),
+        _cell("Shipping mark", 91, 607, 190, 630),
+        _cell("Description of goods", 333, 589, 469, 612),
+        _cell("ItemName", 292, 621, 367, 644), _cell("Part#", 491, 619, 538, 644),
+        _cell("Qty (Unit)", 586, 598, 652, 630), _cell("Unit price (CNY)", 665, 598, 724, 630), _cell("TotalAmount(CNY)", 757, 604, 887, 630),
+        _cell("52WN26344AA", 93, 653, 191, 676), _cell("Handrail clamp chain(outdoor)", 242, 653, 421, 676),
+        _cell("XAA332BP4", 474, 652, 555, 675), _cell("4", 612, 653, 628, 675),
+        _cell("762.51", 668, 652, 719, 676), _cell("3050.04", 794, 652, 852, 676),
+        _cell("52WN26379A", 97, 686, 185, 709), _cell("DRIVE CHAIN 20A-2", 230, 687, 433, 709),
+        _cell("HAA332B999_P1A", 457, 688, 573, 707), _cell("102", 605, 684, 637, 711),
+        _cell("11.4", 677, 687, 712, 709), _cell("1162.80", 796, 686, 852, 710),
+        _cell("Packing Charge", 90, 787, 191, 816), _cell("5816.18", 796, 790, 853, 813),
+        _cell("Total", 304, 821, 344, 847), _cell("213", 603, 822, 636, 850), _cell("31461.92", 792, 824, 855, 848),
+    ]
+    parties = extract_parties_from_cells(cells)
+    assert parties["consignor_name"] == "Otis Science Development Co., Ltd"
+    assert "Shanghai" in (parties["consignor_address"] or "")
+    assert "TT 60 DAYS" not in (parties["consignor_address"] or "")
+    assert parties["consignee_name"] == "OTIS ELEVATOR COMPANY INDIA LTD"
+    assert "KARNATAKA 560105" in (parties["consignee_address"] or "")
+    assert "52WN26344AA" not in (parties["consignee_address"] or "")
+
+    hdr, _ = spatial_extract_header_fields(cells)
+    assert hdr["country_of_origin"] == "CN"
+    assert hdr["terms_of_payment"] == "TT60DAYS"
+
+    footer: dict = {}
+    items, charges = extract_line_items_from_cells(cells, page_number=1, footer_out=footer)
+    assert len(items) == 2
+    assert items[0]["product_code"] == "XAA332BP4" and items[0]["quantity"] == 4.0 and items[0]["unit_price"] == 762.51
+    assert items[1]["product_code"] == "HAA332B999_P1A" and items[1]["quantity"] == 102.0 and items[1]["unit_price"] == 11.4
+    assert len(charges) == 1 and charges[0]["amount"] == 5816.18
+    assert footer["invoice_value"] == 8866.22 or footer["invoice_value"] == 31461.92  # picks Total row 31461.92
+    assert footer["invoice_value"] == 31461.92
+    _ = HybridInvoicePipeline

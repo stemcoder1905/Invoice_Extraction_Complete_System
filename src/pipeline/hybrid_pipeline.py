@@ -159,9 +159,13 @@ class HybridInvoicePipeline:
             _merge_field(merged, field_sources, field_confs, k, v, "regex_fallback", 0.78)
 
         # 6. Line-Item Table Extraction (Spatial columns + ML token assembly)
+        table_footer: dict[str, Any] = {}
         items, charges = extract_line_items_from_cells(
-            cells, ml_line_tokens=ml_line_tokens, page_number=page_number
+            cells, ml_line_tokens=ml_line_tokens, page_number=page_number, footer_out=table_footer
         )
+        if table_footer.get("invoice_value") is not None:
+            raw_values["table.footer_total"] = table_footer["invoice_value"]
+            _merge_field(merged, field_sources, field_confs, "invoice_value", table_footer["invoice_value"], "spatial_table_total", 0.94)
         if items:
             merged["line_items"] = items
             hs_from_items = [it["hs_code"] for it in items if it.get("hs_code")]
@@ -323,12 +327,31 @@ class HybridInvoicePipeline:
         invoices_out: list[dict[str, Any]] = []
         for item in consolidated:
             flds = item["fields"]
-            if flds.get("invoice_value") is None and flds.get("line_items"):
-                items_list = flds.get("line_items") or []
-                charges_list = flds.get("additional_charges") or []
+            raw_map = flds.get("raw_extracted_values") or {}
+            footer_tot = parse_locale_number(raw_map.get("table.footer_total"))
+            items_list = flds.get("line_items") or []
+            charges_list = flds.get("additional_charges") or []
+            if items_list:
                 item_sum = round(sum(float(it["amount"]) for it in items_list if it.get("amount") is not None), 2)
                 charge_sum = round(sum(float(ch["amount"]) for ch in charges_list if ch.get("amount") is not None), 2)
-                if item_sum > 0:
+                expected_sum = round(
+                    item_sum + charge_sum + (parse_locale_number(flds.get("tax_amount")) or 0.0)
+                    + (parse_locale_number(flds.get("freight_charges")) or 0.0)
+                    - (parse_locale_number(flds.get("discount")) or 0.0),
+                    2,
+                )
+                cur_tot = parse_locale_number(flds.get("invoice_value"))
+                # If table footer Total exists and matches items+charges better than a column-header false positive, prefer footer Total
+                if footer_tot is not None and footer_tot > 0 and expected_sum > 0:
+                    tol_f = max(1.0, footer_tot * 0.02)
+                    tol_c = max(1.0, (cur_tot or 0.0) * 0.02)
+                    footer_ok = abs(expected_sum - footer_tot) <= tol_f
+                    cur_ok = cur_tot is not None and abs(expected_sum - cur_tot) <= tol_c
+                    if cur_tot is None or (footer_ok and not cur_ok):
+                        flds["invoice_value"] = footer_tot
+                        flds.setdefault("field_sources", {})["invoice_value"] = "spatial_table_total"
+                        flds.setdefault("field_confidences", {})["invoice_value"] = 0.95
+                elif flds.get("invoice_value") is None and item_sum > 0:
                     flds["invoice_value"] = round(item_sum + charge_sum, 2)
                     flds.setdefault("field_sources", {})["invoice_value"] = "line_item_reconciliation"
                     flds.setdefault("field_confidences", {})["invoice_value"] = 0.72

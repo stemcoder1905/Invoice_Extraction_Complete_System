@@ -100,7 +100,7 @@ def normalize_country_of_origin(value: str, strict_iso: bool = True) -> Optional
     """Normalize explicit country names or uppercase 2-letter ISO codes."""
     if not value:
         return None
-    text = re.sub(r"[:#]", " ", str(value)).strip(" .,-")
+    text = re.sub(r"[:#'`\u2019]", "", re.sub(r"[:#]", " ", str(value))).strip(" .,-")
     if not text or len(text) > 60:
         return None
     low = re.sub(r"\s+", " ", text.lower()).strip(" .")
@@ -169,6 +169,7 @@ def validate_candidate_for_field(field: str, val: str) -> bool:
         "mawb", "hawb", "tracking", "weight per", "quantity", "tax point",
         "of goods", "reference", "license", "exception", "decision",
         "destination", "item used", "page", "insurance", "terms", "inco1", "inco2",
+        "contract number", "ims code", "order no", "bank detail",
     )
     if field not in {"tracking_id"} and any(k in vl for k in reject_substrings):
         return False
